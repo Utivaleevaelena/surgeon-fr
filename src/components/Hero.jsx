@@ -1,5 +1,18 @@
+import { lazy, Suspense, useState } from 'react'
 import { ArrowRight, CalendarDays, MapPin, Users, Wine, GraduationCap } from 'lucide-react'
 import { event, featuredTalk, heroLabels } from '../data/site'
+
+const Hand3D = lazy(() => import('./Hand3D'))
+
+const StaticHand = () => (
+  <img
+    src="/assets/img/hand-muscle.webp"
+    alt="Illustration anatomique d’une main : os, muscles et tendons en transparence"
+    width="1100"
+    height="1375"
+    className="fade-edges mx-auto h-full w-auto max-w-full object-contain object-top"
+  />
+)
 
 const labelIcons = [Users, Wine, GraduationCap]
 
@@ -13,6 +26,7 @@ const Annot = ({ className, children, d = 0 }) => (
 )
 
 export default function Hero({ onRegister }) {
+  const [fail, setFail] = useState(false)
   return (
     <section id="accueil" aria-labelledby="hero-title" className="relative overflow-hidden bg-ivory">
       {/* Strasbourg en filigrane */}
@@ -128,15 +142,21 @@ export default function Hero({ onRegister }) {
           <Annot className="right-5 top-[58%] translate-y-[-120%]" d={1400}>Innovation</Annot>
           <Annot className="right-5 top-[84%] translate-y-[-120%]" d={1600}>Technique<br />chirurgicale</Annot>
 
-          <img
-            src="/assets/img/hero-hands.webp"
-            alt="Deux mains qui se tendent l’une vers l’autre : une main gantée de bleu, celle d’un soignant, et une main nue"
-            width="1000"
-            height="1200"
-            fetchPriority="high"
-            className="fade-edges float-slow relative z-0 mx-auto h-full max-h-[78vh] w-auto max-w-full object-contain object-top drop-shadow-[0_40px_50px_rgba(16,42,66,0.25)] hero-in lg:max-h-none"
+          <div
+            className="hero-in relative z-0 mx-auto h-[28rem] w-full sm:h-[36rem] lg:h-full [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
             style={{ '--d': '300ms' }}
-          />
+          >
+            {fail ? (
+              <StaticHand />
+            ) : (
+              <Suspense fallback={<StaticHand />}>
+                <Hand3D className="h-full w-full" onError={() => setFail(true)} />
+              </Suspense>
+            )}
+          </div>
+          <p className="pointer-events-none absolute bottom-3 right-5 z-20 hidden text-[0.6rem] font-medium uppercase tracking-[0.28em] text-navy/45 md:block">
+            Main interactive · déplacez le curseur
+          </p>
         </div>
       </div>
     </section>
