@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Check, ArrowRight, CircleCheck, TriangleAlert } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { Modal } from './ui'
-import { registration, event, dietaryOptions } from '../data/site'
+import { registration, event } from '../data/site'
 
 const priceLabel = (f) =>
   f.price == null ? 'Tarif à confirmer' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(f.price)
@@ -73,9 +73,9 @@ export function Registration({ onChoose }) {
   )
 }
 
-const empty = { first: '', last: '', email: '', org: '', role: '', diet: '', dietOther: '', consent: false }
+const empty = { first: '', last: '', email: '', org: '', role: '', consent: false }
 
-function validate(v, withDinner) {
+function validate(v) {
   const e = {}
   if (!v.first.trim()) e.first = 'Veuillez saisir votre prénom.'
   if (!v.last.trim()) e.last = 'Veuillez saisir votre nom.'
@@ -83,8 +83,6 @@ function validate(v, withDinner) {
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Cette adresse e-mail ne semble pas valide.'
   if (!v.org.trim()) e.org = 'Veuillez indiquer votre structure.'
   if (!v.role.trim()) e.role = 'Veuillez indiquer votre fonction.'
-  if (withDinner && !v.diet) e.diet = 'Veuillez choisir une option.'
-  if (withDinner && v.diet.startsWith('Autre') && !v.dietOther.trim()) e.dietOther = 'Veuillez préciser votre préférence.'
   if (!v.consent) e.consent = 'Votre accord est nécessaire pour continuer.'
   return e
 }
@@ -117,16 +115,15 @@ export function RegistrationModal({ formulaId, onClose, onChange }) {
     }
   }, [formulaId])
 
-  const withDinner = !!formula?.withDinner
   const set = (k) => (e) => {
     const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value
     const nv = { ...v, [k]: val }
     setV(nv)
-    if (touched[k] || errors[k]) setErrors(validate(nv, withDinner))
+    if (touched[k] || errors[k]) setErrors(validate(nv))
   }
   const blur = (k) => () => {
     setTouched((t) => ({ ...t, [k]: true }))
-    setErrors(validate(v, withDinner))
+    setErrors(validate(v))
   }
   const err = (k) => (touched[k] || submitted) && errors[k]
   const [submitted, setSubmitted] = useState(false)
@@ -134,7 +131,7 @@ export function RegistrationModal({ formulaId, onClose, onChange }) {
 
   const submit = (e) => {
     e.preventDefault()
-    const er = validate(v, withDinner)
+    const er = validate(v)
     setErrors(er)
     setSubmitted(true)
     if (Object.keys(er).length) {
@@ -208,23 +205,6 @@ export function RegistrationModal({ formulaId, onClose, onChange }) {
             <Field id="f-role" label="Fonction" error={err('role')}>
               <input {...props('role')} autoComplete="organization-title" required />
             </Field>
-            {withDinner && (
-              <>
-                <div className={v.diet.startsWith('Autre') ? '' : 'sm:col-span-2'}>
-                  <Field id="f-diet" label="Préférences alimentaires (dîner)" error={err('diet')}>
-                    <select {...props('diet')} required>
-                      <option value="">Choisir…</option>
-                      {dietaryOptions.map((o) => <option key={o}>{o}</option>)}
-                    </select>
-                  </Field>
-                </div>
-                {v.diet.startsWith('Autre') && (
-                  <Field id="f-dietOther" label="Précisez" error={err('dietOther')}>
-                    <input {...props('dietOther')} />
-                  </Field>
-                )}
-              </>
-            )}
           </div>
 
           <div className="mt-6">

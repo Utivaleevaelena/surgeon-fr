@@ -332,11 +332,3 @@ export const legalLinks = [
   { id: 'conditions', label: 'Conditions d’inscription' },
 ]
 
-export const dietaryOptions = [
-  'Aucune préférence',
-  'Végétarien',
-  'Végétalien',
-  'Sans gluten',
-  'Sans porc',
-  'Autre (à préciser)',
-]
