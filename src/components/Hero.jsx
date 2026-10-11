@@ -1,4 +1,5 @@
-import { ArrowRight, CalendarDays, MapPin, Users, Wine, GraduationCap } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, ArrowDown, CalendarDays, MapPin, Users, Wine, GraduationCap } from 'lucide-react'
 import { event, featuredTalk, heroLabels } from '../data/site'
 
 const labelIcons = [Users, Wine, GraduationCap]
@@ -12,9 +13,58 @@ const Annot = ({ className, children, d = 0 }) => (
   </span>
 )
 
+const clamp01 = (v) => Math.min(1, Math.max(0, v))
+const ease = (p) => p * p * (3 - 2 * p)
+
 export default function Hero({ onRegister }) {
+  const sectionRef = useRef(null)
+  const stageRef = useRef(null)
+  const [reduce] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  // Les deux mains se rapprochent au fil du défilement (variable CSS --p : 0 → 1).
+  useEffect(() => {
+    const sec = sectionRef.current
+    const stage = stageRef.current?.parentElement // conteneur qui porte --p
+    if (!sec || !stage) return
+    if (reduce) {
+      stage.style.setProperty('--p', '1')
+      return
+    }
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const vh = window.innerHeight
+      let p
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        // hero épinglé : la progression suit le défilement sur ~70 % de la hauteur d'écran
+        p = (72 - sec.getBoundingClientRect().top) / (vh * 0.7)
+      } else {
+        // mobile : progression selon la position des mains dans l'écran
+        p = (vh * 0.88 - stage.getBoundingClientRect().top) / (vh * 0.62)
+      }
+      stage.style.setProperty('--p', ease(clamp01(p)).toFixed(4))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [reduce])
+
   return (
-    <section id="accueil" aria-labelledby="hero-title" className="relative overflow-hidden bg-ivory">
+    <section
+      ref={sectionRef}
+      id="accueil"
+      aria-labelledby="hero-title"
+      className="relative overflow-clip bg-ivory"
+    >
+     <div className="relative overflow-clip bg-ivory lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)]">
       {/* Strasbourg en filigrane */}
       <img
         src="/assets/img/city-river-1600.webp"
@@ -103,7 +153,7 @@ export default function Hero({ onRegister }) {
         </div>
 
         {/* Anatomie */}
-        <div className="relative mx-auto -mb-4 mt-2 w-full max-w-[34rem] lg:absolute lg:right-0 lg:top-2 lg:mx-0 lg:mb-0 lg:mt-0 lg:h-[calc(100%-1rem)] lg:max-w-none lg:w-[52%]">
+        <div style={{ '--p': 0 }} className="relative mx-auto -mb-4 mt-2 w-full max-w-[34rem] lg:absolute lg:right-0 lg:top-2 lg:mx-0 lg:mb-0 lg:mt-0 lg:h-[calc(100%-1rem)] lg:max-w-none lg:w-[52%]">
           <svg
             viewBox="0 0 600 700"
             aria-hidden="true"
@@ -128,17 +178,80 @@ export default function Hero({ onRegister }) {
           <Annot className="right-5 top-[58%] translate-y-[-120%]" d={1400}>Innovation</Annot>
           <Annot className="right-5 top-[84%] translate-y-[-120%]" d={1600}>Technique<br />chirurgicale</Annot>
 
-          <img
-            src="/assets/img/hero-hands.webp"
-            alt="Deux mains qui se tendent l’une vers l’autre : une main gantée de bleu, celle d’un soignant, et une main nue"
-            width="1000"
-            height="1200"
-            fetchPriority="high"
-            className="fade-edges float-slow relative z-0 mx-auto h-full max-h-[78vh] w-auto max-w-full object-contain object-top drop-shadow-[0_40px_50px_rgba(16,42,66,0.25)] hero-in lg:max-h-none"
+          <div
+            ref={stageRef}
+            role="img"
+            aria-label="Deux mains qui se tendent l’une vers l’autre : une main gantée de bleu, celle d’un soignant, et une main nue. Elles se rapprochent à mesure que l’on fait défiler la page."
+            className="hero-in relative z-0 mx-auto aspect-[1024/1229] w-full max-w-full lg:h-full lg:w-[calc((100vh-72px-1rem)*0.8332)]"
             style={{ '--d': '300ms' }}
-          />
+          >
+            <div className="float-slow absolute inset-0">
+              <div
+                className="absolute will-change-transform [filter:drop-shadow(0_30px_36px_rgba(16,42,66,0.22))]"
+                style={{
+                  left: '0%',
+                  top: '43.206%',
+                  width: '53.711%',
+                  transform:
+                    'translate3d(calc((1 - var(--p)) * -47%), calc((1 - var(--p)) * 24%), 0) rotate(calc((1 - var(--p)) * -5deg))',
+                }}
+              >
+                <img
+                  src="/assets/img/hand-bare.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width="550"
+                  height="639"
+                  fetchPriority="high"
+                  className="block w-full [mask-image:linear-gradient(to_right,transparent,#000_26%)]"
+                />
+              </div>
+              <div
+                className="absolute will-change-transform [filter:drop-shadow(0_30px_36px_rgba(16,42,66,0.22))]"
+                style={{
+                  left: '47.07%',
+                  top: '4.801%',
+                  width: '52.93%',
+                  transform:
+                    'translate3d(calc((1 - var(--p)) * 36%), calc((1 - var(--p)) * -26%), 0) rotate(calc((1 - var(--p)) * 5deg))',
+                }}
+              >
+                <img
+                  src="/assets/img/hand-glove.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width="542"
+                  height="532"
+                  fetchPriority="high"
+                  className="block w-full [mask-image:linear-gradient(to_left,transparent,#000_24%)]"
+                />
+              </div>
+              {/* éclat doré au moment du contact */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute h-[22%] w-[26%] rounded-full"
+                style={{
+                  left: '47.7%',
+                  top: '42.6%',
+                  background: 'radial-gradient(closest-side, rgba(185,145,101,0.55), rgba(185,145,101,0))',
+                  opacity: 'clamp(0, calc((var(--p) - 0.82) * 5.5), 1)',
+                  transform: 'translate(-50%, -50%) scale(calc(0.6 + var(--p) * 0.5))',
+                }}
+              />
+            </div>
+          </div>
+          <p
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.28em] text-navy/55 lg:flex"
+            style={{ opacity: 'clamp(0, calc(1 - var(--p, 0) * 5), 1)' }}
+          >
+            Faites défiler <ArrowDown size={14} />
+          </p>
         </div>
       </div>
+     </div>
+     {/* espace de défilement pendant lequel le hero reste épinglé */}
+     {!reduce && <div aria-hidden="true" className="hidden lg:block lg:h-[70vh]" />}
     </section>
   )
 }
