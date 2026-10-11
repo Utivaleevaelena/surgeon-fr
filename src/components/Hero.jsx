@@ -4,11 +4,12 @@ import { event, featuredTalk, heroLabels } from '../data/site'
 
 const labelIcons = [Users, Wine, GraduationCap]
 
-const Annot = ({ className, children, d = 0 }) => (
+const Tag = ({ style, children, delay = 0 }) => (
   <span
-    className={`pointer-events-none absolute z-20 hidden text-[0.6rem] font-medium uppercase leading-[1.7] tracking-[0.3em] text-navy/70 md:block hero-in ${className}`}
-    style={{ '--d': `${d}ms` }}
+    className="hero-in pointer-events-none absolute z-20 inline-flex items-center gap-2 rounded-full bg-ivory/85 py-1.5 pl-3 pr-3.5 text-[0.56rem] font-medium uppercase leading-[1.35] tracking-[0.18em] text-navy shadow-[0_8px_20px_-12px_rgba(16,42,66,0.5)] ring-1 ring-navy/10 backdrop-blur-sm sm:text-[0.66rem] sm:tracking-[0.22em]"
+    style={{ ...style, '--d': `${delay}ms` }}
   >
+    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
     {children}
   </span>
 )
@@ -19,6 +20,7 @@ const ease = (p) => p * p * (3 - 2 * p)
 export default function Hero({ onRegister }) {
   const sectionRef = useRef(null)
   const stageRef = useRef(null)
+  const [touched, setTouched] = useState(false)
   const [reduce] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   // Les deux mains se rapprochent au fil du défilement (variable CSS --p : 0 → 1).
@@ -28,6 +30,7 @@ export default function Hero({ onRegister }) {
     if (!sec || !stage) return
     if (reduce) {
       stage.style.setProperty('--p', '1')
+      setTouched(true)
       return
     }
     let raf = 0
@@ -42,7 +45,9 @@ export default function Hero({ onRegister }) {
         // mobile : progression selon la position des mains dans l'écran
         p = (vh * 0.88 - stage.getBoundingClientRect().top) / (vh * 0.62)
       }
-      stage.style.setProperty('--p', ease(clamp01(p)).toFixed(4))
+      const e = ease(clamp01(p))
+      stage.style.setProperty('--p', e.toFixed(4))
+      setTouched(e >= 0.9)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -165,18 +170,7 @@ export default function Hero({ onRegister }) {
           >
             <circle className="reveal-line is-visible" style={{ '--len': 1700, '--d': '600ms' }} cx="300" cy="380" r="270" strokeDasharray="2 6" />
             <circle className="reveal-line is-visible" style={{ '--len': 1100, '--d': '900ms' }} cx="300" cy="380" r="175" />
-            <g className="hidden md:inline"><path className="reveal-line is-visible" style={{ '--len': 400, '--d': '1200ms' }} d="M470 170 H590" />
-            <path className="reveal-line is-visible" style={{ '--len': 400, '--d': '1400ms' }} d="M560 420 H590" />
-            <path className="reveal-line is-visible" style={{ '--len': 400, '--d': '1600ms' }} d="M500 600 H590" />
-            <g fill="#102A42" fillOpacity=".5" stroke="none">
-              <circle cx="470" cy="170" r="3" />
-              <circle cx="560" cy="420" r="3" />
-              <circle cx="500" cy="600" r="3" />
-            </g></g>
           </svg>
-          <Annot className="right-5 top-[10%] translate-y-[-120%]" d={1200}>Anatomie</Annot>
-          <Annot className="right-5 top-[58%] translate-y-[-120%]" d={1400}>Innovation</Annot>
-          <Annot className="right-5 top-[84%] translate-y-[-120%]" d={1600}>Technique<br />chirurgicale</Annot>
 
           <div
             ref={stageRef}
@@ -239,10 +233,29 @@ export default function Hero({ onRegister }) {
                 }}
               />
             </div>
+            <Tag style={{ left: '1%', top: '19%' }} delay={900}>Anatomie</Tag>
+            <Tag style={{ right: '-1%', top: '55%' }} delay={1100}>Innovation</Tag>
+            <Tag style={{ right: '1%', top: '85%' }} delay={1300}>
+              Technique
+              <br />
+              chirurgicale
+            </Tag>
+            {/* bouton qui apparaît quand les doigts se touchent */}
+            <button
+              type="button"
+              onClick={() => onRegister()}
+              tabIndex={touched ? 0 : -1}
+              aria-hidden={!touched}
+              className={`btn btn-gold absolute left-[2%] top-[30%] z-30 [translate:0_-50%] sm:left-[44%] sm:top-[31%] sm:[translate:-100%_-50%] !min-h-0 !gap-2 !px-4 !py-2.5 !text-[0.64rem] shadow-[0_18px_34px_-12px_rgba(138,104,64,0.8)] transition-[opacity,scale,background-color,box-shadow] duration-700 ease-out sm:!px-6 sm:!py-3 sm:!text-[0.74rem] ${
+                touched ? 'scale-100 opacity-100' : 'pointer-events-none scale-90 opacity-0'
+              }`}
+            >
+              Acheter un billet <ArrowRight size={14} />
+            </button>
           </div>
           <p
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.28em] text-navy/55 lg:flex"
+            className="pointer-events-none absolute bottom-20 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.28em] text-navy/55 lg:flex"
             style={{ opacity: 'clamp(0, calc(1 - var(--p, 0) * 5), 1)' }}
           >
             Faites défiler <ArrowDown size={14} />
