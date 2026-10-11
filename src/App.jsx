@@ -20,6 +20,7 @@ const ids = nav.map((n) => n.id)
 export default function App() {
   const active = useActiveSection(ids)
   const [formula, setFormula] = useState(null)
+  const [menuOpen, setMenuOpen] = useState(false)
   const openRegistration = (id) => setFormula(id ?? registration.formulas.find((f) => f.featured)?.id ?? registration.formulas[0].id)
 
   return (
@@ -27,7 +28,7 @@ export default function App() {
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-navy focus:px-4 focus:py-2 focus:text-white">
         Aller au contenu
       </a>
-      <Header active={active} onRegister={openRegistration} />
+      <Header active={active} onRegister={openRegistration} onMenuChange={setMenuOpen} />
       <main id="contenu">
         <Hero onRegister={openRegistration} />
         <About />
@@ -43,7 +44,7 @@ export default function App() {
       <Footer />
 
       {/* CTA collant mobile */}
-      {active !== 'inscription' && (
+      {active !== 'inscription' && !menuOpen && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-navy/10 bg-ivory/95 p-3 backdrop-blur sm:hidden">
           <button type="button" className="btn btn-navy w-full" onClick={() => openRegistration()}>
             S’inscrire <ArrowRight size={16} />

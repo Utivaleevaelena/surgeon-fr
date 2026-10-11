@@ -3,6 +3,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-reac
 import { Reveal } from '../hooks/useReveal'
 import { Modal, DemoBadge } from './ui'
 import { editions } from '../data/site'
+import { set, CUTOUT_WIDTHS } from '../data/img'
 
 function Lightbox({ edition, index, setIndex, onClose }) {
   const imgs = edition?.images ?? []
@@ -20,11 +21,15 @@ function Lightbox({ edition, index, setIndex, onClose }) {
   }) // eslint-disable-line
 
   return (
-    <Modal open={!!edition} onClose={onClose} label="Galerie photo" tone="dark" wide>
+    <Modal open={!!edition} onClose={onClose} label="Galerie photo" tone="dark" wide overlayClose>
       {edition && (
         <figure className="relative">
           <img
             src={imgs[index].src}
+            srcSet={imgs[index].srcSet}
+            sizes="(min-width: 1024px) 960px, 100vw"
+            width="1448"
+            height="1086"
             alt={imgs[index].alt}
             className="max-h-[72vh] w-full bg-navy-deep object-contain"
           />
@@ -32,7 +37,7 @@ function Lightbox({ edition, index, setIndex, onClose }) {
             type="button"
             onClick={prev}
             aria-label="Image précédente"
-            className="absolute left-3 top-[40%] grid h-12 w-12 place-items-center rounded-full bg-white/90 text-navy transition hover:scale-105"
+            className="absolute left-3 top-[40%] grid h-12 w-12 place-items-center rounded-full bg-navy/70 text-white shadow-lg ring-1 ring-white/30 backdrop-blur-md transition hover:scale-105 hover:bg-navy/90"
           >
             <ChevronLeft />
           </button>
@@ -40,7 +45,7 @@ function Lightbox({ edition, index, setIndex, onClose }) {
             type="button"
             onClick={next}
             aria-label="Image suivante"
-            className="absolute right-3 top-[40%] grid h-12 w-12 place-items-center rounded-full bg-white/90 text-navy transition hover:scale-105"
+            className="absolute right-3 top-[40%] grid h-12 w-12 place-items-center rounded-full bg-navy/70 text-white shadow-lg ring-1 ring-white/30 backdrop-blur-md transition hover:scale-105 hover:bg-navy/90"
           >
             <ChevronRight />
           </button>
@@ -66,7 +71,11 @@ export default function Editions() {
   return (
     <section id="editions" aria-labelledby="ed-title" className="relative overflow-hidden bg-ivory py-20 lg:py-32">
       <img
-        src="/assets/img/hand-bones.webp"
+        src="/assets/img/hand-bones-900.webp"
+        srcSet={set('hand-bones', CUTOUT_WIDTHS)}
+        sizes="(min-width: 1024px) 30vw, 70vw"
+        width="900"
+        height="1125"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -98,10 +107,12 @@ export default function Editions() {
                     >
                       <img
                         src={im.thumb}
+                        srcSet={im.thumbSet}
+                        sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 66vw"
                         alt=""
                         loading="lazy"
-                        width="720"
-                        height="540"
+                        width="640"
+                        height="480"
                         className="h-full w-full object-cover transition duration-[1000ms] group-hover:scale-[1.07]"
                       />
                       <span className="absolute inset-0 bg-navy/0 transition group-hover:bg-navy/20" aria-hidden="true" />
@@ -117,7 +128,7 @@ export default function Editions() {
                     <button
                       type="button"
                       onClick={() => setSel({ e, i: 0 })}
-                      className="inline-flex items-center gap-2 text-[0.84rem] font-medium text-navy transition hover:gap-3 hover:text-gold-deep"
+                      className="inline-flex min-h-11 items-center gap-2 text-[0.84rem] font-medium text-navy transition hover:gap-3 hover:text-gold-deep lg:min-h-0"
                     >
                       Ouvrir la galerie <ArrowRight size={15} />
                     </button>
@@ -125,7 +136,7 @@ export default function Editions() {
                       href={e.source}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[0.76rem] text-muted underline-offset-4 hover:text-navy hover:underline"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-[0.76rem] text-muted underline-offset-4 hover:text-navy hover:underline lg:min-h-0"
                     >
                       Source <ExternalLink size={13} />
                       <span className="sr-only">(s’ouvre dans un nouvel onglet)</span>

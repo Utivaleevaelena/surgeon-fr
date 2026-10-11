@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowDown, CalendarDays, MapPin, Users, Wine, GraduationCap } from 'lucide-react'
 import { event, featuredTalk, heroLabels } from '../data/site'
+import { set, PHOTO_WIDTHS } from '../data/img'
 
 const labelIcons = [Users, Wine, GraduationCap]
 
 const Tag = ({ style, children, delay = 0 }) => (
   <span
-    className="hero-in pointer-events-none absolute z-20 inline-flex items-center gap-2 rounded-full bg-ivory/85 py-1.5 pl-3 pr-3.5 text-[0.56rem] font-medium uppercase leading-[1.35] tracking-[0.18em] text-navy shadow-[0_8px_20px_-12px_rgba(16,42,66,0.5)] ring-1 ring-navy/10 backdrop-blur-sm sm:text-[0.66rem] sm:tracking-[0.22em]"
+    className="hero-in pointer-events-none absolute z-20 inline-flex items-center gap-2 rounded-full bg-ivory/85 py-1.5 pl-3 pr-3.5 text-[0.6875rem] font-medium uppercase leading-[1.35] tracking-[0.14em] text-navy shadow-[0_8px_20px_-12px_rgba(16,42,66,0.5)] ring-1 ring-navy/10 backdrop-blur-sm sm:text-xs sm:tracking-[0.18em]"
     style={{ ...style, '--d': `${delay}ms` }}
   >
     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
@@ -20,6 +21,8 @@ const ease = (p) => p * p * (3 - 2 * p)
 export default function Hero({ onRegister }) {
   const sectionRef = useRef(null)
   const stageRef = useRef(null)
+  const pinRef = useRef(null)
+  const ctaRef = useRef(null)
   const [touched, setTouched] = useState(false)
   const [reduce] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
@@ -47,7 +50,9 @@ export default function Hero({ onRegister }) {
       }
       const e = ease(clamp01(p))
       stage.style.setProperty('--p', e.toFixed(4))
-      setTouched(e >= 0.9)
+      // le bouton n'apparaît que s'il est entièrement sous la barre d'en-tête (jamais coincé dessous)
+      const ctaTop = ctaRef.current ? ctaRef.current.getBoundingClientRect().top : 999
+      setTouched(e >= 0.9 && ctaTop > 92)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -69,19 +74,24 @@ export default function Hero({ onRegister }) {
       aria-labelledby="hero-title"
       className="relative overflow-clip bg-ivory"
     >
-     <div className="relative overflow-clip bg-ivory lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)]">
+     <div ref={pinRef} className="relative overflow-clip bg-ivory lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)]">
       {/* Strasbourg en filigrane */}
       <img
-        src="/assets/img/city-river-1600.webp"
-        srcSet="/assets/img/city-river-720.webp 720w, /assets/img/city-river-1600.webp 1600w"
-        sizes="100vw"
+        src="/assets/img/city-river-960.webp"
+        srcSet={set('city-river', PHOTO_WIDTHS)}
+        sizes="(min-width: 1024px) 78vw, 100vw"
+        width="1600"
+        height="900"
         alt=""
         aria-hidden="true"
         fetchPriority="low"
         className="pointer-events-none absolute bottom-0 left-0 h-[62%] w-full object-cover object-bottom opacity-[0.34] [mask-image:linear-gradient(to_top,black_10%,transparent_92%),linear-gradient(to_right,black_30%,transparent_85%)] [mask-composite:intersect] [-webkit-mask-composite:source-in] lg:w-[78%]"
       />
       <img
-        src="/assets/img/overlay-light.webp"
+        src="/assets/img/overlay-light-900.webp"
+        width="900"
+        height="900"
+        loading="lazy"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-0 hidden h-full w-[62%] object-cover opacity-70 lg:block"
@@ -125,12 +135,12 @@ export default function Hero({ onRegister }) {
           </p>
 
           <div className="mt-7 hero-in" style={{ '--d': '560ms' }}>
-            <p className="eyebrow !text-[0.66rem]">Parmi les thèmes annoncés</p>
+            <p className="eyebrow !text-[0.6875rem] sm:!text-xs">Parmi les thèmes annoncés</p>
             <p className="mt-3 max-w-[32rem] font-serif text-[1.7rem] font-medium leading-[1.15]">
               Planification 3D de l’arthroplastie trapézo-métacarpienne (TMC)
             </p>
             <p className="mt-1.5 text-[1.02rem] font-medium text-gold-deep">{featuredTalk.speaker}</p>
-            <a href="#themes" className="mt-2 inline-flex items-center gap-2 text-[0.86rem] font-medium text-navy underline-offset-4 hover:underline">Découvrir tous les thèmes <ArrowRight size={14} /></a>
+            <a href="#themes" className="-mb-1 mt-0.5 inline-flex min-h-11 items-center gap-2 text-[0.86rem] font-medium text-navy underline-offset-4 hover:underline lg:mb-0 lg:mt-2 lg:min-h-0">Découvrir tous les thèmes <ArrowRight size={14} /></a>
           </div>
 
           <div className="mt-9 flex flex-wrap gap-4 hero-in" style={{ '--d': '660ms' }}>
@@ -242,11 +252,12 @@ export default function Hero({ onRegister }) {
             </Tag>
             {/* bouton qui apparaît quand les doigts se touchent */}
             <button
+              ref={ctaRef}
               type="button"
               onClick={() => onRegister()}
               tabIndex={touched ? 0 : -1}
               aria-hidden={!touched}
-              className={`btn btn-gold absolute left-[2%] top-[30%] z-30 [translate:0_-50%] sm:left-[44%] sm:top-[31%] sm:[translate:-100%_-50%] !min-h-0 !gap-2 !px-4 !py-2.5 !text-[0.64rem] shadow-[0_18px_34px_-12px_rgba(138,104,64,0.8)] transition-[opacity,scale,background-color,box-shadow] duration-700 ease-out sm:!px-6 sm:!py-3 sm:!text-[0.74rem] ${
+              className={`btn btn-gold absolute left-[44%] top-[31%] z-30 hidden [translate:-100%_-50%] !min-h-0 !gap-2 !px-6 !py-3 !text-xs shadow-[0_18px_34px_-12px_rgba(138,104,64,0.8)] transition-[opacity,scale,background-color,box-shadow] duration-300 ease-out lg:inline-flex ${
                 touched ? 'scale-100 opacity-100' : 'pointer-events-none scale-90 opacity-0'
               }`}
             >
@@ -255,7 +266,7 @@ export default function Hero({ onRegister }) {
           </div>
           <p
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-20 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.28em] text-navy/55 lg:flex"
+            className="pointer-events-none absolute bottom-20 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.28em] text-navy/55 lg:flex"
             style={{ opacity: 'clamp(0, calc(1 - var(--p, 0) * 5), 1)' }}
           >
             Faites défiler <ArrowDown size={14} />

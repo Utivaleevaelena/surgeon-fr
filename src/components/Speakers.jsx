@@ -2,16 +2,20 @@ import { ArrowRight } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { DemoBadge } from './ui'
 import { speakers } from '../data/site'
+import { set, CUTOUT_WIDTHS } from '../data/img'
 
 function Photo({ src, alt, demo }) {
   return (
     <div className="relative aspect-[4/4.4] overflow-hidden bg-[#e9e3d8]">
       <img
-        src={src}
+        src={`/assets/img/${src}-640.webp`}
+        srcSet={set(src, [640, 960])}
+        sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 90vw"
         alt={alt}
         loading="lazy"
-        width="720"
-        height="720"
+        decoding="async"
+        width="640"
+        height="640"
         className="h-full w-full object-cover grayscale transition duration-[1200ms] group-hover:scale-[1.05]"
       />
       <span className="absolute inset-0 bg-[#d9c9b0]/25 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0" aria-hidden="true" />
@@ -24,7 +28,11 @@ export default function Speakers() {
   return (
     <section id="intervenants" aria-labelledby="spk-title" className="relative overflow-hidden bg-ivory py-20 lg:py-28">
       <img
-        src="/assets/img/hand-muscle.webp"
+        src="/assets/img/hand-muscle-900.webp"
+        srcSet={set('hand-muscle', CUTOUT_WIDTHS)}
+        sizes="(min-width: 1024px) 30vw, 70vw"
+        width="900"
+        height="1125"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -49,10 +57,10 @@ export default function Speakers() {
               <article className="group h-full overflow-hidden rounded-2xl bg-white shadow-[0_24px_40px_-28px_rgba(16,42,66,0.45)] ring-1 ring-navy/5 transition duration-500 hover:-translate-y-2 hover:shadow-[0_34px_50px_-28px_rgba(16,42,66,0.55)]">
                 <Photo src={s.photo} alt={`Portrait de ${s.name}`} demo={s.photoIsPlaceholder} />
                 <div className="p-5">
-                  <p className="text-[0.62rem] font-medium uppercase tracking-[0.24em] text-gold-deep">{s.role}</p>
+                  <p className="text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.24em] text-gold-deep">{s.role}</p>
                   <h3 className="mt-2 font-serif text-[1.7rem] font-semibold leading-tight">{s.name}</h3>
                   <p className="mt-1 text-[0.9rem] leading-snug text-navy/75">{s.topic}</p>
-                  <a href="#themes" className="mt-5 inline-flex items-center gap-2 text-[0.82rem] font-medium text-navy transition hover:gap-3 hover:text-gold-deep">
+                  <a href="#themes" className="-mb-2 mt-2 inline-flex min-h-11 items-center gap-2 text-[0.82rem] font-medium text-navy transition hover:gap-3 hover:text-gold-deep lg:mb-0 lg:mt-5 lg:min-h-0">
                     Découvrir l’intervention <ArrowRight size={15} />
                   </a>
                 </div>

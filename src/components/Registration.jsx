@@ -3,6 +3,7 @@ import { Check, ArrowRight, CircleCheck, TriangleAlert } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { Modal } from './ui'
 import { registration, event } from '../data/site'
+import { set, CUTOUT_WIDTHS } from '../data/img'
 
 const priceLabel = (f) =>
   f.price == null ? 'Tarif à confirmer' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(f.price)
@@ -11,7 +12,11 @@ export function Registration({ onChoose }) {
   return (
     <section id="inscription" aria-labelledby="reg-title" className="relative overflow-hidden bg-gradient-to-b from-ivory via-white to-ice/60 py-20 lg:py-32">
       <img
-        src="/assets/img/hand-bones.webp"
+        src="/assets/img/hand-bones-900.webp"
+        srcSet={set('hand-bones', CUTOUT_WIDTHS)}
+        sizes="(min-width: 1024px) 30vw, 70vw"
+        width="900"
+        height="1125"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -39,7 +44,7 @@ export function Registration({ onChoose }) {
                 }`}
               >
                 {f.featured && (
-                  <span className="absolute -top-3 left-7 rounded-full bg-gold px-3 py-1 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white">
+                  <span className="absolute -top-3 left-7 rounded-full bg-gold px-3 py-1 text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.2em] text-white">
                     Formule complète
                   </span>
                 )}
@@ -159,7 +164,7 @@ export function RegistrationModal({ formulaId, onClose, onChange }) {
     <Modal open={!!formulaId} onClose={onClose} label="Inscription — formulaire de démonstration">
       {formula && !done && (
         <form onSubmit={submit} noValidate className="p-6 sm:p-10">
-          <p className="eyebrow">Inscription · {event.dateLabel}</p>
+          <p className="eyebrow pr-12 !tracking-[0.1em] before:hidden sm:pr-0 sm:!tracking-[0.28em] sm:before:block">Inscription · {event.dateLabel}</p>
           <h3 className="mt-3 font-serif text-[2.2rem] font-semibold leading-tight">Réservez votre place</h3>
 
           <div role="note" className="mt-5 flex items-start gap-3 rounded-lg border border-gold/50 bg-gold/10 px-4 py-3 text-[0.86rem] text-navy">

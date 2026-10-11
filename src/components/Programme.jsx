@@ -3,6 +3,7 @@ import { Plus, Info } from 'lucide-react'
 import { Reveal, useInView } from '../hooks/useReveal'
 import { GoldIcon, Modal } from './ui'
 import { programme } from '../data/site'
+import { set, CUTOUT_WIDTHS } from '../data/img'
 
 function Item({ s, i, open, onToggle, last }) {
   const [ref, seen] = useInView({ threshold: 0.4 })
@@ -34,7 +35,7 @@ function Item({ s, i, open, onToggle, last }) {
             className="group flex w-full items-start justify-between gap-4 py-2 text-left"
           >
             <span>
-              <span className="mb-1 block font-sans text-[0.64rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+              <span className="mb-1 block font-sans text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.24em] text-gold-deep">
                 {String(i + 1).padStart(2, '0')} · {s.category}
               </span>
               <span className="block font-serif text-[1.55rem] font-semibold leading-tight text-navy transition-colors group-hover:text-gold-deep">
@@ -109,12 +110,16 @@ export default function Programme() {
           <div className="sticky top-28">
             <div className="relative overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-ice via-white to-ivory p-10 shadow-[0_40px_60px_-34px_rgba(16,42,66,0.4)] ring-1 ring-navy/5">
               <img
-                src="/assets/img/hand-bones.webp"
+                src="/assets/img/hand-bones-900.webp"
+        srcSet={set('hand-bones', CUTOUT_WIDTHS)}
+        sizes="(min-width: 1024px) 28vw, 70vw"
+        width="900"
+        height="1125"
                 alt="Illustration anatomique d’une main en transparence"
                 loading="lazy"
                 className="fade-edges float-slow mx-auto max-h-[34rem] w-auto"
               />
-              <p className="mt-4 text-center text-[0.7rem] font-medium uppercase tracking-[0.28em] text-gold-deep">
+              <p className="mt-4 text-center text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.28em] text-gold-deep">
                 Anatomie · Technique · Innovation
               </p>
             </div>

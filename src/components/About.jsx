@@ -1,12 +1,17 @@
 import { Reveal } from '../hooks/useReveal'
 import { GoldIcon, DemoBadge } from './ui'
 import { highlights } from '../data/site'
+import { set, PHOTO_WIDTHS, CUTOUT_WIDTHS } from '../data/img'
 
 export default function About() {
   return (
     <section id="a-propos" aria-labelledby="about-title" className="relative overflow-hidden bg-ivory py-20 lg:py-32">
       <img
-        src="/assets/img/hand-bones.webp"
+        src="/assets/img/hand-bones-900.webp"
+        srcSet={set('hand-bones', CUTOUT_WIDTHS)}
+        sizes="(min-width: 1024px) 30vw, 70vw"
+        width="900"
+        height="1125"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -16,8 +21,8 @@ export default function About() {
         <Reveal className="relative">
           <div className="relative overflow-hidden rounded-[1.4rem] shadow-[0_40px_60px_-30px_rgba(16,42,66,0.45)]">
             <img
-              src="/assets/img/surgeons-portrait-1600.webp"
-              srcSet="/assets/img/surgeons-portrait-720.webp 720w, /assets/img/surgeons-portrait-1600.webp 1600w"
+              src="/assets/img/surgeons-portrait-960.webp"
+              srcSet={set('surgeons-portrait', PHOTO_WIDTHS)}
               sizes="(min-width:1024px) 45vw, 100vw"
               alt="Chirurgiens en bloc opératoire, équipés de loupes binoculaires"
               loading="lazy"

@@ -1,19 +1,28 @@
 import { Reveal } from '../hooks/useReveal'
 import { GoldIcon } from './ui'
 import { why } from '../data/site'
+import { set, CUTOUT_WIDTHS } from '../data/img'
 
 export default function Why() {
   return (
     <section aria-labelledby="why-title" className="on-dark relative overflow-hidden bg-navy py-20 text-white lg:py-28">
       <img
-        src="/assets/img/hand-bones.webp"
+        src="/assets/img/hand-bones-900.webp"
+        srcSet={set('hand-bones', CUTOUT_WIDTHS)}
+        sizes="(min-width: 1024px) 30vw, 70vw"
+        width="900"
+        height="1125"
         alt=""
         aria-hidden="true"
         loading="lazy"
         className="fade-edges pointer-events-none absolute -left-24 top-1/2 hidden h-[130%] w-auto -translate-y-1/2 opacity-[0.09] mix-blend-screen lg:block"
       />
       <img
-        src="/assets/img/hand-muscle.webp"
+        src="/assets/img/hand-muscle-900.webp"
+        srcSet={set('hand-muscle', CUTOUT_WIDTHS)}
+        sizes="(min-width: 1024px) 30vw, 70vw"
+        width="900"
+        height="1125"
         alt=""
         aria-hidden="true"
         loading="lazy"

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Modal } from './ui'
 import { Monogram } from './Header'
 import { event, legalLinks, contact, organizers } from '../data/site'
+import { set, PHOTO_WIDTHS } from '../data/img'
 
 const shortcuts = [
   { id: 'programme', label: 'Programme' },
@@ -17,7 +18,11 @@ export default function Footer() {
   return (
     <footer className="on-dark relative overflow-hidden bg-navy-deep text-white">
       <img
-        src="/assets/img/city-cathedral-1600.webp"
+        src="/assets/img/city-cathedral-960.webp"
+        srcSet={set('city-cathedral', PHOTO_WIDTHS)}
+        sizes="100vw"
+        width="1600"
+        height="900"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -35,15 +40,15 @@ export default function Footer() {
             </p>
           </div>
           <nav aria-label="Raccourcis du pied de page">
-            <p className="text-[0.7rem] font-medium uppercase tracking-[0.26em] text-gold">Navigation</p>
-            <ul className="mt-4 space-y-2.5 text-[0.92rem]">
+            <p className="text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.26em] text-gold">Navigation</p>
+            <ul className="mt-2 space-y-0 text-[0.92rem] lg:mt-4 lg:space-y-2.5">
               {shortcuts.map((s) => (
-                <li key={s.label}><a href={`#${s.id}`} className="text-white/80 transition hover:text-gold">{s.label}</a></li>
+                <li key={s.label}><a href={`#${s.id}`} className="inline-flex min-h-11 items-center text-white/80 transition hover:text-gold lg:min-h-0">{s.label}</a></li>
               ))}
             </ul>
           </nav>
           <div>
-            <p className="text-[0.7rem] font-medium uppercase tracking-[0.26em] text-gold">Organisation & contact</p>
+            <p className="text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.26em] text-gold">Organisation & contact</p>
             <p className="mt-4 text-[0.92rem] text-white/75">
               {organizers.entity ?? 'Organisateur et partenaires 2027 : à confirmer.'}
             </p>
@@ -58,10 +63,10 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/12 pt-6 text-[0.78rem] text-white/60 md:flex-row md:items-center md:justify-between">
           <p>© {event.year} {event.name}. Prototype de démonstration.</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-6 gap-y-0 lg:gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.id}>
-                <button type="button" onClick={() => setDoc(l.id)} className="underline-offset-4 transition hover:text-gold hover:underline">
+                <button type="button" onClick={() => setDoc(l.id)} className="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-gold hover:underline lg:min-h-0">
                   {l.label}
                 </button>
               </li>

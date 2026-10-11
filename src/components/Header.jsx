@@ -4,12 +4,12 @@ import { nav, event } from '../data/site'
 
 export function Monogram({ light = false }) {
   return (
-    <a href="#accueil" className="flex items-center gap-3" aria-label="Journées de la Main de Strasbourg — accueil">
+    <a href="#accueil" className="flex min-h-11 items-center gap-3" aria-label="Journées de la Main de Strasbourg — accueil">
       <span className={`font-serif text-[2rem] font-semibold italic leading-none tracking-tight ${light ? 'text-white' : 'text-navy'}`}>
         JMS
       </span>
       <span className={`h-9 w-px ${light ? 'bg-white/30' : 'bg-navy/25'}`} aria-hidden="true" />
-      <span className={`font-serif text-[0.7rem] font-medium uppercase leading-[1.25] tracking-[0.2em] ${light ? 'text-white/85' : 'text-navy/85'}`}>
+      <span className={`font-serif text-[0.6875rem] sm:text-xs font-medium uppercase leading-[1.25] tracking-[0.2em] ${light ? 'text-white/85' : 'text-navy/85'}`}>
         Journées
         <br />de la Main
         <br />de Strasbourg
@@ -18,7 +18,7 @@ export function Monogram({ light = false }) {
   )
 }
 
-export default function Header({ active, onRegister }) {
+export default function Header({ active, onRegister, onMenuChange }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -39,6 +39,10 @@ export default function Header({ active, onRegister }) {
       document.documentElement.style.overflow = ''
     }
   }, [open])
+
+  useEffect(() => {
+    onMenuChange?.(open)
+  }, [open, onMenuChange])
 
   return (
     <>
@@ -89,7 +93,7 @@ export default function Header({ active, onRegister }) {
 
     </header>
       {open && (
-      <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-[72px] z-30 overflow-auto bg-ivory xl:hidden">
+      <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-[72px] z-30 overflow-y-auto overscroll-contain bg-ivory xl:hidden">
         <nav aria-label="Navigation mobile" className="mx-auto max-w-xl px-6 py-8">
           <ul>
             {nav.map((n, i) => (

@@ -54,11 +54,17 @@
     display: inline-flex;
     align-items: center;
     gap: 0.9rem;
-    font-size: 0.72rem;
+    font-size: 0.6875rem;
     font-weight: 500;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-gold-deep);
+  }
+  @media (min-width: 640px) {
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+    }
   }
   .eyebrow::before {
     content: "";

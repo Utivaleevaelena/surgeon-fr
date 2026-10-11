@@ -4,9 +4,13 @@
 //  comme « à confirmer » tant qu'elles ne sont pas validées.
 // ─────────────────────────────────────────────────────────────
 
+const imgSet = (name, widths) => widths.map((w) => `/assets/img/${name}-${w}.webp ${w}w`).join(', ')
+
 const img = (name) => ({
   src: `/assets/img/${name}-1600.webp`,
-  thumb: `/assets/img/${name}-720.webp`,
+  srcSet: imgSet(name, [960, 1600]),
+  thumb: `/assets/img/${name}-640.webp`,
+  thumbSet: imgSet(name, [640, 960]),
 })
 
 export const event = {
@@ -77,28 +81,28 @@ export const themes = [
     speaker: 'Dr Mahdi Siala',
     summary:
       'Représentation anatomique tridimensionnelle et outils de planification préopératoire appliqués à l’arthroplastie trapézo-métacarpienne.',
-    cutout: '/assets/img/thumb-joint.webp',
+    cutout: 'thumb-joint',
     scheduleConfirmed: false,
   },
   {
     id: 'a-annoncer-1',
     status: 'placeholder',
-    image: '/assets/img/gal-04-720.webp',
+    image: 'gal-04',
   },
   {
     id: 'a-annoncer-2',
     status: 'placeholder',
-    image: '/assets/img/conference-stage-720.webp',
+    image: 'conference-stage',
   },
   {
     id: 'a-annoncer-3',
     status: 'placeholder',
-    image: '/assets/img/surgery-team-720.webp',
+    image: 'surgery-team',
   },
   {
     id: 'a-annoncer-4',
     status: 'placeholder',
-    image: '/assets/img/gal-06-720.webp',
+    image: 'gal-06',
   },
 ]
 
@@ -188,15 +192,15 @@ export const speakers = {
       name: 'Dr Mahdi Siala',
       role: 'Intervention annoncée',
       topic: featuredTalk.title,
-      photo: '/assets/img/portrait-siala-720.webp',
+      photo: 'portrait-siala',
       // true = photo de démonstration, à remplacer par un portrait autorisé
       photoIsPlaceholder: true,
     },
   ],
   placeholders: [
-    { photo: '/assets/img/portrait-b-720.webp' },
-    { photo: '/assets/img/portrait-c-720.webp' },
-    { photo: '/assets/img/portrait-d-720.webp' },
+    { photo: 'portrait-b' },
+    { photo: 'portrait-c' },
+    { photo: 'portrait-d' },
   ],
 }
 

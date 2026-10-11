@@ -2,6 +2,7 @@ import { ArrowRight, MapPin, Train, Plane, Car, BedDouble, Maximize2 } from 'luc
 import { Reveal } from '../hooks/useReveal'
 import { DemoBadge } from './ui'
 import { event, transport } from '../data/site'
+import { set, PHOTO_WIDTHS } from '../data/img'
 
 const icons = { train: Train, plane: Plane, car: Car, bed: BedDouble }
 
@@ -90,8 +91,10 @@ export default function Location() {
         <Reveal delay={120} className="relative min-h-[26rem] lg:min-h-[36rem]">
           <div className="absolute inset-0 overflow-hidden rounded-[1.4rem] shadow-[0_40px_60px_-34px_rgba(16,42,66,0.5)]">
             <img
-              src="/assets/img/institute-building-1600.webp"
-              srcSet="/assets/img/institute-building-720.webp 720w, /assets/img/institute-building-1600.webp 1600w"
+              src="/assets/img/institute-building-960.webp"
+              srcSet={set('institute-building', PHOTO_WIDTHS)}
+              width="1600"
+              height="900"
               sizes="(min-width:1024px) 55vw, 100vw"
               alt="Bâtiment contemporain avec la cathédrale de Strasbourg en arrière-plan"
               loading="lazy"
@@ -112,7 +115,7 @@ export default function Location() {
                 <Maximize2 size={14} />
               </span>
             </div>
-            <p className="px-2 pb-1 pt-2 text-[0.7rem] text-muted">Plan stylisé, non contractuel</p>
+            <p className="px-2 pb-1 pt-2 text-[0.6875rem] sm:text-xs text-muted">Plan stylisé, non contractuel</p>
           </a>
         </Reveal>
       </div>
