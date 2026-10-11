@@ -124,15 +124,15 @@ export default function Hero({ onRegister }) {
               <circle cx="500" cy="600" r="3" />
             </g></g>
           </svg>
-          <Annot className="right-5 top-[19%] translate-y-[-120%]" d={1200}>Anatomie</Annot>
+          <Annot className="right-5 top-[10%] translate-y-[-120%]" d={1200}>Anatomie</Annot>
           <Annot className="right-5 top-[58%] translate-y-[-120%]" d={1400}>Innovation</Annot>
           <Annot className="right-5 top-[84%] translate-y-[-120%]" d={1600}>Technique<br />chirurgicale</Annot>
 
           <img
-            src="/assets/img/hand-muscle.webp"
-            alt="Illustration anatomique tridimensionnelle d’une main : os, muscles et tendons en transparence"
-            width="1100"
-            height="1375"
+            src="/assets/img/hero-hands.webp"
+            alt="Deux mains qui se tendent l’une vers l’autre : une main gantée de bleu, celle d’un soignant, et une main nue"
+            width="1000"
+            height="1200"
             fetchPriority="high"
             className="fade-edges float-slow relative z-0 mx-auto h-full max-h-[78vh] w-auto max-w-full object-contain object-top drop-shadow-[0_40px_50px_rgba(16,42,66,0.25)] hero-in lg:max-h-none"
             style={{ '--d': '300ms' }}
