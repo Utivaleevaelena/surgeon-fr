@@ -70,11 +70,12 @@ export default function Hero({ onRegister }) {
           </p>
 
           <div className="mt-7 hero-in" style={{ '--d': '560ms' }}>
-            <p className="eyebrow !text-[0.66rem]">Intervention annoncée</p>
+            <p className="eyebrow !text-[0.66rem]">Parmi les thèmes annoncés</p>
             <p className="mt-3 max-w-[32rem] font-serif text-[1.7rem] font-medium leading-[1.15]">
               Planification 3D de l’arthroplastie trapézo-métacarpienne (TMC)
             </p>
             <p className="mt-1.5 text-[1.02rem] font-medium text-gold-deep">{featuredTalk.speaker}</p>
+            <a href="#themes" className="mt-2 inline-flex items-center gap-2 text-[0.86rem] font-medium text-navy underline-offset-4 hover:underline">Découvrir tous les thèmes <ArrowRight size={14} /></a>
           </div>
 
           <div className="mt-9 flex flex-wrap gap-4 hero-in" style={{ '--d': '660ms' }}>

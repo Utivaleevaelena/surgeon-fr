@@ -52,7 +52,7 @@ export default function Speakers() {
                   <p className="text-[0.62rem] font-medium uppercase tracking-[0.24em] text-gold-deep">{s.role}</p>
                   <h3 className="mt-2 font-serif text-[1.7rem] font-semibold leading-tight">{s.name}</h3>
                   <p className="mt-1 text-[0.9rem] leading-snug text-navy/75">{s.topic}</p>
-                  <a href="#focus" className="mt-5 inline-flex items-center gap-2 text-[0.82rem] font-medium text-navy transition hover:gap-3 hover:text-gold-deep">
+                  <a href="#themes" className="mt-5 inline-flex items-center gap-2 text-[0.82rem] font-medium text-navy transition hover:gap-3 hover:text-gold-deep">
                     Découvrir l’intervention <ArrowRight size={15} />
                   </a>
                 </div>

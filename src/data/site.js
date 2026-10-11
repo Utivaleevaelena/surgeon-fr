@@ -61,6 +61,53 @@ export const featuredTalk = {
   scheduleConfirmed: false,
 }
 
+// Thèmes / interventions : une seule est annoncée à ce jour. Pour ajouter un
+// thème, passer `status` à 'announced' et renseigner titre, intervenant, résumé.
+export const themesIntro = {
+  title: 'Les thèmes de la journée',
+  text: 'Une première intervention est annoncée. D’autres thèmes et intervenants seront ajoutés au fil de la finalisation du programme.',
+}
+
+export const themes = [
+  {
+    id: 'tmc-3d',
+    status: 'announced',
+    category: 'Innovation · Planification 3D',
+    title: 'Planification 3D de l’arthroplastie TMC',
+    speaker: 'Dr Mahdi Siala',
+    summary:
+      'Représentation anatomique tridimensionnelle et outils de planification préopératoire appliqués à l’arthroplastie trapézo-métacarpienne.',
+    cutout: '/assets/img/thumb-joint.webp',
+    scheduleConfirmed: false,
+  },
+  {
+    id: 'a-annoncer-1',
+    status: 'placeholder',
+    image: '/assets/img/gal-04-720.webp',
+  },
+  {
+    id: 'a-annoncer-2',
+    status: 'placeholder',
+    image: '/assets/img/conference-stage-720.webp',
+  },
+  {
+    id: 'a-annoncer-3',
+    status: 'placeholder',
+    image: '/assets/img/surgery-team-720.webp',
+  },
+  {
+    id: 'a-annoncer-4',
+    status: 'placeholder',
+    image: '/assets/img/gal-06-720.webp',
+  },
+]
+
+export const placeholderTheme = {
+  category: 'Thème à annoncer',
+  title: 'Nouvelle intervention à venir',
+  text: 'Le titre, l’intervenant et le résumé de cette intervention seront publiés avec le programme définitif.',
+}
+
 export const highlights = [
   { icon: 'people', title: 'Expertise', text: 'Des échanges scientifiques de haut niveau.' },
   { icon: 'cap', title: 'Formation', text: 'Approfondir les connaissances et les pratiques.' },

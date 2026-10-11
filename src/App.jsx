@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
-import Focus from './components/Focus'
+import Themes from './components/Themes'
 import Programme from './components/Programme'
 import Speakers from './components/Speakers'
 import Why from './components/Why'
@@ -31,7 +31,7 @@ export default function App() {
       <main id="contenu">
         <Hero onRegister={openRegistration} />
         <About />
-        <Focus />
+        <Themes />
         <Programme />
         <Speakers />
         <Why />
