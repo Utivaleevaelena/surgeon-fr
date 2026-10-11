@@ -1,0 +1,85 @@
+import { useState } from 'react'
+import { Modal } from './ui'
+import { Monogram } from './Header'
+import { event, legalLinks, contact, organizers } from '../data/site'
+
+const shortcuts = [
+  { id: 'programme', label: 'Programme' },
+  { id: 'intervenants', label: 'Intervenants' },
+  { id: 'inscription', label: 'Inscription' },
+  { id: 'informations', label: 'Informations pratiques' },
+  { id: 'faq', label: 'Contact' },
+]
+
+export default function Footer() {
+  const [doc, setDoc] = useState(null)
+  const current = legalLinks.find((l) => l.id === doc)
+  return (
+    <footer className="on-dark relative overflow-hidden bg-navy-deep text-white">
+      <img
+        src="/assets/img/city-cathedral-1600.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-full w-full object-cover object-bottom opacity-[0.16] grayscale [mask-image:linear-gradient(to_top,black,transparent_85%)]"
+      />
+      <div className="relative mx-auto max-w-[1440px] px-5 pb-24 pt-16 sm:px-8 sm:pb-8 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr_1fr]">
+          <div>
+            <Monogram light />
+            <p className="mt-6 font-serif text-[1.6rem] italic text-gold">{event.tagline}</p>
+            <p className="mt-6 text-[0.92rem] text-white/75">
+              {event.dateLabel}<br />
+              {event.venue.name}<br />
+              {event.venue.street}, {event.venue.city.replace(', France', '')}
+            </p>
+          </div>
+          <nav aria-label="Raccourcis du pied de page">
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.26em] text-gold">Navigation</p>
+            <ul className="mt-4 space-y-2.5 text-[0.92rem]">
+              {shortcuts.map((s) => (
+                <li key={s.label}><a href={`#${s.id}`} className="text-white/80 transition hover:text-gold">{s.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.26em] text-gold">Organisation & contact</p>
+            <p className="mt-4 text-[0.92rem] text-white/75">
+              {organizers.entity ?? 'Organisateur et partenaires 2027 : à confirmer.'}
+            </p>
+            <p className="mt-2 text-[0.92rem] text-white/75">
+              {contact.email ? <a className="underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a> : 'Coordonnées à publier prochainement.'}
+            </p>
+            <div className="mt-5 rounded-lg border border-dashed border-white/25 px-4 py-3 text-[0.8rem] text-white/60">
+              Emplacement réservé aux logos des partenaires
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/12 pt-6 text-[0.78rem] text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>© {event.year} {event.name}. Prototype de démonstration.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {legalLinks.map((l) => (
+              <li key={l.id}>
+                <button type="button" onClick={() => setDoc(l.id)} className="underline-offset-4 transition hover:text-gold hover:underline">
+                  {l.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <Modal open={!!doc} onClose={() => setDoc(null)} label={current?.label ?? 'Document'}>
+        <div className="p-8 text-navy sm:p-12">
+          <p className="eyebrow">Document à publier</p>
+          <h3 className="mt-4 font-serif text-4xl font-semibold leading-tight">{current?.label}</h3>
+          <p className="mt-5 text-navy/80">
+            Ce document sera publié par l’organisation avant l’ouverture des inscriptions. Aucune mention légale, identité d’entreprise ou condition n’est inventée dans ce prototype.
+          </p>
+          <button type="button" className="btn btn-navy mt-8" onClick={() => setDoc(null)}>Fermer</button>
+        </div>
+      </Modal>
+    </footer>
+  )
+}

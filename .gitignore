@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+# Fichiers sources bruts (versions optimisées dans public/assets)
+ChatGPT Image*.png
+Focused Surgical Team*.png
+.claude/

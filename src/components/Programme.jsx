@@ -1,0 +1,143 @@
+import { useState } from 'react'
+import { Plus, Info } from 'lucide-react'
+import { Reveal, useInView } from '../hooks/useReveal'
+import { GoldIcon, Modal } from './ui'
+import { programme } from '../data/site'
+
+function Item({ s, i, open, onToggle, last }) {
+  const [ref, seen] = useInView({ threshold: 0.4 })
+  return (
+    <li ref={ref} className="relative pl-[4.4rem] sm:pl-24">
+      {!last && (
+        <span
+          aria-hidden="true"
+          className={`absolute left-[1.55rem] top-14 w-px origin-top bg-gold transition-transform duration-[1400ms] sm:left-[2.15rem] ${seen ? 'scale-y-100' : 'scale-y-0'}`}
+          style={{ height: 'calc(100% - 1rem)' }}
+        />
+      )}
+      <span
+        aria-hidden="true"
+        className={`absolute left-0 top-1 grid h-[3.2rem] w-[3.2rem] place-items-center rounded-full border bg-ivory transition duration-700 sm:h-[4.4rem] sm:w-[4.4rem] ${
+          seen || open ? 'border-gold shadow-[0_10px_24px_-10px_rgba(138,104,64,0.6)]' : 'border-navy/15'
+        }`}
+      >
+        <GoldIcon name={s.icon} size={28} className="sm:!h-8 sm:!w-8" />
+      </span>
+
+      <div className="border-b border-navy/10 pb-5 pt-1">
+        <h3>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={`prog-${i}`}
+            onClick={onToggle}
+            className="group flex w-full items-start justify-between gap-4 py-2 text-left"
+          >
+            <span>
+              <span className="mb-1 block font-sans text-[0.64rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+                {String(i + 1).padStart(2, '0')} · {s.category}
+              </span>
+              <span className="block font-serif text-[1.55rem] font-semibold leading-tight text-navy transition-colors group-hover:text-gold-deep">
+                {s.title}
+              </span>
+              <span className="mt-1 block font-sans text-[0.92rem] font-normal leading-snug text-muted">{s.summary}</span>
+            </span>
+            <Plus
+              size={22}
+              strokeWidth={1.3}
+              className={`mt-2 shrink-0 text-gold-deep transition-transform duration-500 ${open ? 'rotate-[135deg]' : ''}`}
+            />
+          </button>
+        </h3>
+        <div
+          id={`prog-${i}`}
+          role="region"
+          aria-label={s.title}
+          className={`grid transition-all duration-500 ease-out ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+        >
+          <div className="overflow-hidden">
+            <p className="max-w-xl pt-2 text-[0.95rem] text-navy/80">{s.detail}</p>
+          </div>
+        </div>
+      </div>
+    </li>
+  )
+}
+
+export default function Programme() {
+  const [openIdx, setOpenIdx] = useState(1)
+  const [panel, setPanel] = useState(false)
+
+  return (
+    <section id="programme" aria-labelledby="prog-title" className="relative overflow-hidden bg-ivory py-20 lg:py-32">
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:px-12">
+        <div>
+          <Reveal><p className="eyebrow">Programme scientifique</p></Reveal>
+          <Reveal delay={80}>
+            <h2 id="prog-title" className="h-section mt-5 max-w-[34rem]">
+              Une journée rythmée par la science et les échanges
+            </h2>
+          </Reveal>
+          <Reveal delay={140}>
+            <p className="mt-5 flex max-w-xl items-start gap-3 rounded-lg bg-ice/70 px-4 py-3 text-[0.9rem] text-navy/85">
+              <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" />
+              {programme.status}
+            </p>
+          </Reveal>
+
+          <ol className="mt-12">
+            {programme.sessions.map((s, i) => (
+              <Item
+                key={s.title}
+                s={s}
+                i={i}
+                last={i === programme.sessions.length - 1}
+                open={openIdx === i}
+                onToggle={() => setOpenIdx(openIdx === i ? -1 : i)}
+              />
+            ))}
+          </ol>
+
+          <Reveal className="mt-10">
+            <button type="button" className="btn btn-gold" onClick={() => setPanel(true)}>
+              Voir le programme détaillé
+            </button>
+          </Reveal>
+        </div>
+
+        <Reveal className="relative hidden lg:block">
+          <div className="sticky top-28">
+            <div className="relative overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-ice via-white to-ivory p-10 shadow-[0_40px_60px_-34px_rgba(16,42,66,0.4)] ring-1 ring-navy/5">
+              <img
+                src="/assets/img/hand-bones.webp"
+                alt="Illustration anatomique d’une main en transparence"
+                loading="lazy"
+                className="fade-edges float-slow mx-auto max-h-[34rem] w-auto"
+              />
+              <p className="mt-4 text-center text-[0.7rem] font-medium uppercase tracking-[0.28em] text-gold-deep">
+                Anatomie · Technique · Innovation
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
+      <Modal open={panel} onClose={() => setPanel(false)} label="Programme détaillé">
+        <div className="p-8 sm:p-12">
+          <p className="eyebrow">Programme détaillé</p>
+          <h3 className="mt-4 font-serif text-4xl font-semibold leading-tight">Le programme officiel arrive bientôt</h3>
+          <p className="mt-5 text-navy/80">
+            Le programme scientifique, les horaires et la liste complète des intervenants sont en cours de finalisation. Les sept temps de la journée présentés ici donnent la structure envisagée ; aucun horaire n’est confirmé à ce stade.
+          </p>
+          <p className="mt-3 text-navy/80">
+            Seule intervention annoncée : « Planification 3D de l’arthroplastie TMC », par le Dr Mahdi Siala — horaire et contenu détaillé à confirmer.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#inscription" className="btn btn-navy" onClick={() => setPanel(false)}>Voir les formules</a>
+            <button type="button" className="btn btn-outline" onClick={() => setPanel(false)}>Fermer</button>
+          </div>
+        </div>
+      </Modal>
+    </section>
+  )
+}
