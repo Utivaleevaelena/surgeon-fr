@@ -16,6 +16,7 @@ const img = (name) => ({
 export const event = {
   name: 'Journées de la Main de Strasbourg',
   shortName: 'JMS',
+  edition: '6ᵉ journée',
   year: 2027,
   dateLabel: '8 octobre 2027',
   dateISO: '2027-10-08',
@@ -26,24 +27,33 @@ export const event = {
     mapsUrl:
       'https://www.google.com/maps/dir/?api=1&destination=' +
       encodeURIComponent('Institut d’Anatomie, 1 place de l’Hôpital, 67000 Strasbourg'),
-    // Lieu communiqué pour le prototype — à valider officiellement.
-    confirmed: false,
+    // Lieu confirmé par l’annonce et le programme officiels (v3).
+    confirmed: true,
   },
   tagline: 'La science progresse lorsque les savoirs se partagent.',
-  // Capacité estimée, non confirmée : ne pas publier comme un fait.
-  capacityEstimate: 30,
-  capacityConfirmed: false,
 }
 
+// Source : annonce officielle, programme CFECM « 6e journée (08.10.27) V3 » et affiche.
 export const organizers = {
-  // Entité organisatrice 2027 non confirmée : ne rien attribuer sans validation.
-  entity: null,
-  partners: [], // ex. [{ name: 'Partenaire', url: '…', logo: '/assets/…' }]
+  people: [
+    { name: 'Pr Sybille Facca', topic: 'Techniques d’anesthésie de l’ongle' },
+    { name: 'Pr Juan-José Hidalgo-Diaz', topic: 'Place des simulateurs en microchirurgie' },
+    { name: 'Dr Kursat Erdogan', topic: 'La planification dans les fractures complexes du radius distal' },
+  ],
+  // Structures dont les logos figurent sur l’affiche officielle.
+  structures: [
+    'Collège Français des Enseignants de Chirurgie de la Main (CFECM)',
+    'Société Française de Chirurgie de la Main (SFCM)',
+    'Fédération des Services d’Urgences de la Main',
+  ],
+  posterCredit: 'Juan José Hidalgo Díaz',
 }
 
 export const contact = {
-  email: null, // ex. 'contact@exemple.fr' — à renseigner
-  phone: null,
+  // Adresse communiquée pour l’envoi des abstracts de posters.
+  posterEmail: 'sybille.facca@unistra.fr',
+  posterDeadline: '30/09/2027',
+  posterMaxWords: 400,
 }
 
 export const nav = [
@@ -56,61 +66,95 @@ export const nav = [
   { id: 'inscription', label: 'Inscription' },
 ]
 
-export const heroLabels = ['Places limitées', 'Avec ou sans dîner', 'Formation en présentiel']
+export const heroLabels = ['Cadaverlab sur membres cadavériques', 'Prix du meilleur poster', 'Formation en présentiel']
 
-export const featuredTalk = {
-  title: 'Planification 3D de l’arthroplastie TMC',
-  longTitle: 'Planification 3D de l’arthroplastie trapézo-métacarpienne (TMC)',
-  speaker: 'Dr Mahdi Siala',
-  scheduleConfirmed: false,
+export const heroTheme = {
+  label: 'Thèmes de la journée',
+  title: 'Ongle · Planification préopératoire',
+  organisation: 'Organisation : Pr S. Facca · Pr J.-J. Hidalgo-Diaz · Dr K. Erdogan',
 }
 
-// Thèmes / interventions : une seule est annoncée à ce jour. Pour ajouter un
-// thème, passer `status` à 'announced' et renseigner titre, intervenant, résumé.
 export const themesIntro = {
   title: 'Les thèmes de la journée',
-  text: 'Une première intervention est annoncée. D’autres thèmes et intervenants seront ajoutés au fil de la finalisation du programme.',
+  text: 'Deux thèmes structurent la 6ᵉ journée, l’appareil unguéal et la planification préopératoire, complétés par des séances de Cadaverlab et la remise des prix.',
 }
 
+// `image` = visuel de démonstration (à remplacer par des photos autorisées) ; `cutout` = illustration anatomique.
 export const themes = [
   {
-    id: 'tmc-3d',
-    status: 'announced',
-    category: 'Innovation · Planification 3D',
-    title: 'Planification 3D de l’arthroplastie TMC',
-    speaker: 'Dr Mahdi Siala',
+    id: 'ongle',
+    badge: 'Thème 1',
+    category: 'L’appareil unguéal',
+    time: '8h30 – 9h30',
+    title: 'L’ongle : un phanère si important en chirurgie de la main',
     summary:
-      'Représentation anatomique tridimensionnelle et outils de planification préopératoire appliqués à l’arthroplastie trapézo-métacarpienne.',
-    cutout: 'thumb-joint',
-    scheduleConfirmed: false,
-  },
-  {
-    id: 'a-annoncer-1',
-    status: 'placeholder',
+      'Anesthésier la zone, biopsier une lésion, disséquer la tablette ou reconstruire le lit avec une équipe pluridisciplinaire.',
+    intro:
+      'Les étudiants vont découvrir comment anesthésier cette zone, biopsier une lésion, disséquer la tablette ou reconstruire le lit avec une équipe pluridisciplinaire dédiée (anatomiste, dermatologues, chirurgiens, anatomopathologie). Des cas cliniques et une démonstration viendront illustrer les dissections pratiques sur cadavres.',
+    items: [
+      { t: 'Anatomie', who: 'Dr L. Gérard' },
+      { t: 'Techniques d’anesthésie de l’ongle', who: 'Pr S. Facca' },
+      { t: 'Les mélanonychies : CAT', who: 'Dr S. Guero' },
+      { t: 'Réponses du chirurgien de la main', who: 'Dr A. Mathiot' },
+      { t: 'L’équipe pluridisciplinaire', who: 'Dr A. Keny' },
+    ],
     image: 'gal-04',
   },
   {
-    id: 'a-annoncer-2',
-    status: 'placeholder',
-    image: 'conference-stage',
+    id: 'planification',
+    badge: 'Thème 2',
+    category: 'La planification préopératoire',
+    time: '14h – 15h',
+    title: 'La planification préopératoire',
+    summary:
+      'Chirurgie prothétique, traumatique et microchirurgie : techniques modernes et simulations appelées à devenir obligatoires avant les gestes au bloc.',
+    intro:
+      'Elle s’étend aussi à la chirurgie de la main prothétique, traumatique voire à la microchirurgie grâce à des techniques modernes et adaptées. Afin de perfectionner leurs connaissances théoriques avec des experts, les étudiants seront formés aux dernières innovations et aux nouvelles simulations qui vont devenir obligatoires avant la réalisation des gestes au bloc opératoire.',
+    items: [
+      { t: 'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas', who: 'Dr M. Siala' },
+      { t: 'L’intérêt dans les fractures complexes du radius distal', who: 'Dr K. Erdogan' },
+      { t: 'Simuler les fractures du poignet au Cadaverlab avant le bloc' },
+      { t: 'Place des simulateurs en microchirurgie', who: 'Pr J.-J. Hidalgo' },
+    ],
+    cutout: 'thumb-joint',
   },
   {
-    id: 'a-annoncer-3',
-    status: 'placeholder',
+    id: 'cadaverlab',
+    badge: 'Pratique',
+    category: 'Cadaverlab',
+    time: '10h – 12h30 · 15h – 17h30',
+    title: 'Cadaverlab sur membres supérieurs cadavériques',
+    summary:
+      'Dissections de l’appareil unguéal et lambeaux, greffes unguéales, stérilisation de la matrice et pose d’implants.',
+    intro:
+      'Ce cours sur membres cadavériques s’annonce riche en apprentissages et en échanges entre les experts et les apprenants.',
+    items: [
+      { t: 'Le matin (10h – 12h30) : dissections de l’appareil unguéal et lambeaux, greffes unguéales, stérilisation de la matrice, pose d’implants' },
+      { t: 'L’après-midi (15h – 17h30) : dissections et implants', who: 'Dr D. Montoya-Faivre' },
+      { t: 'En parallèle : atelier cas cliniques de la FESSH, en anglais', who: 'Drs Taleb, Prunières, Siala' },
+    ],
     image: 'surgery-team',
   },
   {
-    id: 'a-annoncer-4',
-    status: 'placeholder',
-    image: 'gal-06',
+    id: 'prix',
+    badge: 'Posters et prix',
+    category: 'Posters · Prix · Cave historique',
+    time: null,
+    title: 'Posters, prix et cave historique',
+    summary:
+      'Le prix du meilleur poster, le prix de la meilleure dissection et la visite de la cave historique des Hôpitaux Universitaires de Strasbourg sont reconduits.',
+    intro: '',
+    items: [
+      { t: 'Prix du meilleur poster, remis par l’APREMS (14h – 15h)' },
+      { t: 'Prix de la meilleure dissection : 1 500 €' },
+      { t: 'Visite et repas à la Cave des Hospices de Strasbourg (12h30 – 14h)' },
+    ],
+    note:
+      'Posters : envoi des abstracts (400 mots maximum) à sybille.facca@unistra.fr avant le 30/09/2027.',
+    image: 'conference-stage',
   },
 ]
 
-export const placeholderTheme = {
-  category: 'Thème à annoncer',
-  title: 'Nouvelle intervention à venir',
-  text: 'Le titre, l’intervenant et le résumé de cette intervention seront publiés avec le programme définitif.',
-}
 
 export const highlights = [
   { icon: 'people', title: 'Expertise', text: 'Des échanges scientifiques de haut niveau.' },
@@ -119,90 +163,122 @@ export const highlights = [
   { icon: 'handshake', title: 'Rencontres', text: 'Favoriser les échanges entre professionnels.' },
 ]
 
-export const focusTopics = [
-  { icon: 'cube', title: 'Anatomie 3D', text: 'Représentation tridimensionnelle de l’articulation.' },
-  { icon: 'plan', title: 'Planification préopératoire', text: 'Anticiper le geste avant le bloc.' },
-  { icon: 'chip', title: 'Outils numériques', text: 'Modélisation et logiciels de planification.' },
-  { icon: 'clinic', title: 'Applications cliniques', text: 'De la simulation à la pratique quotidienne.' },
-]
-
 export const programme = {
-  status: 'Programme et horaires en cours de finalisation.',
-  // Aucune heure confirmée : champ « time » volontairement absent.
+  status: 'Programme communiqué par les organisateurs (version 3), susceptible de modifications.',
   sessions: [
     {
       icon: 'info',
-      title: 'Accueil des participants',
+      time: '8h00 – 8h25',
       category: 'Accueil',
-      summary: 'Un moment de rencontre pour débuter la journée.',
-      detail:
-        'Accueil, remise des documents et premiers échanges autour d’un café. Horaire à confirmer.',
+      title: 'Accueil des participants',
+      summary: 'Introduction des organisateurs.',
+      items: ['Introduction des organisateurs : Pr S. Facca, Pr J.-J. Hidalgo-Diaz, Dr K. Erdogan'],
     },
     {
       icon: 'cap',
-      title: 'Conférences scientifiques',
-      category: 'Conférences',
-      summary: 'Des interventions d’experts sur les derniers savoirs de la spécialité.',
-      detail:
-        'Présentations scientifiques et discussions cliniques. La liste des intervenants et des sujets sera publiée avec le programme définitif.',
+      time: '8h30 – 9h30',
+      category: 'Thème 1',
+      title: 'L’appareil unguéal',
+      summary: 'Anatomie, anesthésie, mélanonychies et équipe pluridisciplinaire.',
+      items: [
+        'Anatomie : Dr L. Gérard',
+        'Techniques d’anesthésie de l’ongle : Pr S. Facca',
+        'Les mélanonychies : CAT : Dr S. Guero',
+        'Réponses du chirurgien de la main : Dr A. Mathiot',
+        'L’équipe pluridisciplinaire : Dr A. Keny',
+      ],
     },
     {
       icon: 'coffee',
-      title: 'Pause et échanges',
-      category: 'Convivialité',
-      summary: 'Un temps pour discuter et prolonger les échanges.',
-      detail: 'Pause entre deux sessions. Horaire à confirmer.',
+      time: '9h30 – 10h00',
+      category: 'Pause',
+      title: 'Pause café et stands',
+      summary: 'Avec la session posters.',
+      detail: 'Posters : envoi des abstracts (400 mots maximum) à sybille.facca@unistra.fr avant le 30/09/2027.',
     },
     {
       icon: 'scalpel',
-      title: 'Sessions pratiques et cliniques',
-      category: 'Pratique',
-      summary: 'Des ateliers en petits groupes pour approfondir ses compétences.',
-      detail:
-        'Format, contenu et effectifs des ateliers en cours de définition. Aucune activité n’est confirmée à ce stade.',
+      time: '10h00 – 12h30',
+      category: 'Cadaverlab',
+      title: 'Cadaverlab : appareil unguéal',
+      summary: 'Sur membres supérieurs cadavériques.',
+      items: [
+        'Dissections de l’appareil unguéal et lambeaux',
+        'Greffes unguéales',
+        'Stérilisation de la matrice',
+        'Pose d’implants',
+      ],
     },
     {
       icon: 'cutlery',
-      title: 'Déjeuner',
-      category: 'Convivialité',
-      summary: 'Un moment de convivialité entre les interventions.',
-      detail: 'Modalités du déjeuner à confirmer.',
+      time: '12h30 – 14h00',
+      category: 'Visite et repas',
+      title: 'Cave des Hospices de Strasbourg',
+      summary: 'Visite de la cave historique et repas.',
+      detail: 'Repas sur réservation : 20 €.',
     },
     {
       icon: 'bulb',
-      title: 'Focus sur les innovations',
-      category: 'Innovation',
-      summary: 'Les nouvelles technologies et les évolutions de la spécialité.',
-      detail:
-        'Intervention annoncée : « Planification 3D de l’arthroplastie TMC » par le Dr Mahdi Siala. Horaire et contenu détaillé à confirmer.',
+      time: '14h00 – 15h00',
+      category: 'Thème 2',
+      title: 'La planification préopératoire',
+      summary: 'De la prothèse TMC à la microchirurgie.',
+      items: [
+        'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas : Dr M. Siala',
+        'L’intérêt dans les fractures complexes du radius distal : Dr K. Erdogan',
+        'Simuler les fractures du poignet au Cadaverlab avant le bloc',
+        'Place des simulateurs en microchirurgie : Pr J.-J. Hidalgo',
+        'Remise du prix du meilleur poster par l’APREMS',
+      ],
+    },
+    {
+      icon: 'coffee',
+      time: '15h00 – 15h30',
+      category: 'Pause',
+      title: 'Pause café et stands',
+      summary: 'Un temps d’échanges avec les stands.',
+    },
+    {
+      icon: 'scalpel',
+      time: '15h00 – 17h30',
+      category: 'Cadaverlab',
+      title: 'Cadaverlab : dissections et implants',
+      summary: 'Dissections, implants et atelier en parallèle.',
+      items: [
+        'Dissections (Dr D. Montoya-Faivre) et implants',
+        'En parallèle : atelier cas cliniques de la FESSH, en anglais (Drs Taleb, Prunières, Siala)',
+        'Remise du prix de la meilleure dissection : 1 500 €',
+      ],
     },
     {
       icon: 'chat',
-      title: 'Discussions et synthèse',
-      category: 'Échanges',
-      summary: 'Un temps d’échanges pour conclure la journée.',
-      detail: 'Discussion finale et synthèse. Horaire à confirmer.',
+      time: 'Fin de journée',
+      category: 'Repas',
+      title: 'Repas',
+      summary: 'Sur réservation.',
     },
   ],
 }
 
+
 export const speakers = {
-  confirmed: [
-    {
-      name: 'Dr Mahdi Siala',
-      role: 'Intervention annoncée',
-      topic: featuredTalk.title,
-      photo: 'portrait-siala',
-      // true = photo de démonstration, à remplacer par un portrait autorisé
-      photoIsPlaceholder: true,
-    },
+  intro:
+    'Les intervenants du programme (version 3). Les portraits seront ajoutés avec les photographies autorisées.',
+  organizers: organizers.people,
+  list: [
+    { name: 'Dr L. Gérard', topic: 'Anatomie de l’appareil unguéal' },
+    { name: 'Dr S. Guero', topic: 'Les mélanonychies : CAT' },
+    { name: 'Dr A. Mathiot', topic: 'Réponses du chirurgien de la main' },
+    { name: 'Dr A. Keny', topic: 'L’équipe pluridisciplinaire' },
+    { name: 'Dr M. Siala', topic: 'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas' },
+    { name: 'Dr D. Montoya-Faivre', topic: 'Dissections et implants · Cadaverlab' },
+    { name: 'Dr Taleb', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
+    { name: 'Dr Prunières', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
   ],
-  placeholders: [
-    { photo: 'portrait-b' },
-    { photo: 'portrait-c' },
-    { photo: 'portrait-d' },
-  ],
+  // Silhouettes neutres en attendant des portraits autorisés.
+  portraits: ['portrait-b', 'portrait-c', 'portrait-d'],
 }
+
 
 export const why = [
   { icon: 'people', title: 'Expertise', text: 'Des échanges avec des professionnels impliqués dans l’enseignement et la pratique clinique.' },
@@ -258,81 +334,65 @@ export const transport = [
 ]
 
 export const registration = {
-  // Un seul endroit pour les prix, capacités et liens de paiement.
-  provider: 'helloasso', // 'helloasso' | 'stripe' — choix de l'organisateur à confirmer
-  opensAt: null, // date d'ouverture des inscriptions : à confirmer
-  paymentEnabled: false, // NE PAS activer avant validation
-  formulas: [
-    {
-      id: 'journee',
-      title: 'Journée scientifique',
-      withDinner: false,
-      price: null, // ex. 150 — null = « Tarif à confirmer »
-      paymentUrl: null, // lien HelloAsso / Stripe
-      capacity: null,
-      features: [
-        'Participation à la journée',
-        'Accès aux conférences',
-        'Activités incluses dans le programme définitif',
-        'Sans dîner du soir',
-      ],
-    },
-    {
-      id: 'journee-diner',
-      title: 'Journée scientifique + dîner',
-      withDinner: true,
-      price: null,
-      paymentUrl: null,
-      capacity: null,
-      featured: true,
-      features: [
-        'Participation à la journée',
-        'Accès aux conférences',
-        'Activités incluses dans le programme définitif',
-        'Dîner du soir',
-      ],
-    },
+  siteLabel: 'www.aprems.fr',
+  url: 'https://www.aprems.fr',
+  // Le programme officiel indique « Renseignements et inscriptions sur le site www.aprems.fr ».
+  // Passer à true quand ce site est en ligne : les boutons mèneront alors à l’inscription.
+  open: false,
+  tariffs: [
+    { id: 'senior', title: 'Médecins seniors', price: 400 },
+    { id: 'cca', title: 'CCA-Assistants', price: 300 },
+    { id: 'interne', title: 'Internes', price: 200, featured: true },
+  ],
+  extras: [
+    { title: 'Repas à la Cave des Hospices', price: 20, note: 'Sur réservation · 12h30 – 14h' },
+    { title: 'Repas de fin de journée', price: null, note: 'Sur réservation · tarif à confirmer' },
   ],
 }
+
 
 export const faq = [
   {
     q: 'À qui s’adresse cette journée ?',
-    a: 'Aux professionnels de la chirurgie de la main et de ses disciplines proches qui souhaitent se former, suivre les innovations de la spécialité et échanger avec leurs pairs. Les publics concernés seront précisés avec le programme définitif.',
+    a: 'Aux futurs chirurgiens de la main et aux professionnels de la spécialité. Trois tarifs sont proposés : médecins seniors, CCA-Assistants et internes.',
   },
   {
     q: 'Où se déroule l’événement ?',
-    a: 'À l’Institut d’Anatomie de Strasbourg, 1 place de l’Hôpital, 67000 Strasbourg. Ce lieu est indiqué à titre prévisionnel et reste à valider officiellement.',
+    a: 'À l’Institut d’Anatomie de l’Université de Strasbourg, 1 place de l’Hôpital, 67000 Strasbourg. Le déjeuner et la visite ont lieu à la Cave des Hospices de Strasbourg.',
   },
   {
-    q: 'Quand le programme complet sera-t-il disponible ?',
-    a: 'Le programme et les horaires sont en cours de finalisation. Leur date de publication n’est pas encore fixée : elle sera annoncée sur ce site.',
+    q: 'Le programme est-il disponible ?',
+    a: 'Oui, la version 3 du programme est publiée sur cette page. Elle est susceptible d’évoluer ; cette page sera mise à jour en cas de changement.',
   },
   {
-    q: 'Le dîner est-il obligatoire ?',
-    a: 'Non. Deux formules sont prévues : la journée scientifique seule, ou la journée scientifique avec dîner du soir. Les tarifs restent à confirmer.',
+    q: 'Les repas sont-ils compris ?',
+    a: 'Le repas à la Cave des Hospices de Strasbourg se réserve (20 €) et le repas de fin de journée est également sur réservation. Le détail de ce que comprennent les droits d’inscription n’est pas encore précisé.',
   },
   {
     q: 'Comment puis-je m’inscrire ?',
-    a: 'Choisissez une formule dans la section « Inscription ». Les inscriptions ne sont pas encore ouvertes : le formulaire actuel est une démonstration et n’enregistre aucune inscription réelle.',
+    a: 'Les renseignements et inscriptions sont indiqués sur le site www.aprems.fr. La date d’ouverture des inscriptions reste à confirmer.',
   },
   {
     q: 'Combien de places sont disponibles ?',
-    a: 'Les places sont limitées. La capacité exacte n’est pas encore confirmée et sera communiquée à l’ouverture des inscriptions.',
+    a: 'Le nombre de places n’a pas été communiqué.',
   },
   {
     q: 'Quelles sont les conditions d’annulation ?',
-    a: 'Les conditions d’annulation et de remboursement seront publiées avec les conditions d’inscription, en attente de validation par l’organisation.',
+    a: 'Les conditions d’annulation et de remboursement n’ont pas encore été publiées.',
+  },
+  {
+    q: 'Comment soumettre un poster ?',
+    a: 'Envoyez votre abstract (400 mots maximum) à sybille.facca@unistra.fr avant le 30/09/2027. Le prix du meilleur poster sera remis par l’APREMS.',
   },
   {
     q: 'Comment contacter l’organisation ?',
-    a: 'Les coordonnées de l’organisation seront publiées prochainement. En attendant, ce site sera mis à jour dès qu’un contact officiel est validé.',
+    a: 'Pour les renseignements et les inscriptions, consultez le site www.aprems.fr. Pour les posters, écrivez à sybille.facca@unistra.fr.',
   },
 ]
+
 
 export const legalLinks = [
   { id: 'mentions', label: 'Mentions légales' },
   { id: 'confidentialite', label: 'Politique de confidentialité' },
   { id: 'conditions', label: 'Conditions d’inscription' },
 ]
-

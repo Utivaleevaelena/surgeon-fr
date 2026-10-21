@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowDown, CalendarDays, MapPin, Users, Wine, GraduationCap } from 'lucide-react'
-import { event, featuredTalk, heroLabels } from '../data/site'
+import { ArrowRight, ArrowDown, CalendarDays, MapPin, Microscope, Award, GraduationCap } from 'lucide-react'
+import { event, heroTheme, heroLabels } from '../data/site'
 import { set, PHOTO_WIDTHS } from '../data/img'
 
-const labelIcons = [Users, Wine, GraduationCap]
+const labelIcons = [Microscope, Award, GraduationCap]
 
 const Tag = ({ style, children, delay = 0 }) => (
   <span
@@ -100,7 +100,7 @@ export default function Hero({ onRegister }) {
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-6 px-5 pb-16 pt-10 sm:px-8 lg:min-h-[calc(100vh-72px)] lg:grid-cols-[1.08fr_0.92fr] lg:px-12 lg:pb-14 lg:pt-8">
         <div className="relative z-10 max-w-[44rem]">
           <p className="eyebrow hero-in" style={{ '--d': '100ms' }}>
-            Strasbourg · Édition 2027
+            Strasbourg · {event.edition}
           </p>
           <h1 id="hero-title" className="h-display mt-6 hero-in" style={{ '--d': '220ms' }}>
             Journées de la Main
@@ -135,11 +135,9 @@ export default function Hero({ onRegister }) {
           </p>
 
           <div className="mt-7 hero-in" style={{ '--d': '560ms' }}>
-            <p className="eyebrow !text-[0.6875rem] sm:!text-xs">Parmi les thèmes annoncés</p>
-            <p className="mt-3 max-w-[32rem] font-serif text-[1.7rem] font-medium leading-[1.15]">
-              Planification 3D de l’arthroplastie trapézo-métacarpienne (TMC)
-            </p>
-            <p className="mt-1.5 text-[1.02rem] font-medium text-gold-deep">{featuredTalk.speaker}</p>
+            <p className="eyebrow !text-[0.6875rem] sm:!text-xs">{heroTheme.label}</p>
+            <p className="mt-3 max-w-[32rem] font-serif text-[1.9rem] font-medium leading-[1.12]">{heroTheme.title}</p>
+            <p className="mt-1.5 text-[0.95rem] font-medium text-gold-deep">{heroTheme.organisation}</p>
             <a href="#themes" className="-mb-1 mt-0.5 inline-flex min-h-11 items-center gap-2 text-[0.86rem] font-medium text-navy underline-offset-4 hover:underline lg:mb-0 lg:mt-2 lg:min-h-0">Découvrir tous les thèmes <ArrowRight size={14} /></a>
           </div>
 

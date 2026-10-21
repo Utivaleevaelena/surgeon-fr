@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Modal } from './ui'
 import { Monogram } from './Header'
-import { event, legalLinks, contact, organizers } from '../data/site'
+import { event, legalLinks, contact, organizers, registration } from '../data/site'
 import { set, PHOTO_WIDTHS } from '../data/img'
 
 const shortcuts = [
@@ -49,15 +49,24 @@ export default function Footer() {
           </nav>
           <div>
             <p className="text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.26em] text-gold">Organisation & contact</p>
-            <p className="mt-4 text-[0.92rem] text-white/75">
-              {organizers.entity ?? 'Organisateur et partenaires 2027 : à confirmer.'}
+            <ul className="mt-4 space-y-1 text-[0.92rem] text-white/80">
+              {organizers.people.map((o) => (
+                <li key={o.name}>{o.name}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[0.82rem] leading-relaxed text-white/60">
+              {organizers.structures.join(' · ')}
             </p>
-            <p className="mt-2 text-[0.92rem] text-white/75">
-              {contact.email ? <a className="underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a> : 'Coordonnées à publier prochainement.'}
+            <p className="mt-4 text-[0.92rem] text-white/75">Inscriptions : {registration.siteLabel}</p>
+            <p className="text-[0.92rem] text-white/75">
+              Posters :{' '}
+              <a
+                className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-gold lg:min-h-0"
+                href={`mailto:${contact.posterEmail}`}
+              >
+                {contact.posterEmail}
+              </a>
             </p>
-            <div className="mt-5 rounded-lg border border-dashed border-white/25 px-4 py-3 text-[0.8rem] text-white/60">
-              Emplacement réservé aux logos des partenaires
-            </div>
           </div>
         </div>
 

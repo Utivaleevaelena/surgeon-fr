@@ -1,35 +1,22 @@
-import { ArrowRight } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
-import { DemoBadge } from './ui'
+import { set } from '../data/img'
 import { speakers } from '../data/site'
-import { set, CUTOUT_WIDTHS } from '../data/img'
 
-function Photo({ src, alt, demo }) {
-  return (
-    <div className="relative aspect-[4/4.4] overflow-hidden bg-[#e9e3d8]">
-      <img
-        src={`/assets/img/${src}-640.webp`}
-        srcSet={set(src, [640, 960])}
-        sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 90vw"
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        width="640"
-        height="640"
-        className="h-full w-full object-cover grayscale transition duration-[1200ms] group-hover:scale-[1.05]"
-      />
-      <span className="absolute inset-0 bg-[#d9c9b0]/25 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0" aria-hidden="true" />
-      {demo && <DemoBadge className="absolute bottom-3 left-3">Portrait de démonstration</DemoBadge>}
-    </div>
-  )
-}
+const initials = (name) =>
+  name
+    .replace(/^(Pr|Dr|Drs)\s+/, '')
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
 
 export default function Speakers() {
   return (
     <section id="intervenants" aria-labelledby="spk-title" className="relative overflow-hidden bg-ivory py-20 lg:py-28">
       <img
         src="/assets/img/hand-muscle-900.webp"
-        srcSet={set('hand-muscle', CUTOUT_WIDTHS)}
+        srcSet={set('hand-muscle', [560, 900])}
         sizes="(min-width: 1024px) 30vw, 70vw"
         width="900"
         height="1125"
@@ -46,34 +33,52 @@ export default function Speakers() {
           </h2>
         </Reveal>
         <Reveal delay={140}>
-          <p className="mt-5 max-w-xl text-navy/75">
-            La liste des intervenants est en cours de constitution. Une première intervention est annoncée ; les autres seront dévoilées avec le programme définitif.
-          </p>
+          <p className="mt-5 max-w-xl text-navy/75">{speakers.intro}</p>
         </Reveal>
 
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {speakers.confirmed.map((s, i) => (
-            <Reveal as="li" key={s.name} delay={i * 90}>
+        <Reveal delay={160}><p className="eyebrow mt-12">Organisation</p></Reveal>
+        <ul className="mt-6 grid gap-6 md:grid-cols-3">
+          {speakers.organizers.map((o, i) => (
+            <Reveal as="li" key={o.name} delay={i * 90}>
               <article className="group h-full overflow-hidden rounded-2xl bg-white shadow-[0_24px_40px_-28px_rgba(16,42,66,0.45)] ring-1 ring-navy/5 transition duration-500 hover:-translate-y-2 hover:shadow-[0_34px_50px_-28px_rgba(16,42,66,0.55)]">
-                <Photo src={s.photo} alt={`Portrait de ${s.name}`} demo={s.photoIsPlaceholder} />
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#e9e3d8]">
+                  <img
+                    src={`/assets/img/${speakers.portraits[i % speakers.portraits.length]}-640.webp`}
+                    srcSet={set(speakers.portraits[i % speakers.portraits.length], [640, 960])}
+                    sizes="(min-width: 768px) 30vw, 90vw"
+                    alt=""
+                    aria-hidden="true"
+                    width="640"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top grayscale transition duration-[1200ms] group-hover:scale-[1.05]"
+                  />
+                  <span className="absolute inset-0 bg-[#d9c9b0]/25 mix-blend-multiply" aria-hidden="true" />
+                </div>
                 <div className="p-5">
-                  <p className="text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.24em] text-gold-deep">{s.role}</p>
-                  <h3 className="mt-2 font-serif text-[1.7rem] font-semibold leading-tight">{s.name}</h3>
-                  <p className="mt-1 text-[0.9rem] leading-snug text-navy/75">{s.topic}</p>
-                  <a href="#themes" className="-mb-2 mt-2 inline-flex min-h-11 items-center gap-2 text-[0.82rem] font-medium text-navy transition hover:gap-3 hover:text-gold-deep lg:mb-0 lg:mt-5 lg:min-h-0">
-                    Découvrir l’intervention <ArrowRight size={15} />
-                  </a>
+                  <h3 className="font-serif text-[1.7rem] font-semibold leading-tight">{o.name}</h3>
+                  <p className="mt-1 text-[0.9rem] leading-snug text-navy/75">{o.topic}</p>
                 </div>
               </article>
             </Reveal>
           ))}
-          {speakers.placeholders.map((s, i) => (
-            <Reveal as="li" key={i} delay={(i + 1) * 90}>
-              <article className="group h-full overflow-hidden rounded-2xl bg-white/70 ring-1 ring-navy/5 transition duration-500 hover:-translate-y-2">
-                <Photo src={s.photo} alt="Silhouette d’un chirurgien portant des loupes binoculaires — intervenant à annoncer" />
-                <div className="p-5">
-                  <h3 className="font-serif text-[1.55rem] font-semibold leading-tight">Intervenant à annoncer</h3>
-                  <p className="mt-1 text-[0.88rem] leading-snug text-muted">Programme en cours de finalisation</p>
+        </ul>
+
+        <Reveal delay={120}><p className="eyebrow mt-14">Intervenants</p></Reveal>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {speakers.list.map((s, i) => (
+            <Reveal as="li" key={s.name} delay={(i % 4) * 80}>
+              <article className="flex h-full items-start gap-4 rounded-2xl bg-white p-5 ring-1 ring-navy/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgba(16,42,66,0.45)]">
+                <span
+                  aria-hidden="true"
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ice to-white font-serif text-lg font-semibold text-gold-deep ring-1 ring-gold/50"
+                >
+                  {initials(s.name)}
+                </span>
+                <div>
+                  <h3 className="font-serif text-[1.35rem] font-semibold leading-tight">{s.name}</h3>
+                  <p className="mt-1 text-[0.86rem] leading-snug text-navy/70">{s.topic}</p>
                 </div>
               </article>
             </Reveal>

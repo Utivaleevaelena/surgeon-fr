@@ -1,6 +1,6 @@
 import { Reveal } from '../hooks/useReveal'
-import { GoldIcon, DemoBadge } from './ui'
-import { highlights } from '../data/site'
+import { GoldIcon } from './ui'
+import { highlights, organizers } from '../data/site'
 import { set, PHOTO_WIDTHS, CUTOUT_WIDTHS } from '../data/img'
 
 export default function About() {
@@ -18,21 +18,22 @@ export default function About() {
         className="fade-edges pointer-events-none absolute -right-20 top-6 hidden h-[110%] w-auto opacity-[0.10] lg:block"
       />
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20 lg:px-12">
-        <Reveal className="relative">
-          <div className="relative overflow-hidden rounded-[1.4rem] shadow-[0_40px_60px_-30px_rgba(16,42,66,0.45)]">
-            <img
-              src="/assets/img/surgeons-portrait-960.webp"
-              srcSet={set('surgeons-portrait', PHOTO_WIDTHS)}
-              sizes="(min-width:1024px) 45vw, 100vw"
-              alt="Chirurgiens en bloc opératoire, équipés de loupes binoculaires"
-              loading="lazy"
-              width="1086"
-              height="1448"
-              className="aspect-[4/5] w-full object-cover transition duration-[1400ms] hover:scale-[1.03] lg:aspect-[4/4.6]"
-            />
-            <DemoBadge className="absolute bottom-4 left-4" />
-          </div>
-          <span className="absolute -bottom-5 -right-3 hidden h-28 w-28 rounded-full border border-gold/60 lg:block" aria-hidden="true" />
+        <Reveal className="relative mx-auto w-full max-w-[28rem] lg:max-w-none">
+          <figure>
+            <div className="relative overflow-hidden rounded-[1.2rem] bg-[#e4e1cc] shadow-[0_40px_60px_-30px_rgba(16,42,66,0.45)]">
+              <img
+                src="/assets/img/affiche-960.webp"
+                srcSet={set('affiche', [640, 960, 1413])}
+                sizes="(min-width:1024px) 40vw, 90vw"
+                alt="Affiche officielle de la 6ᵉ journée de la Main de Strasbourg : deux chirurgiens autour d’une dissection de main, thème « Ongle – Planification préopératoire », 8 octobre 2027, Institut d’Anatomie de Strasbourg"
+                loading="lazy"
+                width="1413"
+                height="2000"
+                className="block h-auto w-full"
+              />
+            </div>
+            <figcaption className="mt-3 text-[0.8rem] text-muted">Affiche officielle de la 6ᵉ journée · {organizers.posterCredit}</figcaption>
+          </figure>
         </Reveal>
 
         <div>
@@ -45,10 +46,13 @@ export default function About() {
           <Reveal delay={160}>
             <div className="mt-7 max-w-[36rem] space-y-4 text-[1.02rem] text-navy/80">
               <p>
-                Les Journées de la Main de Strasbourg s’inscrivent dans une tradition de formation, de transmission des savoirs et d’échanges entre professionnels.
+                La 6ᵉ journée de la Main de Strasbourg (JMS) aura lieu le 8 octobre 2027 à l’Institut d’Anatomie de l’Université de Strasbourg. Le prix du meilleur poster, de la meilleure dissection et la visite de la cave historique des Hôpitaux Universitaires de Strasbourg seront reconduits.
               </p>
               <p>
-                À travers des présentations scientifiques, des discussions cliniques et des temps de rencontre, cette journée souhaite rapprocher l’expertise des enseignants des réalités de la pratique quotidienne.
+                Ce cours sur membres cadavériques s’annonce riche en apprentissages et en échanges entre les experts et les apprenants. Cette année, les futurs chirurgiens de la main pourront s’approprier la chirurgie complexe de l’appareil unguéal et les innovations en matière de planification préopératoire.
+              </p>
+              <p>
+                En alliant théorie et pratique, cette journée permet de se préparer au mieux au métier de chirurgien de la main.
               </p>
             </div>
           </Reveal>

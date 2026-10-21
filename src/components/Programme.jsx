@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Plus, Info } from 'lucide-react'
 import { Reveal, useInView } from '../hooks/useReveal'
 import { GoldIcon, Modal } from './ui'
-import { programme } from '../data/site'
+import { programme, contact } from '../data/site'
 import { set, CUTOUT_WIDTHS } from '../data/img'
 
 function Item({ s, i, open, onToggle, last }) {
@@ -36,7 +36,7 @@ function Item({ s, i, open, onToggle, last }) {
           >
             <span>
               <span className="mb-1 block font-sans text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.24em] text-gold-deep">
-                {String(i + 1).padStart(2, '0')} · {s.category}
+                {s.time} · {s.category}
               </span>
               <span className="block font-serif text-[1.55rem] font-semibold leading-tight text-navy transition-colors group-hover:text-gold-deep">
                 {s.title}
@@ -57,7 +57,17 @@ function Item({ s, i, open, onToggle, last }) {
           className={`grid transition-all duration-500 ease-out ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
         >
           <div className="overflow-hidden">
-            <p className="max-w-xl pt-2 text-[0.95rem] text-navy/80">{s.detail}</p>
+            {s.items && (
+              <ul className="max-w-xl space-y-1.5 pt-2 text-[0.95rem] text-navy/80">
+                {s.items.map((it) => (
+                  <li key={it} className="flex gap-3">
+                    <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {s.detail && <p className="max-w-xl pt-2 text-[0.95rem] text-navy/80">{s.detail}</p>}
           </div>
         </div>
       </div>
@@ -89,7 +99,7 @@ export default function Programme() {
           <ol className="mt-12">
             {programme.sessions.map((s, i) => (
               <Item
-                key={s.title}
+                key={`${s.time}-${s.title}`}
                 s={s}
                 i={i}
                 last={i === programme.sessions.length - 1}
@@ -101,7 +111,7 @@ export default function Programme() {
 
           <Reveal className="mt-10">
             <button type="button" className="btn btn-gold" onClick={() => setPanel(true)}>
-              Voir le programme détaillé
+              Posters et prix
             </button>
           </Reveal>
         </div>
@@ -127,18 +137,20 @@ export default function Programme() {
         </Reveal>
       </div>
 
-      <Modal open={panel} onClose={() => setPanel(false)} label="Programme détaillé">
+      <Modal open={panel} onClose={() => setPanel(false)} label="Posters et prix">
         <div className="p-8 sm:p-12">
-          <p className="eyebrow">Programme détaillé</p>
-          <h3 className="mt-4 font-serif text-4xl font-semibold leading-tight">Le programme officiel arrive bientôt</h3>
+          <p className="eyebrow pr-12">Posters et prix</p>
+          <h3 className="mt-4 font-serif text-4xl font-semibold leading-tight">Présenter un poster</h3>
           <p className="mt-5 text-navy/80">
-            Le programme scientifique, les horaires et la liste complète des intervenants sont en cours de finalisation. Les sept temps de la journée présentés ici donnent la structure envisagée ; aucun horaire n’est confirmé à ce stade.
+            Une session posters accompagne les pauses café et les stands. Le prix du meilleur poster est remis par l’APREMS (14h – 15h) et le prix de la meilleure dissection (1 500 €) en fin de journée.
           </p>
-          <p className="mt-3 text-navy/80">
-            Seule intervention annoncée : « Planification 3D de l’arthroplastie TMC », par le Dr Mahdi Siala — horaire et contenu détaillé à confirmer.
+          <p className="mt-3 rounded-lg border border-gold/50 bg-gold/10 px-4 py-3 text-[0.92rem] text-navy">
+            Envoi des abstracts ({contact.posterMaxWords} mots maximum) à{' '}
+            <a className="font-medium underline underline-offset-4" href={`mailto:${contact.posterEmail}`}>{contact.posterEmail}</a>{' '}
+            avant le {contact.posterDeadline}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#inscription" className="btn btn-navy" onClick={() => setPanel(false)}>Voir les formules</a>
+            <a href="#inscription" className="btn btn-navy" onClick={() => setPanel(false)}>Voir les tarifs</a>
             <button type="button" className="btn btn-outline" onClick={() => setPanel(false)}>Fermer</button>
           </div>
         </div>

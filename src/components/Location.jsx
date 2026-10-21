@@ -62,6 +62,9 @@ export default function Location() {
             <p className="mt-6 max-w-md text-[1rem] text-navy/80">
               Situé au cœur du secteur hospitalier historique de Strasbourg, l’Institut d’Anatomie offre un cadre singulier pour les rencontres scientifiques et la formation.
             </p>
+            <p className="mt-3 max-w-md text-[0.9rem] text-navy/70">
+              Le déjeuner et la visite de la cave historique ont lieu à la Cave des Hospices de Strasbourg.
+            </p>
             {!v.confirmed && (
               <p className="mt-3 text-[0.82rem] text-muted">Lieu indiqué à titre prévisionnel, en attente de validation officielle.</p>
             )}
