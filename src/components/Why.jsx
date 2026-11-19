@@ -2,10 +2,24 @@ import { Reveal } from '../hooks/useReveal'
 import { GoldIcon } from './ui'
 import { why } from '../data/site'
 import { set, CUTOUT_WIDTHS } from '../data/img'
+import { archiveById } from '../data/archives'
 
 export default function Why() {
   return (
     <section aria-labelledby="why-title" className="on-dark relative overflow-hidden bg-navy py-20 text-white lg:py-28">
+      <img
+        src={archiveById['archive-hall-01'].thumb}
+        srcSet={archiveById['archive-hall-01'].srcSet}
+        sizes="100vw"
+        width={archiveById['archive-hall-01'].width}
+        height={archiveById['archive-hall-01'].height}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.22] mix-blend-luminosity grayscale"
+      />
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy via-navy/75 to-navy" aria-hidden="true" />
       <img
         src="/assets/img/hand-bones-900.webp"
         srcSet={set('hand-bones', CUTOUT_WIDTHS)}

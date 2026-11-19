@@ -1,7 +1,7 @@
 import { ArrowRight, Info, UtensilsCrossed } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { set, CUTOUT_WIDTHS } from '../data/img'
-import { registration, event } from '../data/site'
+import { registration, event, contact } from '../data/site'
 
 const euro = (n) =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
@@ -61,15 +61,19 @@ export function Registration() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            {registration.open ? (
-              <a href={registration.url} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
-                S’inscrire sur {registration.siteLabel} <ArrowRight size={16} />
+            {registration.open && registration.helloAssoUrl ? (
+              <a href={registration.helloAssoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+                S’inscrire en ligne <ArrowRight size={16} />
                 <span className="sr-only">(s’ouvre dans un nouvel onglet)</span>
               </a>
             ) : (
               <p className="flex max-w-xl items-start gap-3 text-[0.9rem] text-navy/80">
                 <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" aria-hidden="true" />
-                Renseignements et inscriptions sur le site {registration.siteLabel}, indiqué dans le programme officiel. La date d’ouverture des inscriptions reste à confirmer.
+                <span>
+                  {registration.announcement} Renseignements : {registration.siteLabel} ou
+                  <br />
+                  <a className="inline-flex min-h-11 items-center font-medium underline underline-offset-4 lg:min-h-0" href={`mailto:${contact.email}`}>{contact.email}</a>
+                </span>
               </p>
             )}
           </div>

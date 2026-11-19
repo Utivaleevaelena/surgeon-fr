@@ -3,6 +3,7 @@ import { ArrowRight, Info, Clock } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { Modal, DemoBadge } from './ui'
 import { set, CUTOUT_WIDTHS } from '../data/img'
+import { archiveById } from '../data/archives'
 import { themes, themesIntro } from '../data/site'
 
 function ThemeCard({ t, onOpen }) {
@@ -33,6 +34,25 @@ function ThemeCard({ t, onOpen }) {
               height="1125"
               className="fade-edges absolute right-[8%] top-0 h-full w-auto object-contain transition duration-[1400ms] group-hover:scale-[1.05]"
             />
+          </>
+        ) : t.archive ? (
+          <>
+            <img
+              src={archiveById[t.archive].thumb}
+              srcSet={archiveById[t.archive].srcSet}
+              sizes="(min-width: 1280px) 40vw, (min-width: 768px) 45vw, 90vw"
+              width={archiveById[t.archive].width}
+              height={archiveById[t.archive].height}
+              alt={archiveById[t.archive].caption}
+              loading="lazy"
+              decoding="async"
+              style={{ objectPosition: archiveById[t.archive].focal }}
+              className="h-full w-full object-cover [filter:saturate(0.92)_contrast(1.03)] transition duration-[1400ms] group-hover:scale-[1.05]"
+            />
+            <span className="absolute inset-0 bg-gradient-to-t from-navy-deep/75 via-navy/15 to-transparent" aria-hidden="true" />
+            <span className="absolute bottom-3 right-3 rounded-full bg-white/80 px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-navy/80 backdrop-blur sm:text-xs">
+              Photo d’archives
+            </span>
           </>
         ) : (
           <>
@@ -112,7 +132,7 @@ export default function Themes() {
         </ul>
         <p className="mt-8 flex items-center gap-3 text-[0.84rem] text-white/65">
           <Info size={18} className="shrink-0 text-gold" />
-          Programme version 3, susceptible de modifications. Les visuels photographiques sont des visuels de démonstration.
+          Programme version 3, susceptible de modifications. Les photos marquées « Photo d’archives » proviennent d’éditions précédentes ; seul le visuel de la carte « L’ongle » est une illustration de démonstration.
         </p>
       </div>
 

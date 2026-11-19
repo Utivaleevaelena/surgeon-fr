@@ -4,15 +4,6 @@
 //  comme « à confirmer » tant qu'elles ne sont pas validées.
 // ─────────────────────────────────────────────────────────────
 
-const imgSet = (name, widths) => widths.map((w) => `/assets/img/${name}-${w}.webp ${w}w`).join(', ')
-
-const img = (name) => ({
-  src: `/assets/img/${name}-1600.webp`,
-  srcSet: imgSet(name, [960, 1600]),
-  thumb: `/assets/img/${name}-640.webp`,
-  thumbSet: imgSet(name, [640, 960]),
-})
-
 export const event = {
   name: 'Journées de la Main de Strasbourg',
   shortName: 'JMS',
@@ -50,10 +41,20 @@ export const organizers = {
 }
 
 export const contact = {
-  // Adresse communiquée pour l’envoi des abstracts de posters.
-  posterEmail: 'sybille.facca@unistra.fr',
-  posterDeadline: '30/09/2027',
+  // Adresse confirmée : contact général, questions des participants et envoi des abstracts de posters.
+  email: 'sybille.facca@unistra.fr',
+  posterDeadline: '30 septembre 2027',
   posterMaxWords: 400,
+}
+
+// Coordonnées officielles de l’association (mentions légales et pied de page).
+export const association = {
+  name: 'APREMS',
+  fullName: 'Association pour la recherche et l’enseignement de la main à Strasbourg',
+  siret: '533 523 619 00013',
+  address: ['4 avenue des Vosges', '67000 Strasbourg'],
+  phone: '03 68 76 52 45',
+  phoneHref: '+33368765245',
 }
 
 export const nav = [
@@ -133,7 +134,7 @@ export const themes = [
       { t: 'L’après-midi (15h – 17h30) : dissections et implants', who: 'Dr D. Montoya-Faivre' },
       { t: 'En parallèle : atelier cas cliniques de la FESSH, en anglais', who: 'Drs Taleb, Prunières, Siala' },
     ],
-    image: 'surgery-team',
+    archive: 'archive-workshop-03',
   },
   {
     id: 'prix',
@@ -150,8 +151,8 @@ export const themes = [
       { t: 'Visite et repas à la Cave des Hospices de Strasbourg (12h30 – 14h)' },
     ],
     note:
-      'Posters : envoi des abstracts (400 mots maximum) à sybille.facca@unistra.fr avant le 30/09/2027.',
-    image: 'conference-stage',
+      'Posters : envoi des abstracts (400 mots maximum) à sybille.facca@unistra.fr avant le 30 septembre 2027.',
+    archive: 'archive-cave-01',
   },
 ]
 
@@ -165,6 +166,8 @@ export const highlights = [
 
 export const programme = {
   status: 'Programme communiqué par les organisateurs (version 3), susceptible de modifications.',
+  // Incohérence de la version 3 du programme, à confirmer auprès des organisateurs.
+  note: 'Horaires à confirmer : dans la version 3, la pause café (15h – 15h30) et le Cadaverlab (15h – 17h30) se chevauchent.',
   sessions: [
     {
       icon: 'info',
@@ -172,6 +175,7 @@ export const programme = {
       category: 'Accueil',
       title: 'Accueil des participants',
       summary: 'Introduction des organisateurs.',
+      photo: 'archive-venue-01',
       items: ['Introduction des organisateurs : Pr S. Facca, Pr J.-J. Hidalgo-Diaz, Dr K. Erdogan'],
     },
     {
@@ -194,7 +198,8 @@ export const programme = {
       category: 'Pause',
       title: 'Pause café et stands',
       summary: 'Avec la session posters.',
-      detail: 'Posters : envoi des abstracts (400 mots maximum) à sybille.facca@unistra.fr avant le 30/09/2027.',
+      photo: 'archive-hall-01',
+      detail: 'Posters : envoi des abstracts (400 mots maximum) à sybille.facca@unistra.fr avant le 30 septembre 2027.',
     },
     {
       icon: 'scalpel',
@@ -202,6 +207,7 @@ export const programme = {
       category: 'Cadaverlab',
       title: 'Cadaverlab : appareil unguéal',
       summary: 'Sur membres supérieurs cadavériques.',
+      photo: 'archive-workshop-01',
       items: [
         'Dissections de l’appareil unguéal et lambeaux',
         'Greffes unguéales',
@@ -215,6 +221,7 @@ export const programme = {
       category: 'Visite et repas',
       title: 'Cave des Hospices de Strasbourg',
       summary: 'Visite de la cave historique et repas.',
+      photo: 'archive-cave-01',
       detail: 'Repas sur réservation : 20 €.',
     },
     {
@@ -237,6 +244,7 @@ export const programme = {
       category: 'Pause',
       title: 'Pause café et stands',
       summary: 'Un temps d’échanges avec les stands.',
+      photo: 'archive-stand-01',
     },
     {
       icon: 'scalpel',
@@ -244,6 +252,7 @@ export const programme = {
       category: 'Cadaverlab',
       title: 'Cadaverlab : dissections et implants',
       summary: 'Dissections, implants et atelier en parallèle.',
+      photo: 'archive-workshop-02',
       items: [
         'Dissections (Dr D. Montoya-Faivre) et implants',
         'En parallèle : atelier cas cliniques de la FESSH, en anglais (Drs Taleb, Prunières, Siala)',
@@ -294,11 +303,6 @@ export const editions = [
     date: '9 octobre 2026',
     text: 'Lambeaux de la main, sepsis de la main et préparation au Board européen.',
     source: 'https://cfecm.fr/journee-college/5eme-journee-du-college/',
-    images: [
-      { ...img('gal-01'), alt: 'Conférencier devant un écran d’anatomie fonctionnelle de la main' },
-      { ...img('gal-02'), alt: 'Deux chirurgiens étudiant un modèle anatomique de la main' },
-      { ...img('gal-03'), alt: 'Échanges entre participants pendant la pause' },
-    ],
   },
   {
     year: '2025',
@@ -306,11 +310,6 @@ export const editions = [
     date: '10 octobre 2025',
     text: 'Chirurgie des tendons extenseurs et préparation au FESSH.',
     source: 'https://cfecm.fr/journee-college/4eme-journee-cfecm/',
-    images: [
-      { ...img('gal-04'), alt: 'Dissection anatomique de la main sur table de travail' },
-      { ...img('gal-05'), alt: 'Présentation sur grand écran lors d’une conférence' },
-      { ...img('gal-06'), alt: 'Présentation d’un modèle anatomique de la main' },
-    ],
   },
   {
     year: '2024',
@@ -318,13 +317,13 @@ export const editions = [
     date: '4 octobre 2024',
     text: 'Chirurgie des tendons fléchisseurs et formations anatomiques.',
     source: 'https://cfecm.fr/journee-college/3eme-journee-cfecm/',
-    images: [
-      { ...img('gal-07'), alt: 'Salle de conférence pleine devant un écran d’anatomie' },
-      { ...img('gal-08'), alt: 'Participants autour d’un modèle anatomique de la main' },
-      { ...img('conference-stage'), alt: 'Scène de conférence avec projection anatomique' },
-    ],
   },
 ]
+
+export const archiveGallery = {
+  title: 'Archives des Journées de la Main de Strasbourg',
+  note: 'Photographies des éditions précédentes — années à confirmer.',
+}
 
 export const transport = [
   { icon: 'train', label: 'Train', text: 'Gare de Strasbourg' },
@@ -339,10 +338,13 @@ export const registration = {
   // Le programme officiel indique « Renseignements et inscriptions sur le site www.aprems.fr ».
   // Passer à true quand ce site est en ligne : les boutons mèneront alors à l’inscription.
   open: false,
+  // Lien HelloAsso : à renseigner quand il sera fourni (un seul endroit). Aucun paiement n’est actif.
+  helloAssoUrl: null,
+  announcement: 'L’ouverture de l’inscription en ligne sera annoncée ultérieurement.',
   tariffs: [
     { id: 'senior', title: 'Médecins seniors', price: 400 },
     { id: 'cca', title: 'CCA-Assistants', price: 300 },
-    { id: 'interne', title: 'Internes', price: 200, featured: true },
+    { id: 'interne', title: 'Internes', price: 200 },
   ],
   extras: [
     { title: 'Repas à la Cave des Hospices', price: 20, note: 'Sur réservation · 12h30 – 14h' },
@@ -370,7 +372,7 @@ export const faq = [
   },
   {
     q: 'Comment puis-je m’inscrire ?',
-    a: 'Les renseignements et inscriptions sont indiqués sur le site www.aprems.fr. La date d’ouverture des inscriptions reste à confirmer.',
+    a: 'L’ouverture de l’inscription en ligne sera annoncée ultérieurement. En attendant, les renseignements sont indiqués sur le site www.aprems.fr et par e-mail à sybille.facca@unistra.fr.',
   },
   {
     q: 'Combien de places sont disponibles ?',
@@ -382,11 +384,11 @@ export const faq = [
   },
   {
     q: 'Comment soumettre un poster ?',
-    a: 'Envoyez votre abstract (400 mots maximum) à sybille.facca@unistra.fr avant le 30/09/2027. Le prix du meilleur poster sera remis par l’APREMS.',
+    a: 'Envoyez votre abstract (400 mots maximum) à sybille.facca@unistra.fr avant le 30 septembre 2027. Le prix du meilleur poster sera remis par l’APREMS.',
   },
   {
     q: 'Comment contacter l’organisation ?',
-    a: 'Pour les renseignements et les inscriptions, consultez le site www.aprems.fr. Pour les posters, écrivez à sybille.facca@unistra.fr.',
+    a: 'Pour toute question, écrivez à sybille.facca@unistra.fr. L’association organisatrice est l’APREMS (4 avenue des Vosges, 67000 Strasbourg · 03 68 76 52 45).',
   },
 ]
 

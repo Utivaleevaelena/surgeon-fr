@@ -22,7 +22,10 @@ Tout le contenu éditable est centralisé dans [`src/data/site.js`](src/data/sit
 | Programme horaire (v3) | `programme` |
 | Intervenants (photos, noms, sujets) | `speakers` |
 | Éditions précédentes + galerie | `editions` |
-| **Tarifs**, repas, site d’inscription, ouverture (`open`) | `registration` |
+| **Tarifs**, repas, ouverture (`open`) et **lien HelloAsso** (`helloAssoUrl`) | `registration` |
+| Coordonnées APREMS (pied de page, mentions légales) | `association` |
+| E-mail de contact (questions, posters) | `contact` |
+| Photos d’archives (légendes, ordre) | `src/data/archives.js` |
 | FAQ | `faq` |
 
 Source des contenus : annonce officielle, programme CFECM « 6e journée (08.10.27) V3 » et affiche.
@@ -31,7 +34,10 @@ tant que `registration.open` vaut `false`, le site affiche l’information sans 
 
 ## Images
 
-Les visuels optimisés sont dans `public/assets/` (WebP / PNG). Ce sont des **visuels de
-démonstration** (portrait, bloc opératoire, galerie) à remplacer par des
-photographies autorisées avant publication ; ils sont signalés comme tels sur le site.
+Les visuels optimisés sont dans `public/assets/` (WebP / PNG). Les photos d’archives fournies par le client
+sont dans `public/assets/img/archives/` (copies sans métadonnées ; originaux non versionnés). Les images
+générées restantes sont signalées « Visuel de démonstration » sur le site.
+
+**Inscription en ligne** : renseigner `registration.helloAssoUrl` puis passer `registration.open` à `true`
+(un seul endroit, `src/data/site.js`). Aucun paiement n’est actif tant que ce lien est absent.
 Les fichiers bruts du dossier de travail (`ChatGPT Image*.png`) ne sont pas versionnés.

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Plus, Info } from 'lucide-react'
 import { Reveal, useInView } from '../hooks/useReveal'
 import { GoldIcon, Modal } from './ui'
+import { archiveById } from '../data/archives'
 import { programme, contact } from '../data/site'
 import { set, CUTOUT_WIDTHS } from '../data/img'
 
@@ -68,6 +69,26 @@ function Item({ s, i, open, onToggle, last }) {
               </ul>
             )}
             {s.detail && <p className="max-w-xl pt-2 text-[0.95rem] text-navy/80">{s.detail}</p>}
+            {open && s.photo && (
+              <figure className="mt-4 max-w-md">
+                <div className="relative overflow-hidden rounded-xl ring-1 ring-navy/10">
+                  <img
+                    src={archiveById[s.photo].thumb}
+                    srcSet={archiveById[s.photo].srcSet}
+                    sizes="(min-width: 640px) 28rem, 80vw"
+                    width={archiveById[s.photo].width}
+                    height={archiveById[s.photo].height}
+                    alt={archiveById[s.photo].caption}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: archiveById[s.photo].focal }}
+                    className="aspect-[16/10] w-full object-cover [filter:saturate(0.94)_contrast(1.03)]"
+                  />
+                  <span className="pointer-events-none absolute inset-0 bg-[#b99165]/10 mix-blend-soft-light" aria-hidden="true" />
+                </div>
+                <figcaption className="mt-2 text-[0.8rem] text-muted">Photo d’archives · {archiveById[s.photo].caption}</figcaption>
+              </figure>
+            )}
           </div>
         </div>
       </div>
@@ -94,6 +115,12 @@ export default function Programme() {
               <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" />
               {programme.status}
             </p>
+            {programme.note && (
+              <p className="mt-3 flex max-w-xl items-start gap-3 rounded-lg border border-gold/50 bg-gold/10 px-4 py-3 text-[0.9rem] text-navy/90">
+                <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" />
+                {programme.note}
+              </p>
+            )}
           </Reveal>
 
           <ol className="mt-12">
@@ -146,7 +173,7 @@ export default function Programme() {
           </p>
           <p className="mt-3 rounded-lg border border-gold/50 bg-gold/10 px-4 py-3 text-[0.92rem] text-navy">
             Envoi des abstracts ({contact.posterMaxWords} mots maximum) à{' '}
-            <a className="font-medium underline underline-offset-4" href={`mailto:${contact.posterEmail}`}>{contact.posterEmail}</a>{' '}
+            <a className="font-medium underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>{' '}
             avant le {contact.posterDeadline}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

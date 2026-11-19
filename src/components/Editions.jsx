@@ -1,17 +1,35 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
-import { Modal, DemoBadge } from './ui'
-import { editions } from '../data/site'
+import { Modal } from './ui'
 import { set, CUTOUT_WIDTHS } from '../data/img'
+import { archiveById } from '../data/archives'
+import { editions, archiveGallery } from '../data/site'
 
-function Lightbox({ edition, index, setIndex, onClose }) {
-  const imgs = edition?.images ?? []
-  const next = () => setIndex((index + 1) % imgs.length)
-  const prev = () => setIndex((index - 1 + imgs.length) % imgs.length)
+// Ordre d’affichage et du lightbox : deux photos mises en avant, puis la mosaïque.
+const FEATURED = ['archive-workshop-03', 'archive-conference-01']
+const REST = [
+  'archive-venue-01',
+  'archive-cave-01',
+  'archive-workshop-01',
+  'archive-presentation-01',
+  'archive-hall-01',
+  'archive-venue-03',
+  'archive-workshop-02',
+  'archive-stand-01',
+  'archive-venue-02',
+  'archive-presentation-02',
+]
+const ORDER = [...FEATURED, ...REST].map((id) => archiveById[id])
+
+function Lightbox({ index, setIndex, onClose }) {
+  const open = index !== null
+  const p = open ? ORDER[index] : null
+  const next = () => setIndex((index + 1) % ORDER.length)
+  const prev = () => setIndex((index - 1 + ORDER.length) % ORDER.length)
 
   useEffect(() => {
-    if (!edition) return
+    if (!open) return
     const onKey = (e) => {
       if (e.key === 'ArrowRight') next()
       if (e.key === 'ArrowLeft') prev()
@@ -21,22 +39,25 @@ function Lightbox({ edition, index, setIndex, onClose }) {
   }) // eslint-disable-line
 
   return (
-    <Modal open={!!edition} onClose={onClose} label="Galerie photo" tone="dark" wide overlayClose>
-      {edition && (
+    <Modal open={open} onClose={onClose} label="Galerie photo — archives" tone="dark" wide overlayClose>
+      {p && (
         <figure className="relative">
-          <img
-            src={imgs[index].src}
-            srcSet={imgs[index].srcSet}
-            sizes="(min-width: 1024px) 960px, 100vw"
-            width="1448"
-            height="1086"
-            alt={imgs[index].alt}
-            className="max-h-[72vh] w-full bg-navy-deep object-contain"
-          />
+          <div className="grid max-h-[72vh] place-items-center bg-navy-deep">
+            <img
+              src={p.src}
+              srcSet={p.srcSet}
+              sizes="(min-width: 1024px) 960px, 100vw"
+              width={p.width}
+              height={p.height}
+              alt={p.caption}
+              decoding="async"
+              className="max-h-[72vh] w-auto max-w-full object-contain"
+            />
+          </div>
           <button
             type="button"
             onClick={prev}
-            aria-label="Image précédente"
+            aria-label="Photo précédente"
             className="absolute left-3 top-[40%] grid h-12 w-12 place-items-center rounded-full bg-navy/70 text-white shadow-lg ring-1 ring-white/30 backdrop-blur-md transition hover:scale-105 hover:bg-navy/90"
           >
             <ChevronLeft />
@@ -44,19 +65,18 @@ function Lightbox({ edition, index, setIndex, onClose }) {
           <button
             type="button"
             onClick={next}
-            aria-label="Image suivante"
+            aria-label="Photo suivante"
             className="absolute right-3 top-[40%] grid h-12 w-12 place-items-center rounded-full bg-navy/70 text-white shadow-lg ring-1 ring-white/30 backdrop-blur-md transition hover:scale-105 hover:bg-navy/90"
           >
             <ChevronRight />
           </button>
           <figcaption className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
             <span>
-              <span className="font-serif text-2xl font-semibold">{edition.year} — {edition.title}</span>
-              <span className="mt-1 block text-sm text-white/70">{imgs[index].alt}</span>
+              <span className="block font-serif text-2xl font-semibold">Archives — années à confirmer</span>
+              <span className="mt-1 block text-sm text-white/75">{p.caption}</span>
             </span>
-            <span className="flex items-center gap-4 text-sm text-white/70">
-              <DemoBadge>Visuel de démonstration</DemoBadge>
-              {index + 1} / {imgs.length}
+            <span className="text-sm text-white/70" aria-live="polite">
+              {index + 1} / {ORDER.length}
             </span>
           </figcaption>
         </figure>
@@ -65,8 +85,38 @@ function Lightbox({ edition, index, setIndex, onClose }) {
   )
 }
 
+function Photo({ p, index, onOpen, sizes, className = '', fill = false }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(index)}
+      aria-label={`Agrandir la photo : ${p.caption}`}
+      className={`group relative block w-full overflow-hidden rounded-xl bg-[#e9e3d8] text-left ring-1 ring-navy/10 ${className}`}
+    >
+      <img
+        src={p.thumb}
+        srcSet={p.srcSet}
+        sizes={sizes}
+        width={p.width}
+        height={p.height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style={{ objectPosition: p.focal }}
+        className={`block w-full transition duration-[1200ms] [filter:saturate(0.94)_contrast(1.03)] group-hover:scale-[1.04] ${fill ? 'absolute inset-0 h-full object-cover' : 'h-auto'}`}
+      />
+      {/* teinte douce commune pour unifier l’ensemble des archives */}
+      <span className="pointer-events-none absolute inset-0 bg-[#b99165]/10 mix-blend-soft-light" aria-hidden="true" />
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/0 to-transparent opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 p-3 text-[0.8rem] leading-snug text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+        {p.caption}
+      </span>
+    </button>
+  )
+}
+
 export default function Editions() {
-  const [sel, setSel] = useState(null) // { e, i }
+  const [open, setOpen] = useState(null)
 
   return (
     <section id="editions" aria-labelledby="ed-title" className="relative overflow-hidden bg-ivory py-20 lg:py-32">
@@ -92,72 +142,63 @@ export default function Editions() {
           </p>
         </Reveal>
 
-        <ul className="mt-12 grid gap-8 lg:grid-cols-3">
-          {editions.map((e, ei) => (
-            <Reveal as="li" key={e.year} delay={ei * 110}>
-              <article className="flex h-full flex-col rounded-2xl bg-white p-4 shadow-[0_24px_44px_-30px_rgba(16,42,66,0.5)] ring-1 ring-navy/5">
-                <div className="grid h-60 grid-cols-3 grid-rows-2 gap-2 sm:h-72">
-                  {e.images.map((im, ii) => (
-                    <button
-                      key={im.src}
-                      type="button"
-                      onClick={() => setSel({ e, i: ii })}
-                      aria-label={`Agrandir : ${im.alt}`}
-                      className={`group relative overflow-hidden rounded-lg ${ii === 0 ? 'col-span-2 row-span-2' : ''}`}
-                    >
-                      <img
-                        src={im.thumb}
-                        srcSet={im.thumbSet}
-                        sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 66vw"
-                        alt=""
-                        loading="lazy"
-                        width="640"
-                        height="480"
-                        className="h-full w-full object-cover transition duration-[1000ms] group-hover:scale-[1.07]"
-                      />
-                      <span className="absolute inset-0 bg-navy/0 transition group-hover:bg-navy/20" aria-hidden="true" />
-                    </button>
-                  ))}
-                </div>
-                <div className="flex flex-1 flex-col px-2 pb-2 pt-6">
-                  <p className="font-serif text-5xl font-semibold leading-none text-gold-deep">{e.year}</p>
-                  <h3 className="mt-3 font-serif text-[1.55rem] font-semibold leading-tight">{e.title}</h3>
-                  <p className="mt-1 text-[0.8rem] font-medium uppercase tracking-[0.16em] text-muted">{e.date}</p>
-                  <p className="mt-3 text-[0.92rem] leading-snug text-navy/75">{e.text}</p>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-                    <button
-                      type="button"
-                      onClick={() => setSel({ e, i: 0 })}
-                      className="inline-flex min-h-11 items-center gap-2 text-[0.84rem] font-medium text-navy transition hover:gap-3 hover:text-gold-deep lg:min-h-0"
-                    >
-                      Ouvrir la galerie <ArrowRight size={15} />
-                    </button>
-                    <a
-                      href={e.source}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1.5 text-[0.76rem] text-muted underline-offset-4 hover:text-navy hover:underline lg:min-h-0"
-                    >
-                      Source <ExternalLink size={13} />
-                      <span className="sr-only">(s’ouvre dans un nouvel onglet)</span>
-                    </a>
-                  </div>
-                </div>
+        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+          {editions.map((e, i) => (
+            <Reveal as="li" key={e.year} delay={i * 110}>
+              <article className="flex h-full flex-col rounded-2xl bg-white p-7 shadow-[0_24px_44px_-30px_rgba(16,42,66,0.5)] ring-1 ring-navy/5">
+                <p className="font-serif text-6xl font-semibold leading-none text-gold-deep">{e.year}</p>
+                <span className="mt-5 block h-px w-12 bg-gold/70" aria-hidden="true" />
+                <h3 className="mt-5 font-serif text-[1.65rem] font-semibold leading-tight">{e.title}</h3>
+                <p className="mt-1 text-[0.8rem] font-medium uppercase tracking-[0.16em] text-muted">{e.date}</p>
+                <p className="mt-3 text-[0.92rem] leading-snug text-navy/75">{e.text}</p>
+                <a
+                  href={e.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-[0.8rem] text-muted underline-offset-4 hover:text-navy hover:underline lg:min-h-0"
+                >
+                  Source <ExternalLink size={13} />
+                  <span className="sr-only">(s’ouvre dans un nouvel onglet)</span>
+                </a>
               </article>
             </Reveal>
           ))}
         </ul>
-        <p className="mt-6 text-center text-[0.8rem] text-muted">
-          Visuels de démonstration — à remplacer par les photographies d’archives autorisées par les organisateurs.
-        </p>
+
+        {/* Archives : années non confirmées, donc galerie commune */}
+        <div className="mt-20">
+          <Reveal><p className="eyebrow">Archives</p></Reveal>
+          <Reveal delay={80}>
+            <h3 className="mt-4 max-w-3xl font-serif text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-[1.1]">{archiveGallery.title}</h3>
+          </Reveal>
+          <Reveal delay={140}>
+            <p className="mt-3 text-[0.95rem] text-muted">{archiveGallery.note}</p>
+          </Reveal>
+
+          <div className="mt-10 grid gap-4 lg:grid-cols-[1.55fr_1fr]">
+            <Reveal>
+              <Photo p={ORDER[0]} index={0} onOpen={setOpen} sizes="(min-width: 1024px) 55vw, 100vw" fill className="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[26rem]" />
+            </Reveal>
+            <Reveal delay={100}>
+              <Photo p={ORDER[1]} index={1} onOpen={setOpen} sizes="(min-width: 1024px) 35vw, 100vw" fill className="aspect-[4/5] lg:aspect-auto lg:h-full" />
+            </Reveal>
+          </div>
+
+          <ul className="mt-4 columns-2 gap-4 md:columns-3 lg:columns-4 [&>li]:mb-4 [&>li]:break-inside-avoid">
+            {REST.map((id, i) => (
+              <Reveal as="li" key={id} delay={(i % 4) * 70}>
+                <Photo p={archiveById[id]} index={i + FEATURED.length} onOpen={setOpen} sizes="(min-width: 1024px) 22vw, (min-width: 768px) 31vw, 48vw" />
+              </Reveal>
+            ))}
+          </ul>
+          <p className="mt-6 inline-flex items-center gap-2 text-[0.84rem] text-muted">
+            <ArrowRight size={14} className="text-gold-deep" aria-hidden="true" />
+            Photographies d’archives fournies par les organisateurs, sans lien avec le programme 2027.
+          </p>
+        </div>
       </div>
 
-      <Lightbox
-        edition={sel?.e}
-        index={sel?.i ?? 0}
-        setIndex={(i) => setSel((s) => ({ ...s, i }))}
-        onClose={() => setSel(null)}
-      />
+      <Lightbox index={open} setIndex={setOpen} onClose={() => setOpen(null)} />
     </section>
   )
 }

@@ -5,3 +5,7 @@ dist
 ChatGPT Image*.png
 Focused Surgical Team*.png
 .claude/
+
+# Matériaux bruts du client (non versionnés)
+фото с последних лет события */
+*.docx

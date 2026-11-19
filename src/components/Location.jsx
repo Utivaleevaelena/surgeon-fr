@@ -1,8 +1,7 @@
 import { ArrowRight, MapPin, Train, Plane, Car, BedDouble, Maximize2 } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
-import { DemoBadge } from './ui'
+import { archiveById } from '../data/archives'
 import { event, transport } from '../data/site'
-import { set, PHOTO_WIDTHS } from '../data/img'
 
 const icons = { train: Train, plane: Plane, car: Car, bed: BedDouble }
 
@@ -94,17 +93,37 @@ export default function Location() {
         <Reveal delay={120} className="relative min-h-[26rem] lg:min-h-[36rem]">
           <div className="absolute inset-0 overflow-hidden rounded-[1.4rem] shadow-[0_40px_60px_-34px_rgba(16,42,66,0.5)]">
             <img
-              src="/assets/img/institute-building-960.webp"
-              srcSet={set('institute-building', PHOTO_WIDTHS)}
-              width="1600"
-              height="900"
+              src={archiveById['archive-hall-01'].thumb}
+              srcSet={archiveById['archive-hall-01'].srcSet}
+              width={archiveById['archive-hall-01'].width}
+              height={archiveById['archive-hall-01'].height}
               sizes="(min-width:1024px) 55vw, 100vw"
-              alt="Bâtiment contemporain avec la cathédrale de Strasbourg en arrière-plan"
+              alt={archiveById['archive-hall-01'].caption}
               loading="lazy"
-              className="h-full w-full object-cover"
+              decoding="async"
+              style={{ objectPosition: archiveById['archive-hall-01'].focal }}
+              className="h-full w-full object-cover [filter:saturate(0.94)_contrast(1.03)]"
             />
-            <DemoBadge className="absolute left-4 top-4" />
+            <span className="pointer-events-none absolute inset-0 bg-[#b99165]/10 mix-blend-soft-light" aria-hidden="true" />
+            <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-navy/80 backdrop-blur sm:text-xs">
+              Photos d’archives
+            </span>
           </div>
+          <figure className="absolute -left-3 bottom-8 w-[min(46%,12rem)] overflow-hidden rounded-xl bg-white p-1.5 shadow-[0_24px_40px_-18px_rgba(16,42,66,0.6)] ring-1 ring-navy/10 sm:left-6 lg:-left-8 lg:w-44">
+            <img
+              src={archiveById['archive-venue-03'].thumb}
+              srcSet={archiveById['archive-venue-03'].srcSet}
+              width={archiveById['archive-venue-03'].width}
+              height={archiveById['archive-venue-03'].height}
+              sizes="12rem"
+              alt={archiveById['archive-venue-03'].caption}
+              loading="lazy"
+              decoding="async"
+              style={{ objectPosition: archiveById['archive-venue-03'].focal }}
+              className="aspect-[3/4] w-full rounded-lg object-cover"
+            />
+            <figcaption className="px-1 pb-0.5 pt-1.5 text-[0.6875rem] leading-snug text-muted sm:text-xs">{archiveById['archive-venue-03'].caption}</figcaption>
+          </figure>
           <a
             href={v.mapsUrl}
             target="_blank"

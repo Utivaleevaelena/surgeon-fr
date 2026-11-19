@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Modal } from './ui'
 import { Monogram } from './Header'
-import { event, legalLinks, contact, organizers, registration } from '../data/site'
+import { event, legalLinks, contact, organizers, registration, association } from '../data/site'
 import { set, PHOTO_WIDTHS } from '../data/img'
 
 const shortcuts = [
@@ -38,6 +38,16 @@ export default function Footer() {
               {event.venue.name}<br />
               {event.venue.street}, {event.venue.city.replace(', France', '')}
             </p>
+            <p className="mt-6 max-w-md text-[0.82rem] leading-relaxed text-white/60">
+              <span className="font-medium text-white/80">{association.name}</span> — {association.fullName}
+              <br />
+              SIRET {association.siret} · {association.address.join(', ')}
+              <br />
+              Tél.{' '}
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-gold lg:min-h-0" href={`tel:${association.phoneHref}`}>
+                {association.phone}
+              </a>
+            </p>
           </div>
           <nav aria-label="Raccourcis du pied de page">
             <p className="text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.26em] text-gold">Navigation</p>
@@ -59,19 +69,19 @@ export default function Footer() {
             </p>
             <p className="mt-4 text-[0.92rem] text-white/75">Inscriptions : {registration.siteLabel}</p>
             <p className="text-[0.92rem] text-white/75">
-              Posters :{' '}
+              Contact, questions et posters :{' '}
               <a
                 className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-gold lg:min-h-0"
-                href={`mailto:${contact.posterEmail}`}
+                href={`mailto:${contact.email}`}
               >
-                {contact.posterEmail}
+                {contact.email}
               </a>
             </p>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/12 pt-6 text-[0.78rem] text-white/60 md:flex-row md:items-center md:justify-between">
-          <p>© {event.year} {event.name}. Prototype de démonstration.</p>
+          <p>© {event.year} {event.name} · {association.name}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-0 lg:gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.id}>
@@ -85,14 +95,48 @@ export default function Footer() {
       </div>
 
       <Modal open={!!doc} onClose={() => setDoc(null)} label={current?.label ?? 'Document'}>
-        <div className="p-8 text-navy sm:p-12">
-          <p className="eyebrow">Document à publier</p>
-          <h3 className="mt-4 font-serif text-4xl font-semibold leading-tight">{current?.label}</h3>
-          <p className="mt-5 text-navy/80">
-            Ce document sera publié par l’organisation avant l’ouverture des inscriptions. Aucune mention légale, identité d’entreprise ou condition n’est inventée dans ce prototype.
-          </p>
-          <button type="button" className="btn btn-navy mt-8" onClick={() => setDoc(null)}>Fermer</button>
-        </div>
+        {doc === 'mentions' ? (
+          <div className="p-8 text-navy sm:p-12">
+            <p className="eyebrow pr-12">Mentions légales</p>
+            <h3 className="mt-4 pr-8 font-serif text-4xl font-semibold leading-tight">Éditeur du site</h3>
+            <dl className="mt-6 space-y-4 text-[0.95rem]">
+              <div>
+                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Association</dt>
+                <dd className="mt-1 font-medium">{association.name}</dd>
+                <dd className="text-navy/80">{association.fullName}</dd>
+              </div>
+              <div>
+                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">SIRET</dt>
+                <dd className="mt-1">{association.siret}</dd>
+              </div>
+              <div>
+                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Adresse</dt>
+                <dd className="mt-1">{association.address.join(', ')}</dd>
+              </div>
+              <div>
+                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Téléphone</dt>
+                <dd className="mt-1"><a className="underline underline-offset-4" href={`tel:${association.phoneHref}`}>{association.phone}</a></dd>
+              </div>
+              <div>
+                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Contact</dt>
+                <dd className="mt-1"><a className="underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+              </div>
+            </dl>
+            <p className="mt-6 text-[0.88rem] text-muted">
+              Les autres mentions obligatoires (direction de la publication, hébergeur, propriété intellectuelle) seront complétées par l’association.
+            </p>
+            <button type="button" className="btn btn-navy mt-8" onClick={() => setDoc(null)}>Fermer</button>
+          </div>
+        ) : (
+          <div className="p-8 text-navy sm:p-12">
+            <p className="eyebrow pr-12">Document à publier</p>
+            <h3 className="mt-4 pr-8 font-serif text-4xl font-semibold leading-tight">{current?.label}</h3>
+            <p className="mt-5 text-navy/80">
+              Ce document sera publié par l’association avant l’ouverture des inscriptions.
+            </p>
+            <button type="button" className="btn btn-navy mt-8" onClick={() => setDoc(null)}>Fermer</button>
+          </div>
+        )}
       </Modal>
     </footer>
   )
