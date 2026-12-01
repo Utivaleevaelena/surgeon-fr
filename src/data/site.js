@@ -146,6 +146,7 @@ export const posterContest = {
   titleLine2: 'Prix étudiant',
   lead: 'Présentez votre poster à l’occasion de la 6ᵉ Journée de la Main de Strasbourg !',
   text: 'Un prix sera décerné à un poster présenté par un(e) étudiant(e).',
+  deadline: 'Date limite d’envoi : 30 septembre 2027.',
   emailLabel: 'Pour participer, envoyez votre poster par e-mail :',
   email: 'Sybille.facca@unistra.fr',
   subject: 'Concours de posters - JMS 2027',

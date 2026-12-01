@@ -9,3 +9,7 @@ Focused Surgical Team*.png
 # Matériaux bruts du client (non versionnés)
 фото с последних лет события */
 *.docx
+
+# Archives d'export
+export/
+Award-Winning*.png

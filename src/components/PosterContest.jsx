@@ -85,6 +85,7 @@ export default function PosterContest() {
             >
               {c.email}
             </a>
+            <p className="mt-3 text-[0.95rem] font-medium text-[#0b2341]">{c.deadline}</p>
             <div className="mt-6">
               <a href={mailto} className="btn !bg-[#103456] !text-white hover:!bg-[#0b2341]">
                 {c.button} <ArrowRight size={18} aria-hidden="true" />
