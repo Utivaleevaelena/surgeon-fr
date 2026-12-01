@@ -10,7 +10,23 @@ function ThemeCard({ t, onOpen }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/40 bg-white/[0.04] transition duration-500 hover:-translate-y-1.5 hover:border-gold hover:bg-white/[0.07]">
       <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-navy-deep via-navy to-[#1b4263]">
-        {t.cutout ? (
+        {t.illustration ? (
+          <>
+            <img
+              src={`/assets/img/${t.illustration.name}-960.webp`}
+              srcSet={`/assets/img/${t.illustration.name}-640.webp 640w, /assets/img/${t.illustration.name}-960.webp 960w, /assets/img/${t.illustration.name}-${t.illustration.width}.webp ${t.illustration.width}w`}
+              sizes="(min-width: 1280px) 40vw, (min-width: 768px) 45vw, 90vw"
+              width={t.illustration.width}
+              height={t.illustration.height}
+              alt={t.illustration.alt}
+              loading="lazy"
+              decoding="async"
+              style={{ objectPosition: t.illustration.focal }}
+              className="h-full w-full object-cover transition duration-[1400ms] group-hover:scale-[1.05]"
+            />
+            <span className="absolute inset-0 bg-gradient-to-t from-navy-deep/65 via-navy/5 to-transparent" aria-hidden="true" />
+          </>
+        ) : t.cutout ? (
           <>
             <img
               src="/assets/img/overlay-dark-560.webp"

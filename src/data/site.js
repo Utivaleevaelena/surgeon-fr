@@ -117,7 +117,13 @@ export const themes = [
       { t: 'Simuler les fractures du poignet au Cadaverlab avant le bloc' },
       { t: 'Place des simulateurs en microchirurgie', who: 'Pr J.-J. Hidalgo' },
     ],
-    cutout: 'thumb-joint',
+    illustration: {
+      name: 'planification',
+      width: 1672,
+      height: 941,
+      focal: '72% 50%',
+      alt: 'Deux chirurgiens en tenue bleue, équipés de loupes binoculaires, examinent sur un écran la représentation 3D d’une main : os, muscles et tendons, avec une prothèse trapézo-métacarpienne et une plaque de radius distal.',
+    },
   },
   {
     id: 'cadaverlab',
