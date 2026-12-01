@@ -136,26 +136,23 @@ export const themes = [
     ],
     archive: 'archive-workshop-03',
   },
-  {
-    id: 'prix',
-    badge: 'Posters et prix',
-    category: 'Posters · Prix · Cave historique',
-    time: null,
-    title: 'Posters, prix et cave historique',
-    summary:
-      'Le prix du meilleur poster, le prix de la meilleure dissection et la visite de la cave historique des Hôpitaux Universitaires de Strasbourg sont reconduits.',
-    intro: '',
-    items: [
-      { t: 'Prix du meilleur poster, remis par l’APREMS (14h – 15h)' },
-      { t: 'Prix de la meilleure dissection : 1 500 €' },
-      { t: 'Visite et repas à la Cave des Hospices de Strasbourg (12h30 – 14h)' },
-    ],
-    note:
-      'Posters : envoi des abstracts (400 mots maximum) à sybille.facca@unistra.fr avant le 30 septembre 2027.',
-    archive: 'archive-cave-01',
-  },
 ]
 
+
+// Concours de posters (section #posters) : textes éditables. Aucun montant, délai ni condition n’est ajouté.
+export const posterContest = {
+  eyebrow: 'Strasbourg · Édition 2027',
+  titleLine1: 'Concours de posters',
+  titleLine2: 'Prix étudiant',
+  lead: 'Présentez votre poster à l’occasion de la 6ᵉ Journée de la Main de Strasbourg !',
+  text: 'Un prix sera décerné à un poster présenté par un(e) étudiant(e).',
+  emailLabel: 'Pour participer, envoyez votre poster par e-mail :',
+  email: 'Sybille.facca@unistra.fr',
+  subject: 'Concours de posters - JMS 2027',
+  button: 'Envoyer mon poster',
+  imageAlt:
+    'Illustration : une jeune médecin en tenue chirurgicale bleue fixe une médaille « 1er prix » sur l’affiche de la 6ᵉ Journée de la Main de Strasbourg, dans une exposition de posters médicaux.',
+}
 
 export const highlights = [
   { icon: 'people', title: 'Expertise', text: 'Des échanges scientifiques de haut niveau.' },

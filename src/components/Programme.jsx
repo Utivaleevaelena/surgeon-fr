@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Plus, Info } from 'lucide-react'
 import { Reveal, useInView } from '../hooks/useReveal'
-import { GoldIcon, Modal } from './ui'
+import { GoldIcon } from './ui'
 import { archiveById } from '../data/archives'
-import { programme, contact } from '../data/site'
+import { programme } from '../data/site'
 import { set, CUTOUT_WIDTHS } from '../data/img'
 
 function Item({ s, i, open, onToggle, last }) {
@@ -98,7 +98,6 @@ function Item({ s, i, open, onToggle, last }) {
 
 export default function Programme() {
   const [openIdx, setOpenIdx] = useState(1)
-  const [panel, setPanel] = useState(false)
 
   return (
     <section id="programme" aria-labelledby="prog-title" className="relative overflow-hidden bg-ivory py-20 lg:py-32">
@@ -137,9 +136,9 @@ export default function Programme() {
           </ol>
 
           <Reveal className="mt-10">
-            <button type="button" className="btn btn-gold" onClick={() => setPanel(true)}>
-              Posters et prix
-            </button>
+            <a href="#posters" className="btn btn-gold">
+              Concours de posters
+            </a>
           </Reveal>
         </div>
 
@@ -164,24 +163,6 @@ export default function Programme() {
         </Reveal>
       </div>
 
-      <Modal open={panel} onClose={() => setPanel(false)} label="Posters et prix">
-        <div className="p-8 sm:p-12">
-          <p className="eyebrow pr-12">Posters et prix</p>
-          <h3 className="mt-4 font-serif text-4xl font-semibold leading-tight">Présenter un poster</h3>
-          <p className="mt-5 text-navy/80">
-            Une session posters accompagne les pauses café et les stands. Le prix du meilleur poster est remis par l’APREMS (14h – 15h) et le prix de la meilleure dissection (1 500 €) en fin de journée.
-          </p>
-          <p className="mt-3 rounded-lg border border-gold/50 bg-gold/10 px-4 py-3 text-[0.92rem] text-navy">
-            Envoi des abstracts ({contact.posterMaxWords} mots maximum) à{' '}
-            <a className="font-medium underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>{' '}
-            avant le {contact.posterDeadline}.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#inscription" className="btn btn-navy" onClick={() => setPanel(false)}>Voir les tarifs</a>
-            <button type="button" className="btn btn-outline" onClick={() => setPanel(false)}>Fermer</button>
-          </div>
-        </div>
-      </Modal>
     </section>
   )
 }

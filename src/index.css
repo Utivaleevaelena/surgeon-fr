@@ -178,6 +178,21 @@
       linear-gradient(to bottom, transparent, #000 var(--fe), #000 calc(100% - var(--fe)), transparent);
     mask-composite: intersect;
   }
+  /* Fondu de l’illustration vers le fond clair (gauche, haut et bas) */
+  .poster-art img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  }
+  @media (min-width: 1024px) {
+    .poster-art img {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 30%),
+        linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent, #000 30%),
+        linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+      mask-composite: intersect;
+    }
+  }
   .float-slow {
     animation: floaty 9s ease-in-out infinite;
   }
@@ -227,6 +242,21 @@
     transition: none !important;
   }
   .reveal-line { stroke-dashoffset: 0 !important; transition: none !important; }
+  /* Fondu de l’illustration vers le fond clair (gauche, haut et bas) */
+  .poster-art img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  }
+  @media (min-width: 1024px) {
+    .poster-art img {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 30%),
+        linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent, #000 30%),
+        linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+      mask-composite: intersect;
+    }
+  }
   .float-slow { animation: none !important; }
   * { scroll-behavior: auto !important; }
 }

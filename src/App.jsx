@@ -5,6 +5,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Themes from './components/Themes'
 import Programme from './components/Programme'
+import PosterContest from './components/PosterContest'
 import Speakers from './components/Speakers'
 import Why from './components/Why'
 import Editions from './components/Editions'
@@ -35,6 +36,7 @@ export default function App() {
         <About />
         <Themes />
         <Programme />
+        <PosterContest />
         <Speakers />
         <Why />
         <Editions />

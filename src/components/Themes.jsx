@@ -125,7 +125,7 @@ export default function Themes() {
 
         <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {themes.map((t, i) => (
-            <Reveal as="li" key={t.id} delay={i * 100}>
+            <Reveal as="li" key={t.id} delay={i * 100} className={i === themes.length - 1 && themes.length % 2 === 1 ? 'md:col-span-2' : ''}>
               <ThemeCard t={t} onOpen={() => setOpen(t.id)} />
             </Reveal>
           ))}
