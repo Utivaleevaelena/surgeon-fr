@@ -4,7 +4,6 @@ import { Reveal, useInView } from '../hooks/useReveal'
 import { GoldIcon } from './ui'
 import { archiveById } from '../data/archives'
 import { programme } from '../data/site'
-import { set, CUTOUT_WIDTHS } from '../data/img'
 
 function Item({ s, i, open, onToggle, last }) {
   const [ref, seen] = useInView({ threshold: 0.4 })
@@ -146,14 +145,15 @@ export default function Programme() {
           <div className="sticky top-28">
             <div className="relative overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-ice via-white to-ivory p-10 shadow-[0_40px_60px_-34px_rgba(16,42,66,0.4)] ring-1 ring-navy/5">
               <img
-                src="/assets/img/hand-bones-900.webp"
-        srcSet={set('hand-bones', CUTOUT_WIDTHS)}
-        sizes="(min-width: 1024px) 28vw, 70vw"
-        width="900"
-        height="1125"
-                alt="Illustration anatomique d’une main en transparence"
+                src="/assets/img/inscription-ongle-900.webp"
+                srcSet="/assets/img/inscription-ongle-560.webp 560w, /assets/img/inscription-ongle-900.webp 900w, /assets/img/inscription-ongle-1200.webp 1200w"
+                sizes="(min-width: 1280px) 30rem, 28rem"
+                width="1200"
+                height="824"
+                alt="Illustration anatomique de l’extrémité d’un doigt : ongle, lit unguéal, os et tissus."
                 loading="lazy"
-                className="fade-edges float-slow mx-auto max-h-[34rem] w-auto"
+                decoding="async"
+                className="fade-edges float-slow mx-auto h-auto w-full"
               />
               <p className="mt-4 text-center text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.28em] text-gold-deep">
                 Anatomie · Technique · Innovation
