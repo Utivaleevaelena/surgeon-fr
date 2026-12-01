@@ -148,7 +148,7 @@ export default function Themes() {
         </ul>
         <p className="mt-8 flex items-center gap-3 text-[0.84rem] text-white/65">
           <Info size={18} className="shrink-0 text-gold" />
-          Programme version 3, susceptible de modifications. Les photos marquées « Photo d’archives » proviennent d’éditions précédentes ; seul le visuel de la carte « L’ongle » est une illustration de démonstration.
+          Programme version 3, susceptible de modifications. Les photos marquées « Photo d’archives » proviennent d’éditions précédentes.
         </p>
       </div>
 

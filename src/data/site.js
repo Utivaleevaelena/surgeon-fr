@@ -99,7 +99,13 @@ export const themes = [
       { t: 'Réponses du chirurgien de la main', who: 'Dr A. Mathiot' },
       { t: 'L’équipe pluridisciplinaire', who: 'Dr A. Keny' },
     ],
-    image: 'gal-04',
+    illustration: {
+      name: 'ongle',
+      width: 1672,
+      height: 941,
+      focal: '45% 50%',
+      alt: 'Illustration anatomique de l’appareil unguéal : pince et instrument autour d’un ongle, avec une coupe détaillée du lit et de la matrice unguéale.',
+    },
   },
   {
     id: 'planification',
