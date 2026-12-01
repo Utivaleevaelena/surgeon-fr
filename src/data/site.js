@@ -328,9 +328,47 @@ export const archiveGallery = {
 export const transport = [
   { icon: 'train', label: 'Train', text: 'Gare de Strasbourg' },
   { icon: 'plane', label: 'Aéroport', text: 'Aéroport international' },
-  { icon: 'car', label: 'Parking', text: 'À confirmer' },
+  { icon: 'car', label: 'Parking', text: 'Dans le bâtiment' },
   { icon: 'bed', label: 'Hébergement', text: 'À confirmer' },
 ]
+
+// Accès au bâtiment : informations lues sur le plan du site de l’Hôpital civil fourni par le client.
+export const access = {
+  title: 'Accéder au bâtiment',
+  intro:
+    'Le plan ci-dessous est celui de l’Hôpital civil. Le bâtiment de l’Institut d’Anatomie y est entouré, avec l’indication « Entrée à l’arrière du bâtiment ».',
+  plan: {
+    caption: 'Plan du site de l’Hôpital civil · Institut d’Anatomie entouré (n° 12) · entrée à l’arrière du bâtiment',
+    alt: 'Plan du site de l’Hôpital civil de Strasbourg : le bâtiment n° 12 est entouré, une flèche jaune et la mention « Entrée à l’arrière du bâtiment » indiquent l’entrée',
+    detailAlt: 'Détail du plan : bâtiment n° 12 entouré, flèche jaune et mention « Entrée à l’arrière du bâtiment »',
+  },
+  entranceCaption: 'Entrée de l’Institut d’Anatomie normale (photo d’archives)',
+  steps: [
+    {
+      title: 'Entrer sur le site de l’Hôpital civil',
+      text: 'Accès indiqués sur le plan : Kirschleger (5h – 22h), Pasteur (entrée 5h – 22h, sortie 24h/24) et Économat (5h – 22h). L’accès Place de l’Hôpital est réservé au personnel.',
+    },
+    {
+      title: 'Rejoindre le bâtiment entouré sur le plan',
+      text: 'Il se trouve au centre du site, repéré par le numéro 12.',
+    },
+    {
+      title: 'Entrer à l’arrière du bâtiment',
+      text: 'L’entrée est située à l’arrière du bâtiment, à l’endroit indiqué par la flèche jaune du plan.',
+    },
+  ],
+  transit: [
+    { line: 'Tram A – D', stop: 'Porte de l’Hôpital' },
+    { line: 'Tram B – C', stop: 'Musée d’Art Moderne' },
+    { line: 'Bus 10', stop: 'Hôtel du département' },
+    { line: 'Bus G', stop: 'Hôpital Civil · Hôtel de Police' },
+  ],
+  parking: {
+    title: 'Parking',
+    text: 'Un parking est disponible dans le bâtiment.',
+    note: 'Accès, nombre de places et tarifs : à confirmer.',
+  },
+}
 
 export const registration = {
   siteLabel: 'www.aprems.fr',
@@ -361,6 +399,10 @@ export const faq = [
   {
     q: 'Où se déroule l’événement ?',
     a: 'À l’Institut d’Anatomie de l’Université de Strasbourg, 1 place de l’Hôpital, 67000 Strasbourg. Le déjeuner et la visite ont lieu à la Cave des Hospices de Strasbourg.',
+  },
+  {
+    q: 'Comment venir et où se garer ?',
+    a: 'Le plan du site de l’Hôpital civil, la photo de l’entrée et le schéma de passage figurent dans « Informations pratiques ». L’entrée se fait à l’arrière du bâtiment. Un parking est disponible dans le bâtiment ; l’accès, le nombre de places et les tarifs restent à confirmer.',
   },
   {
     q: 'Le programme est-il disponible ?',
