@@ -43,7 +43,7 @@ export default function PosterContest() {
 
       <div className="relative mx-auto flex max-w-[1440px] flex-col px-5 sm:px-8 lg:block lg:min-h-[38rem] lg:px-12">
         {/* Illustration : un seul ensemble avec le texte, fondu vers le fond clair */}
-        <div className="poster-art relative -mx-5 mt-10 aspect-[16/10] sm:-mx-8 sm:aspect-[16/9] lg:absolute lg:right-0 lg:top-1/2 lg:mx-0 lg:mt-0 lg:aspect-[1671/941] lg:w-[72%] lg:-translate-y-1/2 2xl:-right-[max(0px,calc((100vw-1440px)/2))]">
+        <div className="poster-art relative -mx-5 mt-10 aspect-[5/4] sm:-mx-8 sm:aspect-[16/9] lg:absolute lg:right-0 lg:top-1/2 lg:mx-0 lg:mt-0 lg:aspect-[1671/941] lg:w-[72%] lg:-translate-y-1/2 2xl:-right-[max(0px,calc((100vw-1440px)/2))]">
           <img
             src="/assets/img/poster-concours-960.webp"
             srcSet={SRCSET}
@@ -53,8 +53,15 @@ export default function PosterContest() {
             alt={c.imageAlt}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-[78%_50%] lg:object-center"
+            className="h-full w-full object-cover object-[100%_50%] sm:object-center lg:object-center"
           />
+          {/* Étroit : le bouton reste sur l’illustration, le texte monte au-dessus */}
+          <a
+            href={mailto}
+            className="btn absolute bottom-5 left-5 z-10 !bg-[#103456] !text-white shadow-[0_14px_30px_-12px_rgba(11,35,65,0.7)] hover:!bg-[#0b2341] sm:bottom-6 sm:left-8 lg:hidden"
+          >
+            {c.button} <ArrowRight size={18} aria-hidden="true" />
+          </a>
         </div>
 
         <div className="relative z-10 order-first max-w-[40rem] py-2 lg:py-24">
@@ -86,7 +93,7 @@ export default function PosterContest() {
               {c.email}
             </a>
             <p className="mt-3 text-[0.95rem] font-medium text-[#0b2341]">{c.deadline}</p>
-            <div className="mt-6">
+            <div className="mt-6 hidden lg:block">
               <a href={mailto} className="btn !bg-[#103456] !text-white hover:!bg-[#0b2341]">
                 {c.button} <ArrowRight size={18} aria-hidden="true" />
               </a>
