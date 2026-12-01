@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus, Info } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { Reveal, useInView } from '../hooks/useReveal'
 import { GoldIcon } from './ui'
 import { archiveById } from '../data/archives'
@@ -85,7 +85,7 @@ function Item({ s, i, open, onToggle, last }) {
                   />
                   <span className="pointer-events-none absolute inset-0 bg-[#b99165]/10 mix-blend-soft-light" aria-hidden="true" />
                 </div>
-                <figcaption className="mt-2 text-[0.8rem] text-muted">Photo d’archives · {archiveById[s.photo].caption}</figcaption>
+                <figcaption className="mt-2 text-[0.8rem] text-muted">{archiveById[s.photo].caption}</figcaption>
               </figure>
             )}
           </div>
@@ -107,18 +107,6 @@ export default function Programme() {
             <h2 id="prog-title" className="h-section mt-5 max-w-[34rem]">
               Une journée rythmée par la science et les échanges
             </h2>
-          </Reveal>
-          <Reveal delay={140}>
-            <p className="mt-5 flex max-w-xl items-start gap-3 rounded-lg bg-ice/70 px-4 py-3 text-[0.9rem] text-navy/85">
-              <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" />
-              {programme.status}
-            </p>
-            {programme.note && (
-              <p className="mt-3 flex max-w-xl items-start gap-3 rounded-lg border border-gold/50 bg-gold/10 px-4 py-3 text-[0.9rem] text-navy/90">
-                <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" />
-                {programme.note}
-              </p>
-            )}
           </Reveal>
 
           <ol className="mt-12">

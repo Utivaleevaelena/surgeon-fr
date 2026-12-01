@@ -49,7 +49,7 @@ export default function About() {
                 La 6ᵉ journée de la Main de Strasbourg (JMS) aura lieu le 8 octobre 2027 à l’Institut d’Anatomie de l’Université de Strasbourg. Le prix du meilleur poster, de la meilleure dissection et la visite de la cave historique des Hôpitaux Universitaires de Strasbourg seront reconduits.
               </p>
               <p>
-                Ce cours sur membres cadavériques s’annonce riche en apprentissages et en échanges entre les experts et les apprenants. Cette année, les futurs chirurgiens de la main pourront s’approprier la chirurgie complexe de l’appareil unguéal et les innovations en matière de planification préopératoire.
+                Ce cours sur sujet anatomique s’annonce riche en apprentissages et en échanges entre les experts et les apprenants. Cette année, les futurs chirurgiens de la main pourront s’approprier la chirurgie complexe de l’appareil unguéal et les innovations en matière de planification préopératoire.
               </p>
               <p>
                 En alliant théorie et pratique, cette journée permet de se préparer au mieux au métier de chirurgien de la main.

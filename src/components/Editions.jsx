@@ -72,7 +72,7 @@ function Lightbox({ index, setIndex, onClose }) {
           </button>
           <figcaption className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
             <span>
-              <span className="block font-serif text-2xl font-semibold">Archives — années à confirmer</span>
+              <span className="block font-serif text-2xl font-semibold">Archives des éditions précédentes</span>
               <span className="mt-1 block text-sm text-white/75">{p.caption}</span>
             </span>
             <span className="text-sm text-white/70" aria-live="polite">
@@ -170,9 +170,6 @@ export default function Editions() {
           <Reveal><p className="eyebrow">Archives</p></Reveal>
           <Reveal delay={80}>
             <h3 className="mt-4 max-w-3xl font-serif text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-[1.1]">{archiveGallery.title}</h3>
-          </Reveal>
-          <Reveal delay={140}>
-            <p className="mt-3 text-[0.95rem] text-muted">{archiveGallery.note}</p>
           </Reveal>
 
           <div className="mt-10 grid gap-4 lg:grid-cols-[1.55fr_1fr]">

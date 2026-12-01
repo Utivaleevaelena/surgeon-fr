@@ -66,9 +66,6 @@ function ThemeCard({ t, onOpen }) {
               className="h-full w-full object-cover [filter:saturate(0.92)_contrast(1.03)] transition duration-[1400ms] group-hover:scale-[1.05]"
             />
             <span className="absolute inset-0 bg-gradient-to-t from-navy-deep/75 via-navy/15 to-transparent" aria-hidden="true" />
-            <span className="absolute bottom-3 right-3 rounded-full bg-white/80 px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-navy/80 backdrop-blur sm:text-xs">
-              Photo d’archives
-            </span>
           </>
         ) : (
           <>
@@ -146,10 +143,6 @@ export default function Themes() {
             </Reveal>
           ))}
         </ul>
-        <p className="mt-8 flex items-center gap-3 text-[0.84rem] text-white/65">
-          <Info size={18} className="shrink-0 text-gold" />
-          Programme version 3, susceptible de modifications. Les photos marquées « Photo d’archives » proviennent d’éditions précédentes.
-        </p>
       </div>
 
       <Modal open={!!current} onClose={() => setOpen(null)} label={current?.title ?? 'Thème'} tone="dark">

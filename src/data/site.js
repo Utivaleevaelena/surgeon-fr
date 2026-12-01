@@ -67,7 +67,7 @@ export const nav = [
   { id: 'inscription', label: 'Inscription' },
 ]
 
-export const heroLabels = ['Cadaverlab sur membres cadavériques', 'Prix du meilleur poster', 'Formation en présentiel']
+export const heroLabels = ['Cadlab sur sujet anatomique', 'Prix du meilleur poster', 'Formation en présentiel']
 
 export const heroTheme = {
   label: 'Thèmes de la journée',
@@ -77,7 +77,7 @@ export const heroTheme = {
 
 export const themesIntro = {
   title: 'Les thèmes de la journée',
-  text: 'Deux thèmes structurent la 6ᵉ journée, l’appareil unguéal et la planification préopératoire, complétés par des séances de Cadaverlab et la remise des prix.',
+  text: 'Deux thèmes structurent la 6ᵉ journée, l’appareil unguéal et la planification préopératoire, complétés par des séances de Cadlab sur sujet anatomique et la remise des prix.',
 }
 
 // `image` = visuel de démonstration (à remplacer par des photos autorisées) ; `cutout` = illustration anatomique.
@@ -120,7 +120,7 @@ export const themes = [
     items: [
       { t: 'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas', who: 'Dr M. Siala' },
       { t: 'L’intérêt dans les fractures complexes du radius distal', who: 'Dr K. Erdogan' },
-      { t: 'Simuler les fractures du poignet au Cadaverlab avant le bloc' },
+      { t: 'Simuler les fractures du poignet en Cadlab avant le bloc' },
       { t: 'Place des simulateurs en microchirurgie', who: 'Pr J.-J. Hidalgo' },
     ],
     illustration: {
@@ -134,13 +134,13 @@ export const themes = [
   {
     id: 'cadaverlab',
     badge: 'Pratique',
-    category: 'Cadaverlab',
+    category: 'Cadlab',
     time: '10h – 12h30 · 15h – 17h30',
-    title: 'Cadaverlab sur membres supérieurs cadavériques',
+    title: 'Cadlab sur sujet anatomique',
     summary:
       'Dissections de l’appareil unguéal et lambeaux, greffes unguéales, stérilisation de la matrice et pose d’implants.',
     intro:
-      'Ce cours sur membres cadavériques s’annonce riche en apprentissages et en échanges entre les experts et les apprenants.',
+      'Ce cours sur sujet anatomique s’annonce riche en apprentissages et en échanges entre les experts et les apprenants.',
     items: [
       { t: 'Le matin (10h – 12h30) : dissections de l’appareil unguéal et lambeaux, greffes unguéales, stérilisation de la matrice, pose d’implants' },
       { t: 'L’après-midi (15h – 17h30) : dissections et implants', who: 'Dr D. Montoya-Faivre' },
@@ -175,9 +175,6 @@ export const highlights = [
 ]
 
 export const programme = {
-  status: 'Programme communiqué par les organisateurs (version 3), susceptible de modifications.',
-  // Incohérence de la version 3 du programme, à confirmer auprès des organisateurs.
-  note: 'Horaires à confirmer : dans la version 3, la pause café (15h – 15h30) et le Cadaverlab (15h – 17h30) se chevauchent.',
   sessions: [
     {
       icon: 'info',
@@ -214,9 +211,9 @@ export const programme = {
     {
       icon: 'scalpel',
       time: '10h00 – 12h30',
-      category: 'Cadaverlab',
-      title: 'Cadaverlab : appareil unguéal',
-      summary: 'Sur membres supérieurs cadavériques.',
+      category: 'Cadlab',
+      title: 'Cadlab : appareil unguéal',
+      summary: 'Sur sujet anatomique.',
       photo: 'archive-workshop-01',
       items: [
         'Dissections de l’appareil unguéal et lambeaux',
@@ -243,7 +240,7 @@ export const programme = {
       items: [
         'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas : Dr M. Siala',
         'L’intérêt dans les fractures complexes du radius distal : Dr K. Erdogan',
-        'Simuler les fractures du poignet au Cadaverlab avant le bloc',
+        'Simuler les fractures du poignet en Cadlab avant le bloc',
         'Place des simulateurs en microchirurgie : Pr J.-J. Hidalgo',
         'Remise du prix du meilleur poster par l’APREMS',
       ],
@@ -259,8 +256,8 @@ export const programme = {
     {
       icon: 'scalpel',
       time: '15h00 – 17h30',
-      category: 'Cadaverlab',
-      title: 'Cadaverlab : dissections et implants',
+      category: 'Cadlab',
+      title: 'Cadlab : dissections et implants',
       summary: 'Dissections, implants et atelier en parallèle.',
       photo: 'archive-workshop-02',
       items: [
@@ -282,7 +279,7 @@ export const programme = {
 
 export const speakers = {
   intro:
-    'Les intervenants du programme (version 3). Les portraits seront ajoutés avec les photographies autorisées.',
+    'Les intervenants de la 6ᵉ journée.',
   organizers: organizers.people,
   list: [
     { name: 'Dr L. Gérard', topic: 'Anatomie de l’appareil unguéal' },
@@ -295,7 +292,7 @@ export const speakers = {
       // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
       photo: { name: 'speaker-siala-avatar', alt: 'Portrait du Dr M. Siala' },
     },
-    { name: 'Dr D. Montoya-Faivre', topic: 'Dissections et implants · Cadaverlab' },
+    { name: 'Dr D. Montoya-Faivre', topic: 'Dissections et implants · Cadlab' },
     { name: 'Dr Taleb', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
     { name: 'Dr Prunières', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
   ],
@@ -337,7 +334,6 @@ export const editions = [
 
 export const archiveGallery = {
   title: 'Archives des Journées de la Main de Strasbourg',
-  note: 'Photographies des éditions précédentes — années à confirmer.',
 }
 
 export const transport = [
@@ -357,7 +353,7 @@ export const access = {
     alt: 'Plan du site de l’Hôpital civil de Strasbourg : le bâtiment n° 12 est entouré, une flèche jaune et la mention « Entrée à l’arrière du bâtiment » indiquent l’entrée',
     detailAlt: 'Détail du plan : bâtiment n° 12 entouré, flèche jaune et mention « Entrée à l’arrière du bâtiment »',
   },
-  entranceCaption: 'Entrée de l’Institut d’Anatomie normale (photo d’archives)',
+  entranceCaption: 'Entrée de l’Institut d’Anatomie normale',
   steps: [
     {
       title: 'Entrer sur le site de l’Hôpital civil',
@@ -381,7 +377,6 @@ export const access = {
   parking: {
     title: 'Parking',
     text: 'Un parking est disponible dans le bâtiment.',
-    note: 'Accès, nombre de places et tarifs : à confirmer.',
   },
 }
 
@@ -417,11 +412,11 @@ export const faq = [
   },
   {
     q: 'Comment venir et où se garer ?',
-    a: 'Le plan du site de l’Hôpital civil, la photo de l’entrée et le schéma de passage figurent dans « Informations pratiques ». L’entrée se fait à l’arrière du bâtiment. Un parking est disponible dans le bâtiment ; l’accès, le nombre de places et les tarifs restent à confirmer.',
+    a: 'Le plan du site de l’Hôpital civil, la photo de l’entrée et le chemin d’accès figurent dans « Informations pratiques ». L’entrée se fait à l’arrière du bâtiment. Un parking est disponible dans le bâtiment ; l’accès, le nombre de places et les tarifs restent à confirmer.',
   },
   {
     q: 'Le programme est-il disponible ?',
-    a: 'Oui, la version 3 du programme est publiée sur cette page. Elle est susceptible d’évoluer ; cette page sera mise à jour en cas de changement.',
+    a: 'Oui, le programme est publié sur cette page. Il peut évoluer ; la page sera mise à jour en cas de changement.',
   },
   {
     q: 'Les repas sont-ils compris ?',

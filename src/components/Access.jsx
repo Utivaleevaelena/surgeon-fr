@@ -59,22 +59,6 @@ export default function Access() {
 
         {/* Détail + photo de l'entrée */}
         <div className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-          <Reveal delay={100}>
-            <figure>
-              <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-navy/10">
-                <img
-                  src="/assets/img/plan/plan-detail.webp"
-                  width="650"
-                  height="320"
-                  alt={access.plan.detailAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="block h-auto w-full"
-                />
-              </div>
-              <figcaption className="mt-3 text-[0.82rem] text-muted">Détail du plan : bâtiment n° 12 et entrée à l’arrière.</figcaption>
-            </figure>
-          </Reveal>
           <Reveal delay={180}>
             <figure>
               <div className="relative overflow-hidden rounded-2xl ring-1 ring-navy/10">
@@ -98,10 +82,21 @@ export default function Access() {
         </div>
       </div>
 
-      {/* Schéma de passage, transports, parking */}
+      {/* Chemin d’accès, transports, parking */}
       <div className="mt-10 grid gap-6 lg:grid-cols-3">
         <Reveal as="div" className="rounded-2xl bg-white p-7 ring-1 ring-navy/10">
-          <h4 className="font-serif text-[1.55rem] font-semibold leading-tight">Schéma de passage</h4>
+          <h4 className="font-serif text-[1.55rem] font-semibold leading-tight">Chemin d’accès</h4>
+          <figure className="mt-5 overflow-hidden rounded-xl ring-1 ring-navy/10">
+            <img
+              src="/assets/img/plan/plan-detail.webp"
+              width="650"
+              height="320"
+              alt={access.plan.detailAlt}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </figure>
           <ol className="mt-5 space-y-5">
             {access.steps.map((st, i) => (
               <li key={st.title} className="relative flex gap-4">
