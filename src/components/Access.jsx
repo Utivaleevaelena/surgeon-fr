@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Maximize2, TramFront, BusFront, ParkingSquare, Info } from 'lucide-react'
+import { Maximize2, TramFront, BusFront, ParkingSquare, Info, Navigation } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { Modal } from './ui'
 import { archiveById } from '../data/archives'
@@ -113,6 +113,15 @@ export default function Access() {
               </li>
             ))}
           </ol>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=1+place+de+l%27H%C3%B4pital%2C+67000+Strasbourg"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-navy mt-6"
+          >
+            <Navigation size={16} aria-hidden="true" /> Itinéraire
+            <span className="sr-only">(s’ouvre dans un nouvel onglet)</span>
+          </a>
         </Reveal>
 
         <Reveal as="div" delay={100} className="rounded-2xl bg-white p-7 ring-1 ring-navy/10">
