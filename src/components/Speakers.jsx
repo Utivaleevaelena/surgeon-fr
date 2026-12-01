@@ -70,12 +70,26 @@ export default function Speakers() {
           {speakers.list.map((s, i) => (
             <Reveal as="li" key={s.name} delay={(i % 4) * 80}>
               <article className="flex h-full items-start gap-4 rounded-2xl bg-white p-5 ring-1 ring-navy/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgba(16,42,66,0.45)]">
-                <span
-                  aria-hidden="true"
-                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ice to-white font-serif text-lg font-semibold text-gold-deep ring-1 ring-gold/50"
-                >
-                  {initials(s.name)}
-                </span>
+                {s.photo ? (
+                  <img
+                    src={`/assets/img/${s.photo.name}-128.webp`}
+                    srcSet={`/assets/img/${s.photo.name}-128.webp 128w, /assets/img/${s.photo.name}-256.webp 256w`}
+                    sizes="72px"
+                    width="256"
+                    height="256"
+                    alt={s.photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[4.5rem] w-[4.5rem] shrink-0 rounded-full object-cover ring-1 ring-gold/60"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ice to-white font-serif text-lg font-semibold text-gold-deep ring-1 ring-gold/50"
+                  >
+                    {initials(s.name)}
+                  </span>
+                )}
                 <div>
                   <h3 className="font-serif text-[1.35rem] font-semibold leading-tight">{s.name}</h3>
                   <p className="mt-1 text-[0.86rem] leading-snug text-navy/70">{s.topic}</p>

@@ -289,7 +289,12 @@ export const speakers = {
     { name: 'Dr S. Guero', topic: 'Les mélanonychies : CAT' },
     { name: 'Dr A. Mathiot', topic: 'Réponses du chirurgien de la main' },
     { name: 'Dr A. Keny', topic: 'L’équipe pluridisciplinaire' },
-    { name: 'Dr M. Siala', topic: 'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas' },
+    {
+      name: 'Dr M. Siala',
+      topic: 'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas',
+      // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
+      photo: { name: 'speaker-siala-avatar', alt: 'Portrait du Dr M. Siala' },
+    },
     { name: 'Dr D. Montoya-Faivre', topic: 'Dissections et implants · Cadaverlab' },
     { name: 'Dr Taleb', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
     { name: 'Dr Prunières', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
