@@ -1,6 +1,5 @@
 import { ArrowRight, Info, UtensilsCrossed } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
-import { set, CUTOUT_WIDTHS } from '../data/img'
 import { registration, event, contact } from '../data/site'
 
 const euro = (n) =>
@@ -10,15 +9,15 @@ export function Registration() {
   return (
     <section id="inscription" aria-labelledby="reg-title" className="relative overflow-hidden bg-gradient-to-b from-ivory via-white to-ice/60 py-20 lg:py-32">
       <img
-        src="/assets/img/hand-bones-900.webp"
-        srcSet={set('hand-bones', CUTOUT_WIDTHS)}
-        sizes="(min-width: 1024px) 30vw, 70vw"
-        width="900"
-        height="1125"
-        alt=""
-        aria-hidden="true"
+        src="/assets/img/inscription-ongle-900.webp"
+        srcSet="/assets/img/inscription-ongle-560.webp 560w, /assets/img/inscription-ongle-900.webp 900w, /assets/img/inscription-ongle-1200.webp 1200w"
+        sizes="(min-width: 1280px) 26rem, 19rem"
+        width="1200"
+        height="824"
+        alt="Illustration anatomique de l’extrémité d’un doigt : ongle, lit unguéal, os et tissus."
         loading="lazy"
-        className="fade-edges pointer-events-none absolute -left-16 top-4 hidden h-[34rem] w-auto -rotate-6 opacity-[0.55] lg:block"
+        decoding="async"
+        className="fade-edges pointer-events-none absolute -left-3 top-10 hidden w-[19rem] -rotate-3 lg:block xl:-left-6 xl:w-[26rem]"
       />
       <div className="relative mx-auto max-w-[1100px] px-5 sm:px-8">
         <div className="text-center lg:pl-[22rem] lg:text-left">
