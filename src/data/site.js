@@ -100,11 +100,11 @@ export const themes = [
       { t: 'L’équipe pluridisciplinaire', who: 'Dr A. Keny' },
     ],
     illustration: {
-      name: 'ongle',
-      width: 1672,
-      height: 941,
-      focal: '45% 50%',
-      alt: 'Illustration anatomique de l’appareil unguéal : pince et instrument autour d’un ongle, avec une coupe détaillée du lit et de la matrice unguéale.',
+      name: 'ongle-photo',
+      width: 1086,
+      height: 679,
+      focal: '50% 50%',
+      alt: 'Photographie de l’extrémité d’un doigt : ongle et lit unguéal.',
     },
   },
   {

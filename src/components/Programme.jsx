@@ -133,15 +133,15 @@ export default function Programme() {
           <div className="sticky top-28">
             <div className="relative overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-ice via-white to-ivory p-10 shadow-[0_40px_60px_-34px_rgba(16,42,66,0.4)] ring-1 ring-navy/5">
               <img
-                src="/assets/img/inscription-ongle-900.webp"
-                srcSet="/assets/img/inscription-ongle-560.webp 560w, /assets/img/inscription-ongle-900.webp 900w, /assets/img/inscription-ongle-1200.webp 1200w"
+                src="/assets/img/ongle-photo43-900.webp"
+                srcSet="/assets/img/ongle-photo43-560.webp 560w, /assets/img/ongle-photo43-900.webp 900w, /assets/img/ongle-photo43-1086.webp 1086w"
                 sizes="(min-width: 1280px) 30rem, 28rem"
-                width="1200"
-                height="824"
-                alt="Illustration anatomique de l’extrémité d’un doigt : ongle, lit unguéal, os et tissus."
+                width="1086"
+                height="815"
+                alt="Photographie de l’extrémité d’un doigt : ongle et lit unguéal."
                 loading="lazy"
                 decoding="async"
-                className="fade-edges float-slow mx-auto h-auto w-full"
+                className="mx-auto h-auto w-full rounded-xl"
               />
               <p className="mt-4 text-center text-[0.6875rem] sm:text-xs font-medium uppercase tracking-[0.28em] text-gold-deep">
                 Anatomie · Technique · Innovation
