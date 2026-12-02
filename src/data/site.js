@@ -450,3 +450,22 @@ export const legalLinks = [
   { id: 'confidentialite', label: 'Politique de confidentialité' },
   { id: 'conditions', label: 'Conditions d’inscription' },
 ]
+
+// Sponsors & partenaires. Cartes purement informatives (aucun lien vers les sites des sociétés).
+// `width` = largeur du logo en % de la carte, ajustée à ses proportions pour un équilibre visuel.
+export const sponsors = {
+  eyebrow: 'Nos partenaires',
+  lead: 'Nous remercions nos partenaires pour leur soutien à la 6ᵉ Journée de la Main de Strasbourg.',
+  button: 'Devenir partenaire',
+  // Adresse de réception des demandes de partenariat : à confirmer auprès des organisateurs.
+  // Par défaut, le contact général de la journée.
+  contactEmail: contact.email,
+  subject: 'Partenariat - JMS 2027',
+  items: [
+    { id: 'depuy', name: 'DePuy Mitek, a Johnson & Johnson company', file: 'depuy', w: 560, h: 152, width: 100 },
+    { id: 'laroche', name: 'La Roche-Posay Laboratoire Dermatologique', file: 'laroche', w: 560, h: 240, width: 72 },
+    { id: 'medartis', name: 'Medartis', file: 'medartis', w: 560, h: 113, width: 100 },
+    { id: 'stryker', name: 'Stryker', file: 'stryker', w: 560, h: 156, width: 92 },
+    { id: 'newclip', name: 'Newclip Technics', file: 'newclip', w: 560, h: 138, width: 100 },
+  ],
+}

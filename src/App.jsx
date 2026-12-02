@@ -12,6 +12,7 @@ import Editions from './components/Editions'
 import Location from './components/Location'
 import { Registration } from './components/Registration'
 import FAQ from './components/FAQ'
+import Sponsors from './components/Sponsors'
 import Footer from './components/Footer'
 import { useActiveSection } from './hooks/useReveal'
 import { nav } from './data/site'
@@ -43,6 +44,7 @@ export default function App() {
         <Location />
         <Registration />
         <FAQ />
+        <Sponsors />
       </main>
       <Footer />
 
