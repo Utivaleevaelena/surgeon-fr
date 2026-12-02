@@ -29,7 +29,7 @@ export const organizers = {
   people: [
     { name: 'Pr Sybille Facca', topic: 'Techniques d’anesthésie de l’ongle' },
     { name: 'Pr Juan-José Hidalgo-Diaz', topic: 'Place des simulateurs en microchirurgie' },
-    { name: 'Dr Kursat Erdogan', topic: 'La planification dans les fractures complexes du radius distal' },
+    { name: 'Dr Kursat Erdogan', topic: 'La planification dans les fractures complexes du radius distal', photo: { name: 'portrait-erdogan', alt: 'Portrait du Dr Kursat Erdogan' } },
   ],
   // Structures dont les logos figurent sur l’affiche officielle.
   structures: [

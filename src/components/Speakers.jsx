@@ -41,20 +41,36 @@ export default function Speakers() {
           {speakers.organizers.map((o, i) => (
             <Reveal as="li" key={o.name} delay={i * 90}>
               <article className="group h-full overflow-hidden rounded-2xl bg-white shadow-[0_24px_40px_-28px_rgba(16,42,66,0.45)] ring-1 ring-navy/5 transition duration-500 hover:-translate-y-2 hover:shadow-[0_34px_50px_-28px_rgba(16,42,66,0.55)]">
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#e9e3d8]">
-                  <img
-                    src={`/assets/img/${speakers.portraits[i % speakers.portraits.length]}-640.webp`}
-                    srcSet={set(speakers.portraits[i % speakers.portraits.length], [640, 960])}
-                    sizes="(min-width: 768px) 30vw, 90vw"
-                    alt=""
-                    aria-hidden="true"
-                    width="640"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top grayscale transition duration-[1200ms] group-hover:scale-[1.05]"
-                  />
-                  <span className="absolute inset-0 bg-[#d9c9b0]/25 mix-blend-multiply" aria-hidden="true" />
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#e9e3d8]">
+                  {o.photo ? (
+                    <img
+                      src={`/assets/img/${o.photo.name}-640.webp`}
+                      srcSet={set(o.photo.name, [640, 960])}
+                      sizes="(min-width: 768px) 30vw, 90vw"
+                      alt={o.photo.alt}
+                      width="640"
+                      height="495"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transition duration-[1200ms] group-hover:scale-[1.05]"
+                    />
+                  ) : (
+                    <>
+                      <img
+                        src={`/assets/img/${speakers.portraits[i % speakers.portraits.length]}-640.webp`}
+                        srcSet={set(speakers.portraits[i % speakers.portraits.length], [640, 960])}
+                        sizes="(min-width: 768px) 30vw, 90vw"
+                        alt=""
+                        aria-hidden="true"
+                        width="640"
+                        height="640"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top grayscale transition duration-[1200ms] group-hover:scale-[1.05]"
+                      />
+                      <span className="absolute inset-0 bg-[#d9c9b0]/25 mix-blend-multiply" aria-hidden="true" />
+                    </>
+                  )}
                 </div>
                 <div className="p-5">
                   <h3 className="font-serif text-[1.7rem] font-semibold leading-tight">{o.name}</h3>
