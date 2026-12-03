@@ -282,6 +282,12 @@ export const speakers = {
     'Les intervenants de la 6ᵉ journée.',
   organizers: organizers.people,
   list: [
+    {
+      name: 'Pr P. Liverneaux',
+      topic: 'Faculty',
+      // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
+      photo: { name: 'speaker-liverneaux-avatar', alt: 'Portrait du Pr Philippe Liverneaux' },
+    },
     { name: 'Dr L. Gérard', topic: 'Anatomie de l’appareil unguéal' },
     { name: 'Dr S. Guero', topic: 'Les mélanonychies : CAT' },
     { name: 'Dr A. Mathiot', topic: 'Réponses du chirurgien de la main' },
