@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, BookOpen } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { Modal } from './ui'
 import { set, CUTOUT_WIDTHS } from '../data/img'
@@ -115,8 +115,55 @@ function Photo({ p, index, onOpen, sizes, className = '', fill = false }) {
   )
 }
 
+function Bilan({ b, open, onClose }) {
+  return (
+    <Modal open={open} onClose={onClose} label={b.title} wide overlayClose>
+      <div className="p-6 pt-14 sm:p-10 sm:pt-16">
+        <p className="eyebrow">{b.meta}</p>
+        <h3 className="mt-3 font-serif text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold leading-tight">{b.title}</h3>
+        <ul className="mt-6 space-y-3">
+          {b.points.map((t) => (
+            <li key={t} className="flex gap-3 text-[0.98rem] leading-snug text-navy/85">
+              <span className="mt-2.5 h-px w-5 shrink-0 bg-gold" aria-hidden="true" /> {t}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-[0.95rem] font-medium text-navy">{b.next}</p>
+
+        <p className="eyebrow mt-10">{b.pagesLabel}</p>
+        <div className="mt-4 grid gap-5 md:grid-cols-2">
+          {b.pages.map((pg, i) => (
+            <a
+              key={pg.src}
+              href={pg.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ouvrir la page ${i + 1} de l’article en grand (nouvel onglet)`}
+              className="block overflow-hidden rounded-xl bg-white shadow-[0_20px_36px_-24px_rgba(16,42,66,0.5)] ring-1 ring-navy/10"
+            >
+              <img src={pg.src} width={pg.width} height={pg.height} alt={pg.alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+            </a>
+          ))}
+        </div>
+        <p className="mt-5 text-[0.82rem] text-muted">
+          Source : {b.source}.
+          {b.url && (
+            <>
+              {' '}
+              <a href={b.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-navy">
+                Lire l’article d’origine
+              </a>
+            </>
+          )}
+        </p>
+      </div>
+    </Modal>
+  )
+}
+
 export default function Editions() {
   const [open, setOpen] = useState(null)
+  const [bilanOpen, setBilanOpen] = useState(false)
 
   return (
     <section id="editions" aria-labelledby="ed-title" className="relative overflow-hidden bg-ivory py-20 lg:py-32">
@@ -151,6 +198,11 @@ export default function Editions() {
                 <h3 className="mt-5 font-serif text-[1.65rem] font-semibold leading-tight">{e.title}</h3>
                 <p className="mt-1 text-[0.8rem] font-medium uppercase tracking-[0.16em] text-muted">{e.date}</p>
                 <p className="mt-3 text-[0.92rem] leading-snug text-navy/75">{e.text}</p>
+                {e.bilan && (
+                  <button type="button" onClick={() => setBilanOpen(true)} className="btn btn-navy mt-5 self-start">
+                    <BookOpen size={16} aria-hidden="true" /> {e.bilan.button}
+                  </button>
+                )}
                 <a
                   href={e.source}
                   target="_blank"
@@ -195,6 +247,7 @@ export default function Editions() {
         </div>
       </div>
 
+      <Bilan b={editions[0].bilan} open={bilanOpen} onClose={() => setBilanOpen(false)} />
       <Lightbox index={open} setIndex={setOpen} onClose={() => setOpen(null)} />
     </section>
   )

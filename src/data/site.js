@@ -321,6 +321,27 @@ export const editions = [
     date: '9 octobre 2026',
     text: 'Lambeaux de la main, sepsis de la main et préparation au Board européen.',
     source: 'https://cfecm.fr/journee-college/5eme-journee-du-college/',
+    // Article « Bilan de la 5ᵉ journée du CFECM » (Le Petit Journal des Chirurgiens de la Main, 2026), fourni par le client.
+    // Reproduction à confirmer auprès du CFECM ; lien public vers l’article à ajouter dès qu’il existe (bilan.url).
+    bilan: {
+      button: 'Lire le bilan',
+      title: 'Bilan de la 5ᵉ journée du CFECM',
+      meta: '9 octobre 2026 · Institut d’Anatomie de l’Université de Strasbourg',
+      points: [
+        'Les lambeaux de la main : indications et techniques de levée, dessin, dissection et surveillance d’un lambeau local ou à distance.',
+        'Les sepsis et infections de la main : prise en charge multidisciplinaire, centres CRIOAC, protocoles d’antibiothérapie.',
+        'Dissections sur sujets anatomiques, cas cliniques et démonstrations.',
+        'Prix du meilleur poster et visite de la cave historique des Hôpitaux Universitaires de Strasbourg.',
+      ],
+      next: 'Une 6ᵉ journée est prévue le 8 octobre 2027 : chirurgie de l’appareil unguéal et planification préopératoire.',
+      source: 'Le Petit Journal des Chirurgiens de la Main · 2026',
+      url: null,
+      pagesLabel: 'Article original',
+      pages: [
+        { src: '/assets/img/bilan/bilan-5e-p1.webp', width: 591, height: 940, alt: 'Article « 5ᵉ journée de la CFECM », 9 octobre 2026 : bilan de la journée à l’Institut d’Anatomie de Strasbourg, lambeaux de la main et chirurgie septique, photo de groupe dans l’amphithéâtre.' },
+        { src: '/assets/img/bilan/bilan-5e-p2.webp', width: 598, height: 930, alt: 'Suite de l’article : bilan positif de la cinquième édition, annonce de la 6ᵉ journée le 8 octobre 2027 sur l’appareil unguéal et la planification préopératoire, signé Pr Sybille Facca et Dr Nicolas Bigorre, avec photos de la journée.' },
+      ],
+    },
   },
   {
     year: '2025',
