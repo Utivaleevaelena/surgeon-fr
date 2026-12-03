@@ -1,56 +1,38 @@
-import { ArrowRight, MapPin, Train, Plane, Car, BedDouble } from 'lucide-react'
+import { ArrowRight, MapPin, CalendarDays } from 'lucide-react'
 import Access from './Access'
 import { Reveal } from '../hooks/useReveal'
 import { archiveById } from '../data/archives'
-import { event, transport } from '../data/site'
-
-const icons = { train: Train, plane: Plane, car: Car, bed: BedDouble }
+import { practical } from '../data/site'
 
 export default function Location() {
-  const v = event.venue
+  const v = practical.venue
   return (
     <section id="informations" aria-labelledby="loc-title" className="relative overflow-hidden bg-ivory py-20 lg:py-32">
       <div className="mx-auto grid max-w-[1440px] items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-12">
         <div className="flex flex-col">
-          <Reveal><p className="eyebrow">Informations pratiques</p></Reveal>
-          <Reveal delay={80}><h2 id="loc-title" className="h-section mt-5">Lieu et accès</h2></Reveal>
+          <Reveal><p className="eyebrow">{practical.title}</p></Reveal>
+          <Reveal delay={80}><h2 id="loc-title" className="h-section mt-5">{practical.subtitle}</h2></Reveal>
           <Reveal delay={140}>
-            <div className="mt-8 flex gap-4">
-              <MapPin className="mt-1 shrink-0 text-gold-deep" size={28} strokeWidth={1.3} />
+            <h3 className="mt-10 font-serif text-[1.5rem] font-semibold leading-tight text-gold-deep">{v.title}</h3>
+            <div className="mt-4 flex gap-4">
+              <MapPin className="mt-1 shrink-0 text-gold-deep" size={28} strokeWidth={1.3} aria-hidden="true" />
               <address className="not-italic">
                 <p className="font-serif text-[1.9rem] font-semibold leading-tight">{v.name}</p>
-                <p className="mt-2 text-navy/75">{v.street}<br />{v.city}</p>
+                <p className="mt-2 text-navy/75">{v.lines[0]}<br />{v.lines[1]}</p>
               </address>
             </div>
+            <p className="mt-5 flex items-center gap-3 text-navy/80">
+              <CalendarDays className="shrink-0 text-gold-deep" size={22} strokeWidth={1.3} aria-hidden="true" />
+              <span><span className="text-muted">{v.dateLabel} : </span><span className="font-medium">{v.date}</span></span>
+            </p>
           </Reveal>
           <Reveal delay={200}>
-            <p className="mt-6 max-w-md text-[1rem] text-navy/80">
-              Situé au cœur du secteur hospitalier historique de Strasbourg, l’Institut d’Anatomie offre un cadre singulier pour les rencontres scientifiques et la formation.
-            </p>
-            <p className="mt-3 max-w-md text-[0.9rem] text-navy/70">
-              Le déjeuner et la visite de la cave historique ont lieu à la Cave des Hospices de Strasbourg.
-            </p>
-            {!v.confirmed && (
-              <p className="mt-3 text-[0.82rem] text-muted">Lieu indiqué à titre prévisionnel, en attente de validation officielle.</p>
-            )}
+            <p className="mt-6 max-w-md text-[1rem] text-navy/80">{v.text}</p>
           </Reveal>
 
-          <ul className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-            {transport.map((t, i) => {
-              const I = icons[t.icon]
-              return (
-                <Reveal as="li" key={t.label} delay={i * 80}>
-                  <I size={28} strokeWidth={1.2} className="text-gold-deep" />
-                  <p className="mt-2 text-[0.92rem] font-medium">{t.label}</p>
-                  <p className="text-[0.78rem] leading-snug text-muted">{t.text}</p>
-                </Reveal>
-              )
-            })}
-          </ul>
-
-          <Reveal delay={200} className="mt-10">
-            <a href={v.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
-              Voir l’itinéraire <ArrowRight size={16} />
+          <Reveal delay={200} className="mt-8">
+            <a href={v.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold w-full sm:w-auto">
+              {v.mapsLabel} <ArrowRight size={16} aria-hidden="true" />
               <span className="sr-only">(s’ouvre dans Google Maps, nouvel onglet)</span>
             </a>
           </Reveal>

@@ -342,47 +342,50 @@ export const archiveGallery = {
   title: 'Archives des Journées de la Main de Strasbourg',
 }
 
-export const transport = [
-  { icon: 'train', label: 'Train', text: 'Gare de Strasbourg' },
-  { icon: 'plane', label: 'Aéroport', text: 'Aéroport international' },
-  { icon: 'car', label: 'Parking', text: 'Dans le bâtiment' },
-  { icon: 'bed', label: 'Hébergement', text: 'À confirmer' },
-]
-
-// Accès au bâtiment : informations lues sur le plan du site de l’Hôpital civil fourni par le client.
-export const access = {
-  title: 'Accéder au bâtiment',
-  intro:
-    'Le plan ci-dessous est celui de l’Hôpital civil. Le bâtiment de l’Institut d’Anatomie y est entouré, avec l’indication « Entrée à l’arrière du bâtiment ».',
-  plan: {
-    caption: 'Plan du site de l’Hôpital civil · Institut d’Anatomie entouré (n° 12) · entrée à l’arrière du bâtiment',
-    alt: 'Plan du site de l’Hôpital civil de Strasbourg : le bâtiment n° 12 est entouré, une flèche jaune et la mention « Entrée à l’arrière du bâtiment » indiquent l’entrée',
-    detailAlt: 'Détail du plan : bâtiment n° 12 entouré, flèche jaune et mention « Entrée à l’arrière du bâtiment »',
+// Informations pratiques : données confirmées par l’organisatrice (Pr S. Facca) et C. Gavet-Durr, 1er décembre 2026.
+// Horaires des entrées et lignes de transport : visibles uniquement sur le plan d’origine, non republiés en texte (à vérifier).
+export const practical = {
+  title: 'Informations pratiques',
+  subtitle: 'Préparez votre venue à Strasbourg',
+  venue: {
+    title: 'Lieu de la formation',
+    name: 'Institut d’Anatomie de Strasbourg',
+    lines: ['Hôpital Civil', 'Strasbourg, France'],
+    dateLabel: 'Date',
+    date: '8 octobre 2027',
+    text: 'La 6ᵉ Journée de la Main de Strasbourg se tiendra à l’Institut d’Anatomie, situé dans l’enceinte de l’Hôpital Civil de Strasbourg.',
+    mapsLabel: 'Voir sur Google Maps',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('Institut d’Anatomie Normale, Hôpital Civil, Strasbourg'),
   },
-  entranceCaption: 'Entrée de l’Institut d’Anatomie normale',
-  steps: [
-    {
-      title: 'Entrer sur le site de l’Hôpital civil',
-      text: 'Accès indiqués sur le plan : Kirschleger (5h – 22h), Pasteur (entrée 5h – 22h, sortie 24h/24) et Économat (5h – 22h). L’accès Place de l’Hôpital est réservé au personnel.',
+  access: {
+    title: 'Comment accéder à l’Institut d’Anatomie',
+    text: [
+      'L’entrée de l’Institut d’Anatomie se trouve à l’arrière du bâtiment n° 12, dans l’enceinte de l’Hôpital Civil.',
+      'Consultez le plan ci-dessous pour repérer le bâtiment et son accès.',
+    ],
+    plan: {
+      caption: 'Plan d’accès à l’Institut d’Anatomie — Bâtiment 12',
+      alt: 'Plan de l’Hôpital Civil de Strasbourg : le bâtiment n° 12 est entouré d’un cercle noir et une flèche jaune, avec la mention « Entrée à l’arrière du bâtiment », indique l’entrée. Les accès au site et les arrêts de transport en commun sont figurés.',
     },
-    {
-      title: 'Rejoindre le bâtiment entouré sur le plan',
-      text: 'Il se trouve au centre du site, repéré par le numéro 12.',
-    },
-    {
-      title: 'Entrer à l’arrière du bâtiment',
-      text: 'L’entrée est située à l’arrière du bâtiment, à l’endroit indiqué par la flèche jaune du plan.',
-    },
-  ],
-  transit: [
-    { line: 'Tram A – D', stop: 'Porte de l’Hôpital' },
-    { line: 'Tram B – C', stop: 'Musée d’Art Moderne' },
-    { line: 'Bus 10', stop: 'Hôtel du département' },
-    { line: 'Bus G', stop: 'Hôpital Civil · Hôtel de Police' },
-  ],
+    entranceCaption: 'Entrée de l’Institut d’Anatomie normale',
+  },
   parking: {
-    title: 'Parking',
-    text: 'Un parking est disponible dans le bâtiment.',
+    title: 'Stationnement',
+    text: 'Un parking payant est accessible dans l’enceinte de l’Hôpital Civil.',
+    accessTitle: 'Accès en voiture',
+    accesses: ['Par le Quai Pasteur', 'Par la rue Kirschleger'],
+    city: '67000 Strasbourg',
+  },
+  hotels: {
+    title: 'Hébergement à proximité',
+    intro: 'Pour faciliter votre séjour à Strasbourg, voici deux établissements indiqués par les organisateurs.',
+    button: 'Voir l’itinéraire',
+    items: [
+      { name: 'Cerf d’Or', street: '8 place de l’Hôpital', city: '67000 Strasbourg' },
+      { name: 'Hôtel du Dragon', street: '12 rue du Dragon', city: '67000 Strasbourg' },
+    ],
   },
 }
 
@@ -414,11 +417,11 @@ export const faq = [
   },
   {
     q: 'Où se déroule l’événement ?',
-    a: 'À l’Institut d’Anatomie de l’Université de Strasbourg, 1 place de l’Hôpital, 67000 Strasbourg. Le déjeuner et la visite ont lieu à la Cave des Hospices de Strasbourg.',
+    a: 'À l’Institut d’Anatomie de Strasbourg, dans l’enceinte de l’Hôpital Civil. Le déjeuner et la visite ont lieu à la Cave des Hospices de Strasbourg.',
   },
   {
     q: 'Comment venir et où se garer ?',
-    a: 'Le plan du site de l’Hôpital civil, la photo de l’entrée et le chemin d’accès figurent dans « Informations pratiques ». L’entrée se fait à l’arrière du bâtiment. Un parking est disponible dans le bâtiment ; l’accès, le nombre de places et les tarifs restent à confirmer.',
+    a: 'Le plan d’accès, la photo de l’entrée, le stationnement et deux adresses d’hébergement figurent dans « Informations pratiques ». L’entrée se fait à l’arrière du bâtiment n° 12, dans l’enceinte de l’Hôpital Civil. Un parking payant est accessible dans l’enceinte de l’Hôpital Civil, par le Quai Pasteur ou par la rue Kirschleger.',
   },
   {
     q: 'Le programme est-il disponible ?',
