@@ -288,7 +288,12 @@ export const speakers = {
       // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
       photo: { name: 'speaker-liverneaux-avatar', alt: 'Portrait du Pr Philippe Liverneaux' },
     },
-    { name: 'Dr L. Gérard', topic: 'Anatomie de l’appareil unguéal' },
+    {
+      name: 'Dr L. Gérard',
+      topic: 'Anatomie de l’appareil unguéal',
+      // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
+      photo: { name: 'speaker-gerard-avatar', alt: 'Portrait du Dr Louis Gérard' },
+    },
     { name: 'Dr S. Guero', topic: 'Les mélanonychies : CAT' },
     { name: 'Dr A. Mathiot', topic: 'Réponses du chirurgien de la main' },
     { name: 'Dr A. Keny', topic: 'L’équipe pluridisciplinaire' },
