@@ -154,10 +154,9 @@ export const themes = [
 export const posterContest = {
   eyebrow: 'Strasbourg · Édition 2027',
   titleLine1: 'Concours de posters',
-  titleLine2: 'Prix étudiant',
+  titleLine2: 'Prix du meilleur poster',
   lead: 'Présentez vos travaux à l’occasion de la 6ᵉ Journée de la Main de Strasbourg !',
-  // « Prix étudiant » : titre de la maquette conservé. Le programme V4 parle du « prix du meilleur poster »
-  // sans limiter aux étudiants : à confirmer avec le Pr Facca.
+  // Concours ouvert à tous (confirmé par le client) : « Prix étudiant » retiré.
   text: 'Un prix sera décerné au meilleur poster présenté lors de la journée.',
   deadline: null,
   emailLabel: 'Pour participer, envoyez un résumé de votre poster (400 mots maximum) avant le 30 septembre 2027.',
