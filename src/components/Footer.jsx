@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Modal } from './ui'
 import { Monogram } from './Header'
-import { event, legalLinks, contact, organizers, registration, association } from '../data/site'
+import { event, legalLinks, contact, organizers, association } from '../data/site'
 import { set, PHOTO_WIDTHS } from '../data/img'
 
 const shortcuts = [
@@ -67,7 +67,6 @@ export default function Footer() {
             <p className="mt-4 text-[0.82rem] leading-relaxed text-white/60">
               {organizers.structures.join(' · ')}
             </p>
-            <p className="mt-4 text-[0.92rem] text-white/75">Inscriptions : {registration.siteLabel}</p>
             <p className="text-[0.92rem] text-white/75">
               Contact, questions et posters :{' '}
               <a

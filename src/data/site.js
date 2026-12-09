@@ -18,18 +18,18 @@ export const event = {
     mapsUrl:
       'https://www.google.com/maps/dir/?api=1&destination=' +
       encodeURIComponent('Institut d’Anatomie, 1 place de l’Hôpital, 67000 Strasbourg'),
-    // Lieu confirmé par l’annonce et le programme officiels (v3).
+    // Lieu confirmé par l’annonce et le programme officiels (V4).
     confirmed: true,
   },
   tagline: 'La science progresse lorsque les savoirs se partagent.',
 }
 
-// Source : annonce officielle, programme CFECM « 6e journée (08.10.27) V3 » et affiche.
+// Source : annonce officielle, programme CFECM « 6e journée (08.10.27) V4 » (7 décembre 2026) et affiche.
 export const organizers = {
   people: [
     { name: 'Pr Sybille Facca', topic: 'Techniques d’anesthésie de l’ongle' },
     { name: 'Pr Juan-José Hidalgo-Diaz', topic: 'Place des simulateurs en microchirurgie' },
-    { name: 'Dr Kursat Erdogan', topic: 'La planification dans les fractures complexes du radius distal', photo: { name: 'portrait-erdogan', alt: 'Portrait du Dr Kursat Erdogan' } },
+    { name: 'Dr Kursat Erdogan', topic: 'L’intérêt dans les fractures complexes du radius distal', photo: { name: 'portrait-erdogan', alt: 'Portrait du Dr Kursat Erdogan' } },
   ],
   // Structures dont les logos figurent sur l’affiche officielle.
   structures: [
@@ -85,7 +85,7 @@ export const themes = [
   {
     id: 'ongle',
     badge: 'Thème 1',
-    category: 'L’appareil unguéal',
+    category: 'L’appareil unguéal en duo',
     time: '8h30 – 9h30',
     title: 'L’ongle : un phanère si important en chirurgie de la main',
     summary:
@@ -93,11 +93,10 @@ export const themes = [
     intro:
       'Les étudiants vont découvrir comment anesthésier cette zone, biopsier une lésion, disséquer la tablette ou reconstruire le lit avec une équipe pluridisciplinaire dédiée (anatomiste, dermatologues, chirurgiens, anatomopathologie). Des cas cliniques et une démonstration viendront illustrer les dissections pratiques sur cadavres.',
     items: [
-      { t: 'Anatomie', who: 'Dr L. Gérard' },
-      { t: 'Techniques d’anesthésie de l’ongle', who: 'Pr S. Facca' },
-      { t: 'Les mélanonychies : CAT', who: 'Dr S. Guero' },
-      { t: 'Réponses du chirurgien de la main', who: 'Dr A. Mathiot' },
-      { t: 'L’équipe pluridisciplinaire', who: 'Dr A. Keny' },
+      { t: 'Anatomie', who: 'Dr Louis Gérard' },
+      { t: 'Techniques d’anesthésie de l’ongle', who: 'Pr Sybille Facca' },
+      { t: 'Les mélanonychies : CAT', who: 'Dr Sylvie Guero · Dr Stéphane Guero' },
+      { t: 'L’équipe pluridisciplinaire', who: 'Dr Adeline Mathiot · Dr Alice Keny' },
     ],
     illustration: {
       name: 'ongle-photo',
@@ -118,10 +117,10 @@ export const themes = [
     intro:
       'Elle s’étend aussi à la chirurgie de la main prothétique, traumatique voire à la microchirurgie grâce à des techniques modernes et adaptées. Afin de perfectionner leurs connaissances théoriques avec des experts, les étudiants seront formés aux dernières innovations et aux nouvelles simulations qui vont devenir obligatoires avant la réalisation des gestes au bloc opératoire.',
     items: [
-      { t: 'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas', who: 'Dr M. Siala' },
-      { t: 'L’intérêt dans les fractures complexes du radius distal', who: 'Dr K. Erdogan' },
-      { t: 'Simuler les fractures du poignet en Cadlab avant le bloc' },
-      { t: 'Place des simulateurs en microchirurgie', who: 'Pr J.-J. Hidalgo' },
+      { t: 'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas', who: 'Dr Mahdi Siala' },
+      { t: 'L’intérêt dans les fractures complexes du radius distal', who: 'Dr Kursat Erdogan' },
+      { t: 'Simuler les fractures du poignet en Cadlab avant le bloc', who: 'Pr Jean-Yves Beaulieu' },
+      { t: 'Place des simulateurs en microchirurgie', who: 'Pr Juan-José Hidalgo' },
     ],
     illustration: {
       name: 'planification',
@@ -135,16 +134,16 @@ export const themes = [
     id: 'cadaverlab',
     badge: 'Pratique',
     category: 'Cadlab',
-    time: '10h – 12h30 · 15h – 17h30',
+    time: '10h – 12h30 · 15h30 – 17h30',
     title: 'Cadlab sur sujet anatomique',
     summary:
-      'Dissections de l’appareil unguéal et lambeaux, greffes unguéales, stérilisation de la matrice et pose d’implants.',
+      'Dissections de l’appareil unguéal et lambeaux, greffes unguéales, stérilisation de la matrice et pose d’implants des laboratoires partenaires.',
     intro:
       'Ce cours sur sujet anatomique s’annonce riche en apprentissages et en échanges entre les experts et les apprenants.',
     items: [
-      { t: 'Le matin (10h – 12h30) : dissections de l’appareil unguéal et lambeaux, greffes unguéales, stérilisation de la matrice, pose d’implants' },
-      { t: 'L’après-midi (15h – 17h30) : dissections et implants', who: 'Dr D. Montoya-Faivre' },
-      { t: 'En parallèle : atelier cas cliniques de la FESSH, en anglais', who: 'Drs Taleb, Prunières, Siala' },
+      { t: 'Le matin (10h – 12h30) : dissections de l’appareil unguéal et lambeaux, greffes unguéales, stérilisation de la matrice, pose d’implants des laboratoires partenaires' },
+      { t: 'L’après-midi (15h30 – 17h30) : dissections des experts et pose des implants des sponsors' },
+      { t: 'Remise du prix de la meilleure dissection' },
     ],
     archive: 'archive-workshop-03',
   },
@@ -156,13 +155,15 @@ export const posterContest = {
   eyebrow: 'Strasbourg · Édition 2027',
   titleLine1: 'Concours de posters',
   titleLine2: 'Prix étudiant',
-  lead: 'Présentez votre poster à l’occasion de la 6ᵉ Journée de la Main de Strasbourg !',
-  text: 'Un prix sera décerné à un poster présenté par un(e) étudiant(e).',
-  deadline: 'Date limite d’envoi : 30 septembre 2027.',
-  emailLabel: 'Pour participer, envoyez votre poster par e-mail :',
-  email: 'Sybille.facca@unistra.fr',
-  subject: 'Concours de posters - JMS 2027',
-  button: 'Envoyer mon poster',
+  lead: 'Présentez vos travaux à l’occasion de la 6ᵉ Journée de la Main de Strasbourg !',
+  // « Prix étudiant » : titre de la maquette conservé. Le programme V4 parle du « prix du meilleur poster »
+  // sans limiter aux étudiants : à confirmer avec le Pr Facca.
+  text: 'Un prix sera décerné au meilleur poster présenté lors de la journée.',
+  deadline: null,
+  emailLabel: 'Pour participer, envoyez un résumé de votre poster (400 mots maximum) avant le 30 septembre 2027.',
+  email: contact.email,
+  subject: 'JMS 2027 – Soumission d’un résumé de poster',
+  button: 'Soumettre mon résumé',
   imageAlt:
     'Illustration : une jeune médecin en tenue chirurgicale bleue fixe une médaille « 1er prix » sur l’affiche de la 6ᵉ Journée de la Main de Strasbourg, dans une exposition de posters médicaux.',
 }
@@ -183,20 +184,19 @@ export const programme = {
       title: 'Accueil des participants',
       summary: 'Introduction des organisateurs.',
       photo: 'archive-venue-01',
-      items: ['Introduction des organisateurs : Pr S. Facca, Pr J.-J. Hidalgo-Diaz, Dr K. Erdogan'],
+      items: ['Introduction des organisateurs : Pr Sybille Facca, Pr Juan-José Hidalgo-Diaz, Dr Kursat Erdogan'],
     },
     {
       icon: 'cap',
       time: '8h30 – 9h30',
       category: 'Thème 1',
-      title: 'L’appareil unguéal',
+      title: 'L’appareil unguéal en duo',
       summary: 'Anatomie, anesthésie, mélanonychies et équipe pluridisciplinaire.',
       items: [
-        'Anatomie : Dr L. Gérard',
-        'Techniques d’anesthésie de l’ongle : Pr S. Facca',
-        'Les mélanonychies : CAT : Dr S. Guero',
-        'Réponses du chirurgien de la main : Dr A. Mathiot',
-        'L’équipe pluridisciplinaire : Dr A. Keny',
+        'Anatomie : Dr Louis Gérard',
+        'Techniques d’anesthésie de l’ongle : Pr Sybille Facca',
+        'Les mélanonychies : CAT : Dr Sylvie Guero et Dr Stéphane Guero',
+        'L’équipe pluridisciplinaire : Dr Adeline Mathiot et Dr Alice Keny',
       ],
     },
     {
@@ -206,7 +206,7 @@ export const programme = {
       title: 'Pause café et stands',
       summary: 'Avec la session posters.',
       photo: 'archive-hall-01',
-      detail: 'Posters : envoi des abstracts (400 mots maximum) à sybille.facca@unistra.fr avant le 30 septembre 2027.',
+      detail: 'Posters : envoi du résumé (abstract, 400 mots maximum) à sybille.facca@unistra.fr avant le 30 septembre 2027.',
     },
     {
       icon: 'scalpel',
@@ -219,7 +219,7 @@ export const programme = {
         'Dissections de l’appareil unguéal et lambeaux',
         'Greffes unguéales',
         'Stérilisation de la matrice',
-        'Pose d’implants',
+        'Pose d’implants des laboratoires partenaires',
       ],
     },
     {
@@ -238,10 +238,10 @@ export const programme = {
       title: 'La planification préopératoire',
       summary: 'De la prothèse TMC à la microchirurgie.',
       items: [
-        'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas : Dr M. Siala',
-        'L’intérêt dans les fractures complexes du radius distal : Dr K. Erdogan',
-        'Simuler les fractures du poignet en Cadlab avant le bloc',
-        'Place des simulateurs en microchirurgie : Pr J.-J. Hidalgo',
+        'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas : Dr Mahdi Siala',
+        'L’intérêt dans les fractures complexes du radius distal : Dr Kursat Erdogan',
+        'Simuler les fractures du poignet en Cadlab avant le bloc : Pr Jean-Yves Beaulieu',
+        'Place des simulateurs en microchirurgie : Pr Juan-José Hidalgo',
         'Remise du prix du meilleur poster par l’APREMS',
       ],
     },
@@ -255,16 +255,12 @@ export const programme = {
     },
     {
       icon: 'scalpel',
-      time: '15h00 – 17h30',
+      time: '15h30 – 17h30',
       category: 'Cadlab',
       title: 'Cadlab : dissections et implants',
-      summary: 'Dissections, implants et atelier en parallèle.',
+      summary: 'Dissections des experts et pose des implants des sponsors.',
       photo: 'archive-workshop-02',
-      items: [
-        'Dissections (Dr D. Montoya-Faivre) et implants',
-        'En parallèle : atelier cas cliniques de la FESSH, en anglais (Drs Taleb, Prunières, Siala)',
-        'Remise du prix de la meilleure dissection : 1 500 €',
-      ],
+      items: ['Remise du prix de la meilleure dissection'],
     },
     {
       icon: 'chat',
@@ -283,34 +279,36 @@ export const speakers = {
   organizers: organizers.people,
   list: [
     {
-      name: 'Pr P. Liverneaux',
+      name: 'Pr Philippe Liverneaux',
       topic: 'Faculty',
       // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
       photo: { name: 'speaker-liverneaux-avatar', alt: 'Portrait du Pr Philippe Liverneaux' },
     },
     {
-      name: 'Dr L. Gérard',
+      name: 'Dr Louis Gérard',
       topic: 'Anatomie de l’appareil unguéal',
       // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
       photo: { name: 'speaker-gerard-avatar', alt: 'Portrait du Dr Louis Gérard' },
     },
-    { name: 'Dr S. Guero', topic: 'Les mélanonychies : CAT' },
-    { name: 'Dr A. Mathiot', topic: 'Réponses du chirurgien de la main' },
-    { name: 'Dr A. Keny', topic: 'L’équipe pluridisciplinaire' },
+    { name: 'Dr Sylvie Guero', topic: 'Les mélanonychies : CAT' },
+    { name: 'Dr Stéphane Guero', topic: 'Les mélanonychies : CAT' },
+    { name: 'Dr Adeline Mathiot', topic: 'L’équipe pluridisciplinaire' },
+    { name: 'Dr Alice Keny', topic: 'L’équipe pluridisciplinaire' },
     {
-      name: 'Dr M. Siala',
+      name: 'Dr Mahdi Siala',
       topic: 'Prothèse TMC : de la planification à la réalité il n’y a qu’un pas',
       // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
-      photo: { name: 'speaker-siala-avatar', alt: 'Portrait du Dr M. Siala' },
+      photo: { name: 'speaker-siala-avatar', alt: 'Portrait du Dr Mahdi Siala' },
     },
+    { name: 'Pr Jean-Yves Beaulieu', topic: 'Simuler les fractures du poignet en Cadlab avant le bloc' },
     {
-      name: 'Dr D. Montoya-Faivre',
-      topic: 'Dissections et implants · Cadlab',
+      name: 'Dr David Montoya-Faivre',
+      topic: 'Faculty',
       // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
       photo: { name: 'speaker-montoya-avatar', alt: 'Portrait du Dr David Montoya-Faivre' },
     },
-    { name: 'Dr Taleb', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
-    { name: 'Dr Prunières', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
+    // Retirés du programme V4 (atelier FESSH supprimé) : { name: 'Dr Taleb' }, { name: 'Dr Prunières' }.
+    // Dr Adil Trabelsi apparaît dans V4 près de la remise du prix de la meilleure dissection : rôle à confirmer.
   ],
   // Silhouettes neutres en attendant des portraits autorisés.
   portraits: ['portrait-b', 'portrait-c', 'portrait-d'],
@@ -421,10 +419,11 @@ export const practical = {
 }
 
 export const registration = {
-  siteLabel: 'www.aprems.fr',
-  url: 'https://www.aprems.fr',
-  // Le programme officiel indique « Renseignements et inscriptions sur le site www.aprems.fr ».
-  // Passer à true quand ce site est en ligne : les boutons mèneront alors à l’inscription.
+  // Le programme V4 cite encore www.aprems.fr ; le client a acheté jms-aprems.fr (DNS / Vercel à vérifier séparément).
+  // Aucune adresse web n’est affichée tant que le domaine n’est pas confirmé en ligne.
+  siteLabel: null,
+  url: null,
+  // Passer à true quand l’inscription en ligne est disponible : les boutons mèneront alors à l’inscription.
   open: false,
   // Lien HelloAsso : à renseigner quand il sera fourni (un seul endroit). Aucun paiement n’est actif.
   helloAssoUrl: null,
@@ -464,7 +463,7 @@ export const faq = [
   },
   {
     q: 'Comment puis-je m’inscrire ?',
-    a: 'L’ouverture de l’inscription en ligne sera annoncée ultérieurement. En attendant, les renseignements sont indiqués sur le site www.aprems.fr et par e-mail à sybille.facca@unistra.fr.',
+    a: 'L’ouverture de l’inscription en ligne sera annoncée ultérieurement. En attendant, les renseignements sont donnés par e-mail à sybille.facca@unistra.fr.',
   },
   {
     q: 'Combien de places sont disponibles ?',

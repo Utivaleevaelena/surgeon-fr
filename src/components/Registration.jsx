@@ -69,7 +69,7 @@ export function Registration() {
               <p className="flex max-w-xl items-start gap-3 text-[0.9rem] text-navy/80">
                 <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" aria-hidden="true" />
                 <span>
-                  {registration.announcement} Renseignements : {registration.siteLabel} ou
+                  {registration.announcement} Renseignements par e-mail :
                   <br />
                   <a className="inline-flex min-h-11 items-center font-medium underline underline-offset-4 lg:min-h-0" href={`mailto:${contact.email}`}>{contact.email}</a>
                 </span>
