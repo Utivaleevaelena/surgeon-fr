@@ -303,7 +303,12 @@ export const speakers = {
       // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
       photo: { name: 'speaker-siala-avatar', alt: 'Portrait du Dr M. Siala' },
     },
-    { name: 'Dr D. Montoya-Faivre', topic: 'Dissections et implants · Cadlab' },
+    {
+      name: 'Dr D. Montoya-Faivre',
+      topic: 'Dissections et implants · Cadlab',
+      // Portrait fourni par le client (autorisation de publication de l’intéressé à confirmer).
+      photo: { name: 'speaker-montoya-avatar', alt: 'Portrait du Dr David Montoya-Faivre' },
+    },
     { name: 'Dr Taleb', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
     { name: 'Dr Prunières', topic: 'Atelier cas cliniques de la FESSH, en anglais' },
   ],
