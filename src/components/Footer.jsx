@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import { Modal } from './ui'
 import { Monogram } from './Header'
+import LegalDoc from './LegalDoc'
+import { mentions, privacy } from '../data/legal'
 import { event, legalLinks, contact, organizers, association } from '../data/site'
 import { set, PHOTO_WIDTHS } from '../data/img'
+
+const docs = { mentions, confidentialite: privacy }
 
 const shortcuts = [
   { id: 'programme', label: 'Programme' },
@@ -93,39 +97,9 @@ export default function Footer() {
         </div>
       </div>
 
-      <Modal open={!!doc} onClose={() => setDoc(null)} label={current?.label ?? 'Document'}>
-        {doc === 'mentions' ? (
-          <div className="p-8 text-navy sm:p-12">
-            <p className="eyebrow pr-12">Mentions légales</p>
-            <h3 className="mt-4 pr-8 font-serif text-4xl font-semibold leading-tight">Éditeur du site</h3>
-            <dl className="mt-6 space-y-4 text-[0.95rem]">
-              <div>
-                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Association</dt>
-                <dd className="mt-1 font-medium">{association.name}</dd>
-                <dd className="text-navy/80">{association.fullName}</dd>
-              </div>
-              <div>
-                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">SIRET</dt>
-                <dd className="mt-1">{association.siret}</dd>
-              </div>
-              <div>
-                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Adresse</dt>
-                <dd className="mt-1">{association.address.join(', ')}</dd>
-              </div>
-              <div>
-                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Téléphone</dt>
-                <dd className="mt-1"><a className="underline underline-offset-4" href={`tel:${association.phoneHref}`}>{association.phone}</a></dd>
-              </div>
-              <div>
-                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Contact</dt>
-                <dd className="mt-1"><a className="underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a></dd>
-              </div>
-            </dl>
-            <p className="mt-6 text-[0.88rem] text-muted">
-              Les autres mentions obligatoires (direction de la publication, hébergeur, propriété intellectuelle) seront complétées par l’association.
-            </p>
-            <button type="button" className="btn btn-navy mt-8" onClick={() => setDoc(null)}>Fermer</button>
-          </div>
+      <Modal open={!!doc} onClose={() => setDoc(null)} label={current?.label ?? 'Document'} wide>
+        {docs[doc] ? (
+          <LegalDoc doc={docs[doc]} onClose={() => setDoc(null)} />
         ) : (
           <div className="p-8 text-navy sm:p-12">
             <p className="eyebrow pr-12">Document à publier</p>
