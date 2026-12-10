@@ -16,7 +16,8 @@ export const mentions = {
         'Le site consacré aux Journées de la Main de Strasbourg 2027 est édité par l’APREMS, Association pour la recherche et l’enseignement de la main à Strasbourg.',
       ],
       ul: [
-        'Adresse : 4 avenue des Vosges, 67000 Strasbourg, France',
+        'Forme juridique : association de droit local (Bas-Rhin)',
+        'Siège social : 4 avenue des Vosges, 67000 Strasbourg, France',
         'SIRET : 533 523 619 00013',
         'Téléphone : 03 68 76 52 45',
         'Adresse électronique : {email}',
