@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, ArrowRight } from 'lucide-react'
 import { Reveal, useInView } from '../hooks/useReveal'
 import { GoldIcon } from './ui'
 import { archiveById } from '../data/archives'
@@ -122,7 +122,10 @@ export default function Programme() {
             ))}
           </ol>
 
-          <Reveal className="mt-10">
+          <Reveal className="mt-10 flex flex-wrap items-center gap-4">
+            <a href="#inscription" className="btn btn-navy">
+              S’inscrire <ArrowRight size={16} aria-hidden="true" />
+            </a>
             <a href="#posters" className="btn btn-gold">
               Concours de posters
             </a>

@@ -59,24 +59,47 @@ export function Registration() {
             </ul>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            {registration.open && registration.helloAssoUrl ? (
-              <a href={registration.helloAssoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
-                S’inscrire en ligne <ArrowRight size={16} />
+          {registration.tariffNote && <p className="mt-4 text-[0.92rem] font-medium text-navy/80">{registration.tariffNote}</p>}
+        </Reveal>
+
+        {registration.open ? (
+          <Reveal delay={80} className="mx-auto mt-12 max-w-[800px]">
+            <h3 className="text-center font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] font-semibold leading-tight">{registration.heading}</h3>
+            <p className="mx-auto mt-3 max-w-xl text-center text-navy/75">{registration.lead}</p>
+            {registration.embed.src && (
+              <iframe
+                src={registration.embed.src}
+                allow={registration.embed.allow ?? undefined}
+                title={registration.embed.title}
+                loading="lazy"
+                className="mt-8 block h-[1100px] min-h-[1100px] w-full rounded-2xl border-0 bg-white md:h-[900px] md:min-h-[900px]"
+              />
+            )}
+            <p className="mt-5 text-center text-[0.9rem] text-navy/75">
+              {registration.embed.src && <>{registration.fallback} </>}
+              <a
+                href={registration.helloAssoUrl}
+                target="_blank"
+                rel="noopener"
+                className={registration.embed.src ? 'inline-flex min-h-11 items-center font-medium underline underline-offset-4 lg:min-h-0' : 'btn btn-gold'}
+              >
+                {registration.fallbackLink} {!registration.embed.src && <ArrowRight size={16} aria-hidden="true" />}
                 <span className="sr-only">(s’ouvre dans un nouvel onglet)</span>
               </a>
-            ) : (
-              <p className="flex max-w-xl items-start gap-3 text-[0.9rem] text-navy/80">
-                <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" aria-hidden="true" />
-                <span>
-                  {registration.announcement} Renseignements par e-mail :
-                  <br />
-                  <a className="inline-flex min-h-11 items-center font-medium underline underline-offset-4 lg:min-h-0" href={`mailto:${contact.email}`}>{contact.email}</a>
-                </span>
-              </p>
-            )}
-          </div>
-        </Reveal>
+            </p>
+          </Reveal>
+        ) : (
+          <Reveal delay={80} className="mt-6 lg:ml-[10rem]">
+            <p className="flex max-w-xl items-start gap-3 text-[0.9rem] text-navy/80">
+              <Info size={18} className="mt-0.5 shrink-0 text-gold-deep" aria-hidden="true" />
+              <span>
+                {registration.announcement} Renseignements par e-mail :
+                <br />
+                <a className="inline-flex min-h-11 items-center font-medium underline underline-offset-4 lg:min-h-0" href={`mailto:${contact.email}`}>{contact.email}</a>
+              </span>
+            </p>
+          </Reveal>
+        )}
       </div>
     </section>
   )

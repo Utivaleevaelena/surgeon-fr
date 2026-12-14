@@ -99,7 +99,7 @@ export const privacy = {
     {
       h: 'Inscription et paiement',
       p: [
-        'Lorsque l’inscription en ligne sera ouverte, elle se fera sur la plateforme HelloAsso. L’APREMS traitera alors l’identité, les coordonnées, l’organisme, la catégorie tarifaire, la formule choisie, les informations de facturation et le statut de paiement, afin de gérer l’inscription, la facturation, l’accueil et les éventuels remboursements.',
+        'L’inscription se fait sur la plateforme HelloAsso, via un formulaire pouvant être intégré à cette page ou ouvert sur le site de HelloAsso. L’APREMS traite alors l’identité, les coordonnées, l’organisme, la catégorie tarifaire, la formule choisie, les informations de facturation et le statut de paiement, afin de gérer l’inscription, la facturation, l’accueil et les éventuels remboursements.',
         'Bases légales : exécution du contrat d’inscription, obligations comptables et fiscales, intérêt légitime pour l’organisation de l’événement. Les pièces comptables sont conservées dix ans lorsque la loi l’impose.',
         'HelloAsso agit pour le compte de l’APREMS comme sous-traitant pour la collecte, et traite certaines données de paiement comme responsable de traitement distinct (voir sa propre politique de confidentialité). L’APREMS ne reçoit ni ne conserve les données complètes de carte bancaire.',
       ],
@@ -127,10 +127,10 @@ export const privacy = {
     {
       h: 'Cookies et services tiers',
       p: [
-        'Le site ne dépose ni cookie publicitaire, ni pixel de suivi, ni bouton de réseau social. Aucun bandeau de consentement n’est donc nécessaire.',
+        'Le site lui-même ne dépose ni cookie publicitaire, ni pixel de suivi, ni bouton de réseau social.',
         'Polices de caractères : elles sont chargées depuis les serveurs de Google Fonts. Votre navigateur peut transmettre à Google votre adresse IP et des informations techniques pour afficher ces polices.',
         'Google Maps : le site contient uniquement des liens externes vers des itinéraires. Aucune carte n’est chargée avant que vous cliquiez sur un lien ; la politique de Google s’applique ensuite.',
-        'HelloAsso : l’inscription ouvrira une page externe ; sa propre politique de cookies s’applique sur sa plateforme.',
+        'HelloAsso : le formulaire d’inscription peut être affiché dans cette page lorsque vous faites défiler jusqu’à la section « Inscription ». HelloAsso peut alors utiliser des cookies, notamment pour le paiement ; sa propre politique de cookies s’applique. Le formulaire peut aussi être ouvert directement sur le site de HelloAsso.',
       ],
     },
     {

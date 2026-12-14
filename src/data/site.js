@@ -418,14 +418,20 @@ export const practical = {
 }
 
 export const registration = {
-  // Le programme V4 cite encore www.aprems.fr ; le client a acheté jms-aprems.fr (DNS / Vercel à vérifier séparément).
-  // Aucune adresse web n’est affichée tant que le domaine n’est pas confirmé en ligne.
-  siteLabel: null,
-  url: null,
-  // Passer à true quand l’inscription en ligne est disponible : les boutons mèneront alors à l’inscription.
-  open: false,
-  // Lien HelloAsso : à renseigner quand il sera fourni (un seul endroit). Aucun paiement n’est actif.
-  helloAssoUrl: null,
+  // Billetterie HelloAsso : page publique (lien de secours) et formulaire intégré (iframe).
+  helloAssoUrl:
+    'https://www.helloasso.com/associations/aprems-association-pour-la-recherche-et-l-enseignement-de-la-main-a-strasbourg/evenements/6e-journee-de-la-main-de-strasbourg',
+  // Code d’intégration officiel HelloAsso (Diffusion > Intégration complète) : renseigner `src` et `allow`
+  // EXACTEMENT comme fournis (l’attribut allow="payment …" est indispensable au paiement). Tant que `src` est null,
+  // seul le lien vers la billetterie HelloAsso s’affiche.
+  embed: { src: null, allow: null, title: 'Formulaire d’inscription HelloAsso' },
+  open: true,
+  heading: 'Inscription',
+  lead: 'Choisissez votre tarif et réglez en ligne de manière sécurisée via HelloAsso.',
+  fallback: 'Le formulaire ne s’affiche pas ?',
+  fallbackLink: 'Ouvrir la billetterie sur HelloAsso',
+  // Mention affichée au-dessus du formulaire (ex. « Déjeuner inclus ») : à renseigner seulement une fois confirmée.
+  tariffNote: null,
   announcement: 'L’ouverture de l’inscription en ligne sera annoncée ultérieurement.',
   tariffs: [
     { id: 'senior', title: 'Médecins seniors', price: 400 },
@@ -462,7 +468,7 @@ export const faq = [
   },
   {
     q: 'Comment puis-je m’inscrire ?',
-    a: 'L’ouverture de l’inscription en ligne sera annoncée ultérieurement. En attendant, les renseignements sont donnés par e-mail à sybille.facca@unistra.fr.',
+    a: 'L’ouverture de l’inscription en ligne sera annoncée ultérieurement. Choisissez votre tarif dans la section « Inscription » et réglez en ligne via HelloAsso ; pour toute question, écrivez à sybille.facca@unistra.fr.',
   },
   {
     q: 'Combien de places sont disponibles ?',
