@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { registration, event } from '../data/site'
 import { TariffSummary } from './Registration'
 import Footer from './Footer'
+import { ContributionNotice } from './ContributionNote'
 
 // Page dédiée à la billetterie (#/billetterie) : le formulaire HelloAsso n’est chargé qu’ici.
 export default function Ticketing() {
@@ -51,6 +52,7 @@ export default function Ticketing() {
           <TariffSummary className="mx-auto mt-10 max-w-[800px]" />
 
           <div className="mx-auto mt-8 max-w-[800px]">
+            <ContributionNotice className="mb-6" />
             <iframe
               id="haWidget"
               ref={frameRef}

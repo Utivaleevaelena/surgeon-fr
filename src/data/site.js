@@ -430,6 +430,12 @@ export const registration = {
   },
   open: true,
   heading: 'Inscription',
+  // Contribution volontaire proposée par HelloAsso au paiement : avertissement avant chaque achat.
+  contribution: {
+    title: 'Bon à savoir avant de payer',
+    body: 'Au moment du paiement, HelloAsso propose une contribution volontaire à son service (par ex. 11 €). Elle est facultative et ne fait pas partie du prix du billet : cliquez sur « Modifier » et choisissez 0 € si vous ne souhaitez pas la verser.',
+    short: 'Contribution à HelloAsso facultative : vous pouvez la mettre à 0 € lors du paiement.',
+  },
   buyButton: 'Acheter mon billet',
   buyNote: 'Paiement sécurisé via HelloAsso, sur une page dédiée.',
   lead: 'Choisissez votre tarif et réglez en ligne de manière sécurisée via HelloAsso.',

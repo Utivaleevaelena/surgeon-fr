@@ -1,4 +1,5 @@
 import { ArrowRight, Info } from 'lucide-react'
+import { ContributionShort } from './ContributionNote'
 import { Reveal } from '../hooks/useReveal'
 import { registration, event, contact } from '../data/site'
 
@@ -54,6 +55,7 @@ export function Registration() {
               {registration.buyButton} <ArrowRight size={16} aria-hidden="true" />
             </a>
             <p className="mt-4 text-[0.88rem] text-navy/70">{registration.buyNote}</p>
+            <ContributionShort className="mx-auto mt-3 max-w-md text-left" />
           </Reveal>
         ) : (
           <Reveal delay={80} className="mt-6 lg:ml-[10rem]">

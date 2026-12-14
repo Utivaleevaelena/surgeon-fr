@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ContributionShort } from './ContributionNote'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { nav, event } from '../data/site'
 
@@ -119,6 +120,7 @@ export default function Header({ active, onRegister, onMenuChange }) {
           >
             S’inscrire <ArrowRight size={16} />
           </button>
+          <ContributionShort className="mt-3" />
           <p className="mt-6 text-center text-sm text-muted">
             {event.dateLabel} · {event.venue.name}
           </p>

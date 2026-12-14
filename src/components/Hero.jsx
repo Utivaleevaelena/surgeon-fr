@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ContributionShort } from './ContributionNote'
 import { ArrowRight, ArrowDown, CalendarDays, MapPin, Microscope, Award, GraduationCap } from 'lucide-react'
 import { event, heroTheme, heroLabels } from '../data/site'
 import { set, PHOTO_WIDTHS } from '../data/img'
@@ -149,6 +150,7 @@ export default function Hero({ onRegister }) {
               Découvrir le programme
             </a>
           </div>
+          <ContributionShort className="mt-3 max-w-[28rem] hero-in" />
 
           <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 hero-in" style={{ '--d': '760ms' }}>
             {heroLabels.map((l, i) => {

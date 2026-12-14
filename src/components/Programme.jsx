@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ContributionShort } from './ContributionNote'
 import { Plus, ArrowRight } from 'lucide-react'
 import { Reveal, useInView } from '../hooks/useReveal'
 import { GoldIcon } from './ui'
@@ -129,6 +130,7 @@ export default function Programme() {
             <a href="#posters" className="btn btn-gold">
               Concours de posters
             </a>
+            <ContributionShort className="basis-full max-w-md" />
           </Reveal>
         </div>
 
