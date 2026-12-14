@@ -1,4 +1,4 @@
-import { ArrowRight, Info, UtensilsCrossed } from 'lucide-react'
+import { ArrowRight, Info } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { registration, event, contact } from '../data/site'
 
@@ -22,50 +22,27 @@ export function Registration() {
       <div className="relative mx-auto max-w-[1100px] px-5 sm:px-8">
         <div className="text-center lg:pl-[22rem] lg:text-left">
           <Reveal><p className="eyebrow">Inscription · {event.dateLabel}</p></Reveal>
-          <Reveal delay={80}><h2 id="reg-title" className="h-section mt-5">Réservez votre place</h2></Reveal>
+          <Reveal delay={80}><h2 id="reg-title" className="h-section mt-5">{registration.heading}</h2></Reveal>
           <Reveal delay={140}>
-            <p className="mt-5 max-w-lg text-navy/75 lg:max-w-none">
-              Participez à une journée consacrée à la formation, à l’innovation et au partage d’expérience en chirurgie de la main.
-            </p>
+            <p className="mt-5 max-w-lg text-navy/75 lg:max-w-none">{registration.lead}</p>
           </Reveal>
         </div>
 
-        <ul className="mt-14 grid gap-6 md:grid-cols-3 lg:ml-[10rem]">
-          {registration.tariffs.map((t, i) => (
-            <Reveal as="li" key={t.id} delay={i * 110}>
-              <article className="flex h-full flex-col rounded-2xl bg-white p-7 shadow-[0_24px_44px_-30px_rgba(16,42,66,0.5)] ring-1 ring-navy/10 transition duration-500 hover:-translate-y-1.5">
-                <p className="text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-gold-deep sm:text-xs">Tarif</p>
-                <h3 className="mt-2 font-serif text-[1.9rem] font-semibold leading-tight">{t.title}</h3>
-                <p className="mt-5 font-serif text-[3rem] font-medium leading-none text-navy">{euro(t.price)}</p>
-              </article>
-            </Reveal>
-          ))}
-        </ul>
-
-        <Reveal delay={120} className="lg:ml-[10rem]">
-          <div className="mt-6 rounded-2xl bg-white/70 p-6 ring-1 ring-navy/10">
-            <p className="flex items-center gap-3 text-[0.95rem] font-medium">
-              <UtensilsCrossed size={20} strokeWidth={1.4} className="text-gold-deep" aria-hidden="true" /> Repas
-            </p>
-            <ul className="mt-3 space-y-2 text-[0.92rem] text-navy/80">
-              {registration.extras.map((x) => (
-                <li key={x.title} className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <span>
-                    {x.title} <span className="text-muted">· {x.note}</span>
-                  </span>
-                  <span className="font-medium text-navy">{x.price == null ? 'À confirmer' : euro(x.price)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {registration.tariffNote && <p className="mt-4 text-[0.92rem] font-medium text-navy/80">{registration.tariffNote}</p>}
+        {/* Récapitulatif compact des tarifs (le choix et le paiement se font dans le formulaire HelloAsso) */}
+        <Reveal delay={120} className="mx-auto mt-10 max-w-[800px] lg:mt-28">
+          <ul className="grid divide-y divide-navy/10 rounded-2xl bg-white ring-1 ring-navy/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {registration.tariffs.map((t) => (
+              <li key={t.id} className="flex items-baseline justify-between gap-3 px-5 py-4 sm:block sm:text-center">
+                <span className="text-[0.92rem] text-navy/75">{t.title}</span>
+                <span className="block font-serif text-[1.9rem] font-medium leading-none text-navy sm:mt-2">{euro(t.price)}</span>
+              </li>
+            ))}
+          </ul>
+          {registration.tariffNote && <p className="mt-3 text-center text-[0.9rem] font-medium text-navy/80">{registration.tariffNote}</p>}
         </Reveal>
 
         {registration.open ? (
-          <Reveal delay={80} className="mx-auto mt-12 max-w-[800px]">
-            <h3 className="text-center font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] font-semibold leading-tight">{registration.heading}</h3>
-            <p className="mx-auto mt-3 max-w-xl text-center text-navy/75">{registration.lead}</p>
+          <Reveal delay={80} className="mx-auto mt-8 max-w-[800px]">
             {registration.embed.src && (
               <iframe
                 src={registration.embed.src}
