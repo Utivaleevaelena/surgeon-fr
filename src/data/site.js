@@ -430,6 +430,8 @@ export const registration = {
   },
   open: true,
   heading: 'Inscription',
+  buyButton: 'Acheter mon billet',
+  buyNote: 'Paiement sécurisé via HelloAsso, sur une page dédiée.',
   lead: 'Choisissez votre tarif et réglez en ligne de manière sécurisée via HelloAsso.',
   fallback: 'Le formulaire ne s’affiche pas ?',
   fallbackLink: 'Ouvrir la billetterie sur HelloAsso',

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Analytics } from '@vercel/analytics/react'
 import Header from './components/Header'
@@ -11,7 +11,8 @@ import Speakers from './components/Speakers'
 import Why from './components/Why'
 import Editions from './components/Editions'
 import Location from './components/Location'
-import { Registration } from './components/Registration'
+import { Registration, TICKETING_HASH } from './components/Registration'
+import Ticketing from './components/Ticketing'
 import FAQ from './components/FAQ'
 import Sponsors from './components/Sponsors'
 import Footer from './components/Footer'
@@ -20,12 +21,18 @@ import { nav } from './data/site'
 
 const ids = nav.map((n) => n.id)
 
-export default function App() {
+function Site() {
   const active = useActiveSection(ids)
   const [menuOpen, setMenuOpen] = useState(false)
   // Les inscriptions se font sur le site officiel : les boutons mènent aux tarifs.
   const goRegister = () =>
     setTimeout(() => document.getElementById('inscription')?.scrollIntoView({ behavior: 'smooth' }), 60)
+
+  // Retour depuis la page de billetterie : revenir à la section demandée (#inscription…).
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id && !id.startsWith('/')) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }), 60)
+  }, [])
 
   return (
     <>
@@ -61,4 +68,15 @@ export default function App() {
       <Analytics />
     </>
   )
+}
+
+// Mini-routage par ancre : #/billetterie affiche la page du formulaire HelloAsso, le reste le site.
+export default function App() {
+  const [ticketing, setTicketing] = useState(() => window.location.hash === TICKETING_HASH)
+  useEffect(() => {
+    const onHash = () => setTicketing(window.location.hash === TICKETING_HASH)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  return ticketing ? <Ticketing /> : <Site />
 }
