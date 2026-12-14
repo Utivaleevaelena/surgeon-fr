@@ -13,6 +13,7 @@ import Editions from './components/Editions'
 import Location from './components/Location'
 import { Registration, TICKETING_HASH } from './components/Registration'
 import Ticketing from './components/Ticketing'
+import { QuickContact } from './components/QuickContact'
 import FAQ from './components/FAQ'
 import Sponsors from './components/Sponsors'
 import Footer from './components/Footer'
@@ -65,6 +66,7 @@ function Site() {
         </div>
       )}
 
+      <QuickContact raised={active !== 'inscription' && !menuOpen} />
       <Analytics />
     </>
   )
@@ -78,5 +80,12 @@ export default function App() {
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
-  return ticketing ? <Ticketing /> : <Site />
+  return ticketing ? (
+    <>
+      <Ticketing />
+      <QuickContact />
+    </>
+  ) : (
+    <Site />
+  )
 }

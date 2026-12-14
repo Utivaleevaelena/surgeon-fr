@@ -90,6 +90,7 @@ export const privacy = {
     {
       h: 'Demandes par courrier électronique',
       ul: [
+        'Le formulaire « Contact rapide » du site (bulle en bas à droite) transmet votre message, votre nom et votre adresse électronique à l’organisation, uniquement pour vous répondre.',
         'Données : nom, prénom, adresse électronique, organisme, fonction, contenu du message et pièces jointes éventuelles.',
         'Finalités : répondre aux demandes, assurer le suivi des échanges, préparer une inscription ou une collaboration.',
         'Base légale : intérêt légitime à répondre ; mesures précontractuelles lorsque la demande concerne une inscription.',

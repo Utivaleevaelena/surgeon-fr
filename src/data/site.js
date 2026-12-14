@@ -43,6 +43,14 @@ export const organizers = {
 export const contact = {
   // Adresse confirmée : contact général, questions des participants et envoi des abstracts de posters.
   email: 'sybille.facca@unistra.fr',
+  // Formulaire de contact rapide (bulle en bas à droite). Tant que `formEndpoint` est null, le message s’ouvre dans la
+  // messagerie du visiteur (mailto). Ensuite : URL de la fonction serveur qui envoie le message par Resend à `email`.
+  formEndpoint: null,
+  quick: {
+    title: 'Contact rapide',
+    lead: 'Une question sur la journée ? Écrivez-nous, nous vous répondrons par e-mail.',
+    subject: 'JMS 2027 – Question via le site',
+  },
   posterDeadline: '30 septembre 2027',
   posterMaxWords: 400,
 }
