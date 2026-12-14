@@ -436,6 +436,15 @@ export const registration = {
     body: 'Au moment du paiement, HelloAsso propose une contribution volontaire à son service (par ex. 11 €). Elle est facultative et ne fait pas partie du prix du billet : cliquez sur « Modifier » et choisissez 0 € si vous ne souhaitez pas la verser.',
     short: 'Contribution à HelloAsso facultative : vous pouvez la mettre à 0 € lors du paiement.',
   },
+  // Encadré affiché en tête de la page de billetterie (les repas se réservent par cases à cocher dans le formulaire).
+  meals: {
+    title: 'Pensez à réserver vos repas',
+    intro: 'Pendant l’achat de votre billet, le formulaire vous propose de cocher vos repas :',
+    items: [
+      { label: 'Déjeuner', price: 'inclus dans le billet · réservation gratuite', text: 'Il est déjà compris dans votre tarif : cochez-le pour que nous prévoyions votre place.' },
+      { label: 'Dîner', price: '20 €', text: 'Sur réservation, avec n’importe quel tarif.' },
+    ],
+  },
   buyButton: 'Acheter mon billet',
   buyNote: 'Paiement sécurisé via HelloAsso, sur une page dédiée.',
   lead: 'Choisissez votre tarif et réglez en ligne de manière sécurisée via HelloAsso.',

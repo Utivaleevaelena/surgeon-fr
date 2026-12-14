@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, UtensilsCrossed } from 'lucide-react'
 import { registration, event } from '../data/site'
-import { TariffSummary } from './Registration'
 import Footer from './Footer'
 import { ContributionPopup } from './ContributionNote'
 
@@ -49,9 +48,22 @@ export default function Ticketing() {
           <div className="mx-auto max-w-[800px] text-center">
             <p className="eyebrow justify-center">Inscription · {event.dateLabel}</p>
             <h1 className="h-section mt-5">{registration.heading}</h1>
-            <p className="mx-auto mt-5 max-w-xl text-navy/75">{registration.lead}</p>
           </div>
-          <TariffSummary className="mx-auto mt-10 max-w-[800px]" />
+          <aside role="note" className="mx-auto mt-8 max-w-[800px] rounded-2xl border border-gold/50 border-l-4 border-l-gold-deep bg-gold/10 p-5 sm:p-6">
+            <p className="flex items-center gap-3 text-[1.05rem] font-bold text-navy">
+              <UtensilsCrossed size={22} strokeWidth={1.6} className="shrink-0 text-gold-deep" aria-hidden="true" /> {registration.meals.title}
+            </p>
+            <p className="mt-2 text-[0.9375rem] text-navy/90">{registration.meals.intro}</p>
+            <ul className="mt-3 space-y-3">
+              {registration.meals.items.map((m) => (
+                <li key={m.label} className="rounded-xl bg-white/70 px-4 py-3 text-[0.9375rem] leading-relaxed text-navy/90 ring-1 ring-navy/10">
+                  <span className="font-bold text-navy">{m.label}</span> <span className="font-semibold text-gold-deep">— {m.price}</span>
+                  <br />
+                  {m.text}
+                </li>
+              ))}
+            </ul>
+          </aside>
 
           <div className="mx-auto mt-8 max-w-[800px]">
             <iframe
