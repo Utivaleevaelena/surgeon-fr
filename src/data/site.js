@@ -228,7 +228,7 @@ export const programme = {
       title: 'Cave des Hospices de Strasbourg',
       summary: 'Visite de la cave historique et repas.',
       photo: 'archive-cave-01',
-      detail: 'Repas sur réservation : 20 €.',
+      detail: 'Déjeuner inclus dans l’inscription : réservation gratuite lors de l’inscription.',
     },
     {
       icon: 'bulb',
@@ -265,8 +265,8 @@ export const programme = {
       icon: 'chat',
       time: 'Fin de journée',
       category: 'Repas',
-      title: 'Repas',
-      summary: 'Sur réservation.',
+      title: 'Dîner',
+      summary: 'Sur réservation : 20 €, avec tous les tarifs.',
     },
   ],
 }
@@ -430,8 +430,8 @@ export const registration = {
   lead: 'Choisissez votre tarif et réglez en ligne de manière sécurisée via HelloAsso.',
   fallback: 'Le formulaire ne s’affiche pas ?',
   fallbackLink: 'Ouvrir la billetterie sur HelloAsso',
-  // Mention affichée au-dessus du formulaire (ex. « Déjeuner inclus ») : à renseigner seulement une fois confirmée.
-  tariffNote: null,
+  // Mention affichée sous les tarifs (confirmée par l’organisation : déjeuner inclus, dîner 20 €).
+  tariffNote: 'Déjeuner inclus · dîner sur réservation : 20 €',
   announcement: 'L’ouverture de l’inscription en ligne sera annoncée ultérieurement.',
   tariffs: [
     { id: 'senior', title: 'Médecins seniors', price: 400 },
@@ -439,8 +439,8 @@ export const registration = {
     { id: 'interne', title: 'Internes', price: 200 },
   ],
   extras: [
-    { title: 'Repas à la Cave des Hospices', price: 20, note: 'Sur réservation · 12h30 – 14h' },
-    { title: 'Repas de fin de journée', price: null, note: 'Sur réservation · tarif à confirmer' },
+    { title: 'Déjeuner à la Cave des Hospices', price: 0, note: 'Inclus · réservation gratuite · 12h30 – 14h' },
+    { title: 'Dîner', price: 20, note: 'Sur réservation · avec tous les tarifs' },
   ],
 }
 
@@ -464,7 +464,7 @@ export const faq = [
   },
   {
     q: 'Les repas sont-ils compris ?',
-    a: 'Le repas à la Cave des Hospices de Strasbourg se réserve (20 €) et le repas de fin de journée est également sur réservation. Le détail de ce que comprennent les droits d’inscription n’est pas encore précisé.',
+    a: 'Le déjeuner à la Cave des Hospices de Strasbourg est inclus dans l’inscription ; il se réserve gratuitement lors de l’inscription. Le dîner se réserve en plus, pour 20 €, avec n’importe quel billet.',
   },
   {
     q: 'Comment puis-je m’inscrire ?',
