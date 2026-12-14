@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Info } from 'lucide-react'
 import { Reveal } from '../hooks/useReveal'
 import { registration, event, contact } from '../data/site'
@@ -6,6 +7,20 @@ const euro = (n) =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
 
 export function Registration() {
+  const frameRef = useRef(null)
+  const [frameH, setFrameH] = useState(null)
+
+  // Le widget HelloAsso envoie sa hauteur (postMessage) à chaque étape : on suit comme le code officiel.
+  useEffect(() => {
+    const onMessage = (e) => {
+      const f = frameRef.current
+      if (!f || e.source !== f.contentWindow || !e.data || !e.data.height) return
+      setFrameH(Number(e.data.height))
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [])
+
   return (
     <section id="inscription" aria-labelledby="reg-title" className="relative overflow-hidden bg-gradient-to-b from-ivory via-white to-ice/60 py-20 lg:py-32">
       <img
@@ -45,11 +60,16 @@ export function Registration() {
           <Reveal delay={80} className="mx-auto mt-8 max-w-[800px]">
             {registration.embed.src && (
               <iframe
+                id="haWidget"
+                ref={frameRef}
                 src={registration.embed.src}
-                allow={registration.embed.allow ?? undefined}
+                allow={registration.embed.allow}
+                allowTransparency="true"
+                scrolling="auto"
                 title={registration.embed.title}
                 loading="lazy"
-                className="mt-8 block h-[1100px] min-h-[1100px] w-full rounded-2xl border-0 bg-white md:h-[900px] md:min-h-[900px]"
+                style={frameH ? { height: `${frameH}px` } : undefined}
+                className="mt-8 block min-h-[1100px] w-full border-0 md:min-h-[900px]"
               />
             )}
             <p className="mt-5 text-center text-[0.9rem] text-navy/75">

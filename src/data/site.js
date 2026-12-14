@@ -421,10 +421,13 @@ export const registration = {
   // Billetterie HelloAsso : page publique (lien de secours) et formulaire intégré (iframe).
   helloAssoUrl:
     'https://www.helloasso.com/associations/aprems-association-pour-la-recherche-et-l-enseignement-de-la-main-a-strasbourg/evenements/6e-journee-de-la-main-de-strasbourg',
-  // Code d’intégration officiel HelloAsso (Diffusion > Intégration complète) : renseigner `src` et `allow`
-  // EXACTEMENT comme fournis (l’attribut allow="payment …" est indispensable au paiement). Tant que `src` est null,
-  // seul le lien vers la billetterie HelloAsso s’affiche.
-  embed: { src: null, allow: null, title: 'Formulaire d’inscription HelloAsso' },
+  // Code d’intégration officiel HelloAsso (Diffusion > Intégration complète) : `src` et `allow` EXACTEMENT comme fournis
+  // (l’attribut allow="payment …" est indispensable au paiement). La hauteur suit les messages envoyés par le widget.
+  embed: {
+    src: 'https://www.helloasso.com/associations/aprems-association-pour-la-recherche-et-l-enseignement-de-la-main-a-strasbourg/evenements/6e-journee-de-la-main-de-strasbourg/widget',
+    allow: "payment 'self' https://paymenthub.helloassopay.com https://helloasso.com",
+    title: 'Formulaire d’inscription HelloAsso',
+  },
   open: true,
   heading: 'Inscription',
   lead: 'Choisissez votre tarif et réglez en ligne de manière sécurisée via HelloAsso.',
