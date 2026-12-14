@@ -3,12 +3,13 @@ import { ArrowLeft } from 'lucide-react'
 import { registration, event } from '../data/site'
 import { TariffSummary } from './Registration'
 import Footer from './Footer'
-import { ContributionNotice } from './ContributionNote'
+import { ContributionPopup } from './ContributionNote'
 
 // Page dédiée à la billetterie (#/billetterie) : le formulaire HelloAsso n’est chargé qu’ici.
 export default function Ticketing() {
   const frameRef = useRef(null)
   const [frameH, setFrameH] = useState(null)
+  const [popup, setPopup] = useState(true)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -29,6 +30,7 @@ export default function Ticketing() {
 
   return (
     <>
+      <ContributionPopup open={popup} onClose={() => setPopup(false)} />
       <div className="bg-ivory">
         <header className="mx-auto flex max-w-[1100px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <a href="#accueil" className="flex min-h-11 items-center gap-3" aria-label="Journées de la Main de Strasbourg — accueil">
@@ -52,7 +54,6 @@ export default function Ticketing() {
           <TariffSummary className="mx-auto mt-10 max-w-[800px]" />
 
           <div className="mx-auto mt-8 max-w-[800px]">
-            <ContributionNotice className="mb-6" />
             <iframe
               id="haWidget"
               ref={frameRef}

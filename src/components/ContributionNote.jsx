@@ -1,5 +1,7 @@
 import { Info } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { registration } from '../data/site'
+import { Modal } from './ui'
 
 const c = registration.contribution
 
@@ -23,5 +25,23 @@ export function ContributionShort({ className = '' }) {
       <Info size={16} strokeWidth={1.6} className="mt-0.5 shrink-0 text-gold-deep" aria-hidden="true" />
       <span>{c.short}</span>
     </p>
+  )
+}
+
+/** Pop-up affichée à l’arrivée sur la page de billetterie, avant le formulaire. */
+export function ContributionPopup({ open, onClose }) {
+  return (
+    <Modal open={open} onClose={onClose} label={c.title}>
+      <div className="p-6 pt-12 sm:p-8 sm:pt-10">
+        <div className="grid h-12 w-12 place-items-center rounded-full bg-gold/15 text-gold-deep">
+          <Info size={26} strokeWidth={1.6} aria-hidden="true" />
+        </div>
+        <p className="mt-4 font-serif text-[1.7rem] font-semibold leading-tight text-navy">{c.title}</p>
+        <p className="mt-3 text-[1rem] leading-relaxed text-navy/90">{c.body}</p>
+        <button type="button" className="btn btn-gold mt-7 w-full sm:w-auto" onClick={onClose} autoFocus>
+          J’ai compris, continuer <ArrowRight size={16} aria-hidden="true" />
+        </button>
+      </div>
+    </Modal>
   )
 }
